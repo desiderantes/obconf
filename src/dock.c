@@ -20,7 +20,7 @@
 #include "main.h"
 #include "tree.h"
 
-static gboolean mapping = FALSE;
+static bool mapping = false;
 
 #define POSITION_TOPLEFT     0
 #define POSITION_TOP         1
@@ -44,7 +44,7 @@ void dock_setup_tab()
     gchar *s;
     gint pos;
 
-    mapping = TRUE;
+    mapping = true;
 
     w1    = get_widget("dock_position");
     w2    = get_widget("dock_direction");
@@ -127,7 +127,7 @@ void dock_setup_tab()
 
     dock_enable_stuff();
 
-    mapping = FALSE;
+    mapping = false;
 }
 
 static void dock_enable_stuff()

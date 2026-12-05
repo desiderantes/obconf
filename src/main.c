@@ -27,7 +27,7 @@
 #include "desktops.h"
 #include "dock.h"
 #include "preview_update.h"
-#include "gettext.h"
+#include <glib/gi18n.h>
 #include "moveresize.h"
 
 #include <gdk/gdkx.h>
@@ -36,26 +36,26 @@
 #undef SN_API_NOT_YET_FROZEN
 #include <stdlib.h>
 
-GtkWidget *mainwin = NULL;
-GtkWidget *tabstrip = NULL;
+GtkWidget *mainwin = nullptr;
+GtkWidget *tabstrip = nullptr;
 
 GtkBuilder *builder;
 xmlDocPtr doc;
 xmlNodePtr root;
 RrInstance *rrinst;
-gchar *obc_config_file = NULL;
+gchar *obc_config_file = nullptr;
 gint obc_tab;
 ObtPaths *paths;
 ObtXmlInst *parse_i;
 
-static gchar *obc_theme_install = NULL;
-static gchar *obc_theme_archive = NULL;
+static gchar *obc_theme_install = nullptr;
+static gchar *obc_theme_archive = nullptr;
 
 void obconf_error(gchar *msg, gboolean modal)
 {
     GtkWidget *d;
 
-    d = gtk_message_dialog_new(mainwin ? GTK_WINDOW(mainwin) : NULL,
+    d = gtk_message_dialog_new(mainwin ? GTK_WINDOW(mainwin) : nullptr,
                                GTK_DIALOG_DESTROY_WITH_PARENT,
                                GTK_MESSAGE_ERROR,
                                GTK_BUTTONS_CLOSE,
@@ -148,7 +148,7 @@ static gboolean get_all(Window win, Atom prop, Atom type, gint size,
 {
     gboolean ret = FALSE;
     gint res;
-    guchar *xdata = NULL;
+    guchar *xdata = nullptr;
     Atom ret_type;
     gint ret_size;
     gulong ret_items, bytes_left;
@@ -195,7 +195,7 @@ static gboolean prop_get_string_utf8(Window win, Atom prop, gchar **ret)
     {
         str = g_strndup(raw, num); /* grab the first string from the list */
         g_free(raw);
-        if (g_utf8_validate(str, -1, NULL)) {
+        if (g_utf8_validate(str, -1, nullptr)) {
             *ret = str;
             return TRUE;
         }
@@ -206,13 +206,14 @@ static gboolean prop_get_string_utf8(Window win, Atom prop, gchar **ret)
 
 int main(int argc, char **argv)
 {
-    gchar *p;
-    GError *error = NULL;
+    GError *error = nullptr;
     gboolean exit_with_error = FALSE;
 
+#ifdef ENABLE_NLS
     bindtextdomain(PACKAGE_NAME, LOCALEDIR);
     bind_textdomain_codeset(PACKAGE_NAME, "UTF-8");
     textdomain(PACKAGE_NAME);
+#endif
 
     gtk_init(&argc, &argv);
     parse_args(argc, argv);
@@ -222,10 +223,8 @@ int main(int argc, char **argv)
         return 0;
     }
 
-    p = g_build_filename(RESOURCEDIR, "obconf.ui", NULL);
     builder = gtk_builder_new();
-    gtk_builder_add_from_file(builder, p, &error);
-    g_free(p);
+    gtk_builder_add_from_resource(builder, "/org/openbox/obconf/obconf.ui", &error);
 
     if (error) {
         obconf_error(_("Failed to load the obconf.ui interface file. You have probably failed to install ObConf properly."), TRUE);
@@ -236,7 +235,7 @@ int main(int argc, char **argv)
 
     paths = obt_paths_new();
     parse_i = obt_xml_instance_new();
-    rrinst = RrInstanceNew(gdk_x11_get_default_xdisplay(), gdk_x11_get_default_screen());
+    rrinst = rr_instance_new(gdk_x11_get_default_xdisplay(), gdk_x11_get_default_screen());
 
     if (!obc_config_file) {
         gchar *p;
@@ -245,12 +244,11 @@ int main(int argc, char **argv)
                                  gdk_x11_get_xatom_by_name("_OB_CONFIG_FILE"),
                                  &p))
         {
-            obc_config_file = g_filename_from_utf8(p, -1, NULL, NULL, NULL);
+            obc_config_file = g_filename_from_utf8(p, -1, nullptr, nullptr, nullptr);
             g_free(p);
         }
     }
 
-    xmlIndentTreeOutput = 1;
     if (!((obc_config_file &&
            obt_xml_load_file(parse_i, obc_config_file, "openbox_config")) ||
           obt_xml_load_config_file(parse_i, "openbox", "rc.xml",
@@ -278,16 +276,20 @@ int main(int argc, char **argv)
     }
 
     if (!exit_with_error) {
-        gtk_builder_connect_signals(builder, NULL);
+        gtk_builder_connect_signals(builder, nullptr);
 
         {
-            gchar *s = g_strdup_printf
-                ("<span weight=\"bold\" size=\"xx-large\">ObConf %s</span>",
-                 PACKAGE_VERSION);
-            gtk_label_set_markup(GTK_LABEL
-                                 (gtk_builder_get_object(builder, "title_label")),
-                                 s);
-            g_free(s);
+            GtkAboutDialog *about = GTK_ABOUT_DIALOG(
+                gtk_builder_get_object(builder, "about_window"));
+            GdkPixbuf *icon = gdk_pixbuf_new_from_resource_at_scale(
+                "/org/openbox/obconf/obconf.svg", 64, 64, TRUE, nullptr);
+
+            gtk_about_dialog_set_version(about, PACKAGE_VERSION);
+            if (icon) {
+                gtk_window_set_default_icon(icon);
+                gtk_about_dialog_set_logo(about, icon);
+                g_object_unref(icon);
+            }
         }
 
         theme_setup_tab();
@@ -311,20 +313,19 @@ int main(int argc, char **argv)
            previews are completed */
         gtk_main();
 
-        preview_update_set_active_font(NULL);
-        preview_update_set_inactive_font(NULL);
-        preview_update_set_menu_header_font(NULL);
-        preview_update_set_menu_item_font(NULL);
-        preview_update_set_osd_active_font(NULL);
-        preview_update_set_osd_inactive_font(NULL);
-        preview_update_set_title_layout(NULL);
+        preview_update_set_active_font(nullptr);
+        preview_update_set_inactive_font(nullptr);
+        preview_update_set_menu_header_font(nullptr);
+        preview_update_set_menu_item_font(nullptr);
+        preview_update_set_osd_active_font(nullptr);
+        preview_update_set_osd_inactive_font(nullptr);
+        preview_update_set_title_layout(nullptr);
     }
 
-    RrInstanceFree(rrinst);
+    rr_instance_free(rrinst);
     obt_xml_instance_unref(parse_i);
     obt_paths_unref(paths);
 
-    xmlFreeDoc(doc);
     return 0;
 }
 
@@ -349,16 +350,20 @@ void obconf_show_main()
     gtk_widget_show_all(mainwin);
 
     /* Focus on the tab number specified by --tab. */
-    if (obc_tab)
-        gtk_notebook_set_current_page(GTK_NOTEBOOK(tabstrip), obc_tab);
+    if (obc_tab) {
+        GList *children = gtk_container_get_children(GTK_CONTAINER(tabstrip));
+        GtkWidget *page = g_list_nth_data(children, obc_tab);
+        if (page)
+            gtk_stack_set_visible_child(GTK_STACK(tabstrip), page);
+        g_list_free(children);
+    }
 
 
     sn_d = sn_display_new(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()),
-                          NULL, NULL);
+                          nullptr, nullptr);
 
-    sn_cx = sn_launchee_context_new_from_environment
-        (sn_d, gdk_screen_get_number(gdk_display_get_default_screen
-                                     (gdk_display_get_default())));
+    sn_cx = sn_launchee_context_new_from_environment(
+        sn_d, gdk_x11_get_default_screen());
 
     if (sn_cx)
         sn_launchee_context_setup_window

@@ -57,12 +57,13 @@ xmlNodePtr tree_get_node(const gchar *path, const gchar *def)
         if (!c) {
             gint i;
 
-            c = xmlNewTextChild(n, NULL, attrs[0], *next ? NULL : def);
+            c = xmlNewTextChild(n, nullptr, BAD_CAST attrs[0],
+                                *next ? nullptr : BAD_CAST def);
 
             for (i = 1; attrs[i]; ++i) {
                 gchar **eq = g_strsplit(attrs[i], "=", 2);
                 if (eq[1])
-                    xmlNewProp(c, eq[0], eq[1]);
+                    xmlNewProp(c, BAD_CAST eq[0], BAD_CAST eq[1]);
                 g_strfreev(eq);
             }
         }
@@ -80,7 +81,7 @@ void tree_delete_node(const gchar *path)
 {
     xmlNodePtr n;
 
-    n = tree_get_node(path, NULL);
+    n = tree_get_node(path, nullptr);
     xmlUnlinkNode(n);
     xmlFreeNode(n);
 }
@@ -94,7 +95,7 @@ void tree_apply()
         p = g_strdup(obc_config_file);
     else
         p = g_build_filename(obt_paths_config_home(paths), "openbox",
-                             "rc.xml", NULL);
+                             "rc.xml", nullptr);
 
     d = g_path_get_dirname(p);
     obt_paths_mkdir_path(d, 0700);
@@ -134,7 +135,7 @@ void tree_set_string(const gchar *node, const gchar *value)
 {
     xmlNodePtr n;
 
-    n = tree_get_node(node, NULL);
+    n = tree_get_node(node, nullptr);
     xmlNodeSetContent(n, (const xmlChar*) value);
 
     tree_apply();
@@ -145,7 +146,7 @@ void tree_set_int(const gchar *node, const gint value)
     xmlNodePtr n;
     gchar *s;
 
-    n = tree_get_node(node, NULL);
+    n = tree_get_node(node, nullptr);
     s = g_strdup_printf("%d", value);
     xmlNodeSetContent(n, (const xmlChar*) s);
     g_free(s);
@@ -157,7 +158,7 @@ void tree_set_bool(const gchar *node, const gboolean value)
 {
     xmlNodePtr n;
 
-    n = tree_get_node(node, NULL);
+    n = tree_get_node(node, nullptr);
     xmlNodeSetContent(n, (const xmlChar*) (value ? "yes" : "no"));
 
     tree_apply();

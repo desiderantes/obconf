@@ -20,7 +20,7 @@
 #include "main.h"
 #include "tree.h"
 
-static gboolean mapping = FALSE;
+static bool mapping = false;
 
 #define PLACE_ON_FIXED 0
 #define PLACE_ON_PRIMARY 0
@@ -35,7 +35,7 @@ void windows_setup_tab()
     GtkWidget *w;
     gchar *s;
 
-    mapping = TRUE;
+    mapping = true;
 
     w = get_widget("focus_new");
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(w),
@@ -76,7 +76,7 @@ void windows_setup_tab()
 
     enable_stuff();
 
-    mapping = FALSE;
+    mapping = false;
 }
 
 static void enable_stuff()

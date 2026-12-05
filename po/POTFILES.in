@@ -1,4 +1,5 @@
-src/strings.c
+data/obconf.desktop.in
+data/obconf.ui
 src/main.c
 src/desktops.c
 src/theme.c

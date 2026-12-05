@@ -19,11 +19,11 @@
 
 #include "main.h"
 #include "tree.h"
-#include "gettext.h"
+#include <glib/gi18n.h>
 
 #include <gdk/gdkx.h>
 
-static gboolean mapping = FALSE;
+static bool mapping = false;
 
 static GtkListStore *desktop_store;
 static int num_desktops;
@@ -45,7 +45,7 @@ void desktops_setup_tab()
     GtkTreeViewColumn *column;
     gint i;
 
-    mapping = TRUE;
+    mapping = true;
 
     w = get_widget("desktop_num");
     num_desktops = tree_get_int("desktops/number", 4);
@@ -62,10 +62,10 @@ void desktops_setup_tab()
     render = gtk_cell_renderer_text_new();
     g_signal_connect(render, "edited",
                      G_CALLBACK (on_desktop_names_cell_edited),
-                     NULL);
+                     nullptr);
 
     column = gtk_tree_view_column_new_with_attributes
-        ("Name", render, "text", 0, "editable", 1, NULL);
+        ("Name", render, "text", 0, "editable", 1, nullptr);
     gtk_tree_view_append_column(GTK_TREE_VIEW(w), column);
 
     desktops_read_names();
@@ -80,7 +80,7 @@ void desktops_setup_tab()
 
     enable_stuff();
 
-    mapping = FALSE;
+    mapping = false;
 }
 
 static void enable_stuff()
@@ -148,10 +148,10 @@ static void desktops_read_names()
     for (lit = desktop_names; lit; lit = g_list_next(lit))
         g_free(lit->data);
     g_list_free(desktop_names);
-    desktop_names = NULL;
+    desktop_names = nullptr;
 
     i = 0;
-    n = tree_get_node("desktops/names", NULL)->children;
+    n = tree_get_node("desktops/names", nullptr)->children;
     while (n) {
         gchar *name;
 
@@ -185,14 +185,13 @@ static void desktops_read_names()
     }
 }
 
-static void desktops_write_names()
+static void desktops_write_names(void)
 {
-    gchar **s;
     GList *lit;
     xmlNodePtr n, c;
     gint num = 0, last = -1;
 
-    n = tree_get_node("desktops/names", NULL);
+    n = tree_get_node("desktops/names", nullptr);
     while ((c = n->children)) {
         xmlUnlinkNode(c);
         xmlFreeNode(c);
@@ -206,7 +205,7 @@ static void desktops_write_names()
 
     num = 0;
     for (lit = desktop_names; lit && num <= last; lit = g_list_next(lit)) {
-        xmlNewTextChild(n, NULL, "name", lit->data);
+        xmlNewTextChild(n, nullptr, BAD_CAST "name", BAD_CAST lit->data);
         ++num;
     }
     tree_apply();

@@ -1,238 +1,172 @@
+#include "archive.h"
 #include "theme.h"
 #include "main.h"
-#include "gettext.h"
 
-#include <string.h>
+#include <gio/gio.h>
+#include <glib/gi18n.h>
 #include <errno.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <unistd.h>
+#include <string.h>
 
-#define gtk_msg(type, args...) \
-{                                                                        \
-    GtkWidget *msgw;                                                     \
-    msgw = gtk_message_dialog_new(GTK_WINDOW(mainwin),                   \
-                                  GTK_DIALOG_DESTROY_WITH_PARENT |       \
-                                  GTK_DIALOG_MODAL,                      \
-                                  type,                                  \
-                                  GTK_BUTTONS_OK,                        \
-                                  args);                                 \
-    gtk_dialog_run(GTK_DIALOG(msgw));                                    \
-    gtk_widget_destroy(msgw);                                            \
-}
+#define gtk_msg(type, ...)                                                  \
+    do {                                                                    \
+        GtkWidget *msgw = gtk_message_dialog_new(                           \
+            GTK_WINDOW(mainwin),                                            \
+            GTK_DIALOG_DESTROY_WITH_PARENT | GTK_DIALOG_MODAL,              \
+            (type),                                                         \
+            GTK_BUTTONS_OK,                                                 \
+            __VA_ARGS__);                                                   \
+        gtk_dialog_run(GTK_DIALOG(msgw));                                   \
+        gtk_widget_destroy(msgw);                                           \
+    } while (false)
 
-static gchar *get_theme_dir();
-static gboolean change_dir(const gchar *dir);
-static gchar* name_from_dir(const gchar *dir);
-static gchar* install_theme_to(const gchar *file, const gchar *to);
-static gboolean create_theme_archive(const gchar *dir, const gchar *name,
-                                     const gchar *to);
+static gchar *get_theme_dir(void);
+static gchar *name_from_dir(const gchar *dir);
+static gchar *install_theme_to(const gchar *file, const gchar *to);
+static bool create_theme_archive(const gchar *dir, const gchar *name,
+                                 const gchar *to);
 
-gchar* archive_install(const gchar *path)
+gchar *archive_install(const gchar *path)
 {
-    gchar *dest;
-    gchar *name;
+    g_autofree gchar *dest = get_theme_dir();
+    if (!dest)
+        return nullptr;
 
-    if (!(dest = get_theme_dir()))
-        return NULL;
-
-    if ((name = install_theme_to(path, dest))) {
+    gchar *name = install_theme_to(path, dest);
+    if (name)
         gtk_msg(GTK_MESSAGE_INFO, _("\"%s\" was installed to %s"), name, dest);
-    }
-
-    g_free(dest);
 
     return name;
 }
 
 void archive_create(const gchar *path)
 {
-    gchar *name;
-    gchar *dest;
-
-    if (!(name = name_from_dir(path)))
+    g_autofree gchar *name = name_from_dir(path);
+    if (!name)
         return;
 
-    {
-        gchar *file;
-        file = g_strdup_printf("%s.obt", name);
-        dest = g_build_path(G_DIR_SEPARATOR_S,
-                            g_get_current_dir(), file, NULL);
-        g_free(file);
-    }
+    g_autofree gchar *cwd = g_get_current_dir();
+    g_autofree gchar *file = g_strdup_printf("%s.obt", name);
+    g_autofree gchar *dest = g_build_filename(cwd, file, nullptr);
 
     if (create_theme_archive(path, name, dest))
-        gtk_msg(GTK_MESSAGE_INFO, _("\"%s\" was successfully created"),
-                dest);
-
-    g_free(dest);
-    g_free(name);
+        gtk_msg(GTK_MESSAGE_INFO, _("\"%s\" was successfully created"), dest);
 }
 
-static gboolean create_theme_archive(const gchar *dir, const gchar *name,
-                                     const gchar *to)
+static bool create_theme_archive(const gchar *dir, const gchar *name,
+                                 const gchar *to)
 {
-    gchar *glob;
-    gchar **argv;
-    gchar *errtxt = NULL;
-    gchar *parentdir;
-    gint exitcode;
-    GError *e = NULL;
+    g_autofree gchar *glob = g_strdup_printf("%s/openbox-3/", name);
+    g_autofree gchar *parentdir = g_build_filename(dir, "..", nullptr);
+    g_autoptr(GError) err = nullptr;
+    g_autofree gchar *errtxt = nullptr;
 
-    glob = g_strdup_printf("%s/openbox-3/", name);
+    const char *const argv[] = {
+        "tar", "-c", "-z", "-f", to, "-C", parentdir, glob, nullptr
+    };
 
-    parentdir = g_build_path(G_DIR_SEPARATOR_S, dir, "..", NULL);
-
-    argv = g_new(gchar*, 9);
-    argv[0] = g_strdup("tar");
-    argv[1] = g_strdup("-c");
-    argv[2] = g_strdup("-z");
-    argv[3] = g_strdup("-f");
-    argv[4] = g_strdup(to);
-    argv[5] = g_strdup("-C");
-    argv[6] = g_strdup(parentdir);
-    argv[7] = g_strdup(glob);
-    argv[8] = NULL;
-    if (g_spawn_sync(NULL, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL,
-                     NULL, &errtxt, &exitcode, &e))
-    {
-        if (exitcode != EXIT_SUCCESS)
-            gtk_msg(GTK_MESSAGE_ERROR,
-                    _("Unable to create the theme archive \"%s\".\nThe following errors were reported:\n%s"),
-                    to, errtxt);
-
-    }
-    else
+    g_autoptr(GSubprocess) proc = g_subprocess_newv(
+        argv, G_SUBPROCESS_FLAGS_STDERR_PIPE, &err);
+    if (!proc) {
         gtk_msg(GTK_MESSAGE_ERROR, _("Unable to run the \"tar\" command: %s"),
-                e->message);
+                err->message);
+        return false;
+    }
 
-    g_strfreev(argv);
-    if (e) g_error_free(e);
-    g_free(errtxt);
-    g_free(parentdir);
-    g_free(glob);
-    return exitcode == EXIT_SUCCESS;
+    if (!g_subprocess_communicate_utf8(proc, nullptr, nullptr,
+                                       nullptr, &errtxt, &err)) {
+        gtk_msg(GTK_MESSAGE_ERROR, _("Unable to run the \"tar\" command: %s"),
+                err->message);
+        return false;
+    }
+
+    if (!g_subprocess_get_successful(proc)) {
+        gtk_msg(GTK_MESSAGE_ERROR,
+                _("Unable to create the theme archive \"%s\".\n"
+                  "The following errors were reported:\n%s"),
+                to, errtxt ? errtxt : "");
+        return false;
+    }
+
+    return true;
 }
 
-static gchar *get_theme_dir()
+static gchar *get_theme_dir(void)
 {
-    gchar *dir;
-    gint r;
-
-    dir = g_build_path(G_DIR_SEPARATOR_S, g_get_home_dir(), ".themes", NULL);
-    r = mkdir(dir, 0777);
-    if (r == -1 && errno != EEXIST) {
+    gchar *dir = g_build_filename(g_get_home_dir(), ".themes", nullptr);
+    if (g_mkdir_with_parents(dir, 0755) == -1) {
         gtk_msg(GTK_MESSAGE_ERROR,
                 _("Unable to create directory \"%s\": %s"),
-                dir, strerror(errno));
+                dir, g_strerror(errno));
         g_free(dir);
-        dir = NULL;
+        return nullptr;
     }
-
     return dir;
 }
 
-static gchar* name_from_dir(const gchar *dir)
+static gchar *name_from_dir(const gchar *dir)
 {
-    gchar *rc;
-    struct stat st;
-    gboolean r;
+    g_autofree gchar *rc = g_build_filename(dir, "openbox-3", "themerc", nullptr);
 
-    rc = g_build_path(G_DIR_SEPARATOR_S, dir, "openbox-3", "themerc", NULL);
-
-    r = (stat(rc, &st) == 0 && S_ISREG(st.st_mode));
-    g_free(rc);
-
-    if (!r) {
+    if (!g_file_test(rc, G_FILE_TEST_IS_REGULAR)) {
         gtk_msg(GTK_MESSAGE_ERROR,
                 _("\"%s\" does not appear to be a valid Openbox theme directory"),
                 dir);
-        return NULL;
+        return nullptr;
     }
     return g_path_get_basename(dir);
 }
 
-static gboolean change_dir(const gchar *dir)
+static gchar *install_theme_to(const gchar *file, const gchar *to)
 {
-    if (chdir(dir) == -1) {
-        gtk_msg(GTK_MESSAGE_ERROR, _("Unable to move to directory \"%s\": %s"),
-                dir, strerror(errno));
-        return FALSE;
-    }
-    return TRUE;
-}
+    g_autoptr(GError) err = nullptr;
+    g_autofree gchar *outtxt = nullptr;
+    g_autofree gchar *errtxt = nullptr;
 
-static gchar* install_theme_to(const gchar *file, const gchar *to)
-{
-    gchar **argv;
-    gchar *errtxt = NULL, *outtxt = NULL;
-    gint exitcode;
-    GError *e = NULL;
-    gchar *name = NULL;
-
+    const char *const argv[] = {
+        "tar", "-x", "-v", "-z",
 #ifdef __linux__
-    /* Assume we're using GNU tar. */
-    argv = g_new(gchar*, 11);
-    argv[0] = g_strdup("tar");
-    argv[1] = g_strdup("-x");
-    argv[2] = g_strdup("-v");
-    argv[3] = g_strdup("-z");
-    argv[4] = g_strdup("--wildcards");
-    argv[5] = g_strdup("-f");
-    argv[6] = g_strdup(file);
-    argv[7] = g_strdup("-C");
-    argv[8] = g_strdup(to);
-    argv[9] = g_strdup("*/openbox-3/");
-    argv[10] = NULL;
-#else
-    argv = g_new(gchar*, 10);
-    argv[0] = g_strdup("tar");
-    argv[1] = g_strdup("-x");
-    argv[2] = g_strdup("-v");
-    argv[3] = g_strdup("-z");
-    argv[4] = g_strdup("-f");
-    argv[5] = g_strdup(file);
-    argv[6] = g_strdup("-C");
-    argv[7] = g_strdup(to);
-    argv[8] = g_strdup("*/openbox-3/");
-    argv[9] = NULL;
+        /* Assume GNU tar on Linux. */
+        "--wildcards",
 #endif
-    if (!g_spawn_sync(NULL, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL,
-                      &outtxt, &errtxt, &exitcode, &e))
+        "-f", file, "-C", to, "*/openbox-3/", nullptr
+    };
+
+    g_autoptr(GSubprocess) proc = g_subprocess_newv(
+        argv, G_SUBPROCESS_FLAGS_STDOUT_PIPE | G_SUBPROCESS_FLAGS_STDERR_PIPE,
+        &err);
+    if (!proc) {
         gtk_msg(GTK_MESSAGE_ERROR, _("Unable to run the \"tar\" command: %s"),
-                e->message);
-    g_strfreev(argv);
-    if (e) g_error_free(e);
-
-    if (exitcode != EXIT_SUCCESS)
-        gtk_msg(GTK_MESSAGE_ERROR,
-                _("Unable to extract the file \"%s\".\nPlease ensure that \"%s\" is writable and that the file is a valid Openbox theme archive.\nThe following errors were reported:\n%s"),
-                file, to, errtxt);
-
-    if (exitcode == EXIT_SUCCESS) {
-        gchar **lines = g_strsplit(outtxt, "\n", 0);
-        gchar **it;
-        for (it = lines; *it; ++it) {
-            gchar *l = *it;
-            gboolean found = FALSE;
-
-            while (*l && !found) {
-                if (!strcmp(l, "/openbox-3/")) {
-                    *l = '\0'; /* cut the string */
-                    found = TRUE;
-                }
-                ++l;
-            }
-
-            if (found) {
-                name = g_strdup(*it);
-                break;
-            }
-        }
-        g_strfreev(lines);
+                err->message);
+        return nullptr;
     }
 
-    g_free(outtxt);
-    g_free(errtxt);
+    if (!g_subprocess_communicate_utf8(proc, nullptr, nullptr,
+                                       &outtxt, &errtxt, &err)) {
+        gtk_msg(GTK_MESSAGE_ERROR, _("Unable to run the \"tar\" command: %s"),
+                err->message);
+        return nullptr;
+    }
+
+    if (!g_subprocess_get_successful(proc)) {
+        gtk_msg(GTK_MESSAGE_ERROR,
+                _("Unable to extract the file \"%s\".\n"
+                  "Please ensure that \"%s\" is writable and that the file is "
+                  "a valid Openbox theme archive.\n"
+                  "The following errors were reported:\n%s"),
+                file, to, errtxt ? errtxt : "");
+        return nullptr;
+    }
+
+    gchar *name = nullptr;
+    g_auto(GStrv) lines = g_strsplit(outtxt ? outtxt : "", "\n", 0);
+    for (gchar **it = lines; *it; ++it) {
+        gchar *marker = strstr(*it, "/openbox-3/");
+        if (marker && strcmp(marker, "/openbox-3/") == 0) {
+            *marker = '\0';
+            name = g_strdup(*it);
+            break;
+        }
+    }
+
     return name;
 }

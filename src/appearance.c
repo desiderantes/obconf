@@ -23,7 +23,7 @@
 
 #include <ctype.h>
 
-static gboolean mapping = FALSE;
+static bool mapping = false;
 
 static RrFont *read_font(GtkFontButton *w, const gchar *place, gboolean def);
 static RrFont *write_font(GtkFontButton *w, const gchar *place);
@@ -34,7 +34,7 @@ void appearance_setup_tab()
     gchar *layout;
     RrFont *f;
 
-    mapping = TRUE;
+    mapping = true;
 
     w = get_widget("window_border");
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(w),
@@ -77,7 +77,7 @@ void appearance_setup_tab()
     f = read_font(GTK_FONT_BUTTON(w), "InactiveOnScreenDisplay", TRUE);
     preview_update_set_osd_inactive_font(f);
 
-    mapping = FALSE;
+    mapping = false;
 }
 
 void on_window_border_toggled(GtkToggleButton *w, gpointer data)
@@ -145,7 +145,7 @@ void on_title_layout_changed(GtkEntry *w, gpointer data)
             b = &c;
             break;
         default:
-            b = NULL;
+            b = nullptr;
             break;
         }
 
@@ -222,15 +222,15 @@ static RrFont *read_font(GtkFontButton *w, const gchar *place,
     RrFontWeight rr_weight = RR_FONTWEIGHT_NORMAL;
     RrFontSlant rr_slant = RR_FONTSLANT_NORMAL;
 
-    mapping = TRUE;
+    mapping = true;
 
     node = g_strdup_printf("theme/font:place=%s/name", place);
-    name = tree_get_string(node, use_default ? "Sans" : NULL);
+    name = tree_get_string(node, use_default ? "Sans" : nullptr);
     g_free(node);
 
     if (name[0] == '\0') {
         g_free(name);
-        return NULL;
+        return nullptr;
     }
 
     node = g_strdup_printf("theme/font:place=%s/size", place);
@@ -260,20 +260,20 @@ static RrFont *read_font(GtkFontButton *w, const gchar *place,
     }
 
     fontstring = g_strdup_printf("%s %s %s %s", name, weight, slant, size);
-    gtk_font_button_set_font_name(w, fontstring);
+    gtk_font_chooser_set_font(GTK_FONT_CHOOSER(w), fontstring);
 
     if (!g_ascii_strcasecmp(weight, "Bold")) rr_weight = RR_FONTWEIGHT_BOLD;
     if (!g_ascii_strcasecmp(slant, "Italic")) rr_slant = RR_FONTSLANT_ITALIC;
     if (!g_ascii_strcasecmp(slant, "Oblique")) rr_slant = RR_FONTSLANT_OBLIQUE;
 
-    font = RrFontOpen(rrinst, name, atoi(size), rr_weight, rr_slant);
+    font = rr_font_open(rrinst, name, atoi(size), rr_weight, rr_slant);
     g_free(fontstring);
     g_free(slant);
     g_free(weight);
     g_free(size);
     g_free(name);
 
-    mapping = FALSE;
+    mapping = false;
 
     return font;
 }
@@ -282,16 +282,16 @@ static RrFont *write_font(GtkFontButton *w, const gchar *place)
 {
     gchar *c;
     gchar *font, *node;
-    const gchar *size = NULL;
-    const gchar *bold = NULL;
-    const gchar *italic = NULL;
+    const gchar *size = nullptr;
+    const gchar *bold = nullptr;
+    const gchar *italic = nullptr;
 
     RrFontWeight weight = RR_FONTWEIGHT_NORMAL;
     RrFontSlant slant = RR_FONTSLANT_NORMAL;
 
-    if (mapping) return NULL;
+    if (mapping) return nullptr;
 
-    font = g_strdup(gtk_font_button_get_font_name(w));
+    font = gtk_font_chooser_get_font(GTK_FONT_CHOOSER(w));
     while ((c = strrchr(font, ' '))) {
         if (!bold && !italic && !size && atoi(c+1))
             size = c+1;
@@ -326,8 +326,8 @@ static RrFont *write_font(GtkFontButton *w, const gchar *place)
     if (!g_ascii_strcasecmp(italic, "Italic")) slant = RR_FONTSLANT_ITALIC;
     if (!g_ascii_strcasecmp(italic, "Oblique")) slant = RR_FONTSLANT_OBLIQUE;
 
-    return RrFontOpen(rrinst, font, atoi(size), weight, slant);
-
+    RrFont *ret = rr_font_open(rrinst, font, atoi(size), weight, slant);
     g_free(font);
+    return ret;
 
 }

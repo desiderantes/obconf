@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+    <defs>
+        <!-- Clearlooks active titlebar: splitvertical gradient -->
+        <linearGradient id="title-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#99bae3"/>
+            <stop offset="48%" stop-color="#8cb0dc"/>
+            <stop offset="52%" stop-color="#86abd9"/>
+            <stop offset="100%" stop-color="#7aa1d1"/>
+        </linearGradient>
+
+        <linearGradient id="title-highlight" x1="0" y1="4" x2="0" y2="15" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c3d9f3" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#99bae3" stop-opacity="0.1"/>
+        </linearGradient>
+
+        <linearGradient id="client-grad" x1="0" y1="15" x2="0" y2="39.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="65%" stop-color="#f4f5f6"/>
+            <stop offset="100%" stop-color="#e6e7e6"/>
+        </linearGradient>
+
+        <linearGradient id="border-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#49678b"/>
+            <stop offset="32%" stop-color="#4e76a8"/>
+            <stop offset="36%" stop-color="#585a5d"/>
+            <stop offset="100%" stop-color="#585a5d"/>
+        </linearGradient>
+
+        <!-- Clearlooks active button / highlight splitvertical gradient -->
+        <linearGradient id="badge-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a8c5e9"/>
+            <stop offset="48%" stop-color="#8cb0dc"/>
+            <stop offset="52%" stop-color="#80a7d6"/>
+            <stop offset="100%" stop-color="#6b96c9"/>
+        </linearGradient>
+
+        <clipPath id="frame-clip">
+            <rect x="2" y="3" width="44" height="40" rx="1.5" ry="1.5"/>
+        </clipPath>
+    </defs>
+
+    <!-- Clipped window interior -->
+    <g clip-path="url(#frame-clip)">
+        <!-- Titlebar -->
+        <rect x="3" y="4" width="42" height="11" fill="url(#title-grad)"/>
+        <rect x="3" y="4" width="42" height="11" fill="none" stroke="url(#title-highlight)" stroke-width="1"/>
+        <!-- Active title separator -->
+        <line x1="2.5" y1="15" x2="45.5" y2="15" stroke="#4e76a8" stroke-width="1"/>
+
+        <!-- Client area -->
+        <rect x="3" y="15.5" width="42" height="24" fill="url(#client-grad)"/>
+
+        <!-- Bottom handle + grips (Clearlooks #eaebec) -->
+        <g fill="#eaebec" stroke="#585a5d" stroke-width="1">
+            <rect x="2.5" y="39.5" width="11" height="3"/>
+            <rect x="13.5" y="39.5" width="21" height="3"/>
+            <rect x="34.5" y="39.5" width="11" height="3"/>
+        </g>
+    </g>
+
+    <!-- Outer window border -->
+    <rect x="2.5" y="3.5" width="43" height="39" rx="1.2" ry="1.2"
+          fill="none" stroke="url(#border-grad)" stroke-width="1"/>
+
+    <!-- Wrench badge -->
+    <g>
+        <circle cx="35.5" cy="35.5" r="11.5" fill="#000000" fill-opacity="0.18"/>
+        <circle cx="35.5" cy="34.5" r="11.2" fill="url(#badge-grad)" stroke="#ffffff" stroke-width="1.4"/>
+        <circle cx="35.5" cy="34.5" r="10.5" fill="none" stroke="#49678b" stroke-width="0.9"/>
+        <g transform="translate(35.5, 34.5) scale(0.39) translate(-24, -24)">
+            <g transform="matrix(1.151403,0,0,1.151403,-696.77792,-121.19192)">
+                <path stroke="none" fill="#ffffff"
+                      d="m 628,113.15 c 1.83333,1.66667 2.9,3.71667 3.2,6.15 v 0.1 0.05 1.45 l -0.1,1.15 8.95,8.85 c 1.13333,1 1.76667,2.23333 1.9,3.7 l 0.05,0.9 c 0,1.86667 -0.63333,3.41667 -1.9,4.65 l -0.05,0.05 c -1.16667,1.2 -2.73333,1.8 -4.7,1.8 -1.76667,0 -3.31667,-0.6 -4.65,-1.8 v -0.05 l -5.95,-5.9 -0.15,-0.4 -2.95,-2.8 -2.65,-0.15 0.1,0.05 c -2.33333,-0.36667 -4.31667,-1.33333 -5.95,-2.9 V 128 c -2.36667,-2.46667 -3.4,-5.2 -3.1,-8.2 0.0333,-0.96667 0.23333,-1.93333 0.6,-2.9 0.0667,-0.2 0.18333,-0.35 0.35,-0.45 l 0.5,-0.1 0.4,0.25 5.7,5.7 1.1,0.6 1,-0.55 v -0.05 l 2.4,-2.5 c 0.5,-0.46667 0.63333,-0.96667 0.4,-1.5 l -0.45,-0.7 -5.7,-5.45 -0.2,-0.4 c -0.0667,-0.2 -0.05,-0.36667 0.05,-0.5 0.0667,-0.16667 0.18333,-0.28333 0.35,-0.35 0.43333,-0.23333 0.85,-0.41667 1.25,-0.55 h 0.05 l 4.75,-0.15 c 2.06667,0.36667 3.88333,1.35 5.45,2.95 H 628 m 9.15,20.95 c -1.06667,-0.9 -2.15,-0.9 -3.25,0 v 0.05 l -0.45,0.85 -0.05,0.1 -0.1,0.6 c 0,0.56667 0.2,1.1 0.6,1.6 0.5,0.4 1.05,0.6 1.65,0.6 0.63333,0 1.16667,-0.2 1.6,-0.6 0.5,-0.5 0.75,-1.03333 0.75,-1.6 l -0.1,-0.65 -0.6,-0.9 -0.05,-0.05"/>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -20,12 +20,12 @@
 #include "main.h"
 #include "tree.h"
 #include "preview_update.h"
-#include "gettext.h"
+#include <glib/gi18n.h>
 #include "archive.h"
 #include "theme.h"
 #include "preview.h"
 
-static gboolean mapping = FALSE;
+static bool mapping = false;
 
 static GList *themes;
 static GtkListStore *theme_store;
@@ -41,7 +41,7 @@ void theme_setup_tab()
     GtkTreeSelection *select;
     GtkWidget *w;
 
-    mapping = TRUE;
+    mapping = true;
 
     w = get_widget("theme_names");
 
@@ -63,13 +63,13 @@ void theme_setup_tab()
     /* text column for the names */
     render = gtk_cell_renderer_text_new();
     column = gtk_tree_view_column_new_with_attributes
-        ("Name", render, "text", 0, NULL);
+        ("Name", render, "text", 0, nullptr);
     gtk_tree_view_append_column(GTK_TREE_VIEW(w), column);
 
     /* pixbuf column, for theme previews */
     render = gtk_cell_renderer_pixbuf_new();
     column = gtk_tree_view_column_new_with_attributes
-        ("Preview", render, "pixbuf", 1, "xalign", 2, NULL);
+        ("Preview", render, "pixbuf", 1, "xalign", 2, nullptr);
     gtk_tree_view_append_column(GTK_TREE_VIEW(w), column);
 
     /* setup the selection handler */
@@ -77,9 +77,9 @@ void theme_setup_tab()
     gtk_tree_selection_set_mode(select, GTK_SELECTION_SINGLE);
     g_signal_connect (G_OBJECT(select), "changed",
                       G_CALLBACK(on_theme_names_selection_changed),
-                      NULL);
+                      nullptr);
 
-    mapping = FALSE;
+    mapping = false;
 }
 
 static void on_theme_names_selection_changed(GtkTreeSelection *sel,
@@ -103,15 +103,15 @@ void on_install_theme_clicked(GtkButton *w, gpointer data)
 {
     GtkWidget *d;
     gint r;
-    gchar *path = NULL;
+    gchar *path = nullptr;
     GtkFileFilter *filter;
 
     d = gtk_file_chooser_dialog_new(_("Choose an Openbox theme"),
                                     GTK_WINDOW(mainwin),
                                     GTK_FILE_CHOOSER_ACTION_OPEN,
-                                    GTK_STOCK_OK, GTK_RESPONSE_OK,
-                                    GTK_STOCK_CANCEL, GTK_RESPONSE_NONE,
-                                    NULL);
+                                    _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                    _("_Open"), GTK_RESPONSE_OK,
+                                    nullptr);
 
     gtk_file_chooser_set_show_hidden(GTK_FILE_CHOOSER(d), FALSE);
     filter = gtk_file_filter_new();
@@ -126,7 +126,7 @@ void on_install_theme_clicked(GtkButton *w, gpointer data)
         path = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(d));
     gtk_widget_destroy(d);
 
-    if (path != NULL) {
+    if (path != nullptr) {
         theme_install(path);
         g_free(path);
     }
@@ -136,14 +136,14 @@ void on_theme_archive_clicked(GtkButton *w, gpointer data)
 {
     GtkWidget *d;
     gint r;
-    gchar *path = NULL;
+    gchar *path = nullptr;
 
     d = gtk_file_chooser_dialog_new(_("Choose an Openbox theme"),
                                     GTK_WINDOW(mainwin),
                                     GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
-                                    GTK_STOCK_OK, GTK_RESPONSE_OK,
-                                    GTK_STOCK_CANCEL, GTK_RESPONSE_NONE,
-                                    NULL);
+                                    _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                    _("_Select"), GTK_RESPONSE_OK,
+                                    nullptr);
 
     gtk_file_chooser_set_show_hidden(GTK_FILE_CHOOSER(d), TRUE);
     r = gtk_dialog_run(GTK_DIALOG(d));
@@ -151,7 +151,7 @@ void on_theme_archive_clicked(GtkButton *w, gpointer data)
         path = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(d));
     gtk_widget_destroy(d);
 
-    if (path != NULL) {
+    if (path != nullptr) {
         archive_create(path);
         g_free(path);
     }
@@ -175,9 +175,8 @@ void theme_load_all()
     GList *it, *next;
     gint i;
     GtkWidget *w;
-    RrFont *active, *inactive, *menu_t, *menu_i, *osd;
 
-    mapping = TRUE;
+    mapping = true;
 
     w = get_widget("theme_names");
     name = tree_get_string("theme/name", "TheBear");
@@ -185,16 +184,16 @@ void theme_load_all()
     for (it = themes; it; it = g_list_next(it))
         g_free(it->data);
     g_list_free(themes);
-    themes = NULL;
+    themes = nullptr;
 
-    p = g_build_filename(g_get_home_dir(), ".themes", NULL);
+    p = g_build_filename(g_get_home_dir(), ".themes", nullptr);
     add_theme_dir(p);
     g_free(p);
 
     {
         GSList *it;
         for (it = obt_paths_data_dirs(paths); it; it = g_slist_next(it)) {
-            p = g_build_filename(it->data, "themes", NULL);
+            p = g_build_filename(it->data, "themes", nullptr);
             add_theme_dir(p);
             g_free(p);
         }
@@ -223,7 +222,7 @@ void theme_load_all()
         gtk_list_store_append(theme_store, &iter);
         gtk_list_store_set(theme_store, &iter,
                            0, it->data, /* the theme's name */
-                           1, NULL,     /* the preview is set later */
+                           1, nullptr,     /* the preview is set later */
                            2, 1.0,      /* all previews are right-aligned */
                            -1);
 
@@ -231,7 +230,7 @@ void theme_load_all()
             GtkTreePath *path;
 
             path = gtk_tree_path_new_from_indices(i, -1);
-            gtk_tree_view_set_cursor(GTK_TREE_VIEW(w), path, NULL, FALSE);
+            gtk_tree_view_set_cursor(GTK_TREE_VIEW(w), path, nullptr, FALSE);
             gtk_tree_path_free(path);
         }
 
@@ -242,7 +241,7 @@ void theme_load_all()
 
     g_free(name);
 
-    mapping = FALSE;
+    mapping = false;
 }
 
 static void add_theme_dir(const gchar *dirname)
@@ -250,16 +249,16 @@ static void add_theme_dir(const gchar *dirname)
     GDir *dir;
     const gchar *n;
 
-    if ((dir = g_dir_open(dirname, 0, NULL))) {
+    if ((dir = g_dir_open(dirname, 0, nullptr))) {
         while ((n = g_dir_read_name(dir))) {
             {
                 gchar *full;
                 full = g_build_filename(dirname, n, "openbox-3",
-                                        "themerc", NULL);
+                                        "themerc", nullptr);
                 if (!g_file_test(full,
                                  G_FILE_TEST_IS_REGULAR |
                                  G_FILE_TEST_IS_SYMLINK))
-                    n = NULL;
+                    n = nullptr;
                 g_free(full);
             }
 

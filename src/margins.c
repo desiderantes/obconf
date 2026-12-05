@@ -20,16 +20,13 @@
 #include "main.h"
 #include "tree.h"
 
-static gboolean mapping = FALSE;
+static bool mapping = false;
 
-void margins_setup_tab()
+void margins_setup_tab(void)
 {
-    GtkWidget *w, *w1, *w2, *w3;
-    GtkSizeGroup *group;
-    gchar *s;
-    gint pos;
+    GtkWidget *w;
 
-    mapping = TRUE;
+    mapping = true;
 
     w = get_widget("margins_left");
     gtk_spin_button_set_value(GTK_SPIN_BUTTON(w),
@@ -47,7 +44,7 @@ void margins_setup_tab()
     gtk_spin_button_set_value(GTK_SPIN_BUTTON(w),
                               tree_get_int("margins/bottom", 0));
 
-    mapping = FALSE;
+    mapping = false;
 }
 
 void on_margins_left_value_changed(GtkSpinButton *w, gpointer data)

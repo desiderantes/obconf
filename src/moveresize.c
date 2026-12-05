@@ -20,7 +20,7 @@
 #include "main.h"
 #include "tree.h"
 
-static gboolean mapping = FALSE;
+static bool mapping = false;
 
 #define POPUP_NONPIXEL 0
 #define POPUP_ALWAYS   1
@@ -45,7 +45,7 @@ void moveresize_setup_tab()
     gint pos, i;
     gboolean opp;
 
-    mapping = TRUE;
+    mapping = true;
 
     w1    = get_widget("resist_window");
     w2    = get_widget("resist_edge");
@@ -131,7 +131,7 @@ void moveresize_setup_tab()
 
     enable_stuff();
 
-    mapping = FALSE;
+    mapping = false;
 }
 
 static void enable_stuff()

@@ -18,11 +18,11 @@
 
 #include "main.h"
 #include "tree.h"
-#include "gettext.h"
+#include <glib/gi18n.h>
 #include <obt/xml.h>
 
 static gboolean   mapping = FALSE;
-static xmlNodePtr saved_custom = NULL;
+static xmlNodePtr saved_custom = nullptr;
 
 #define TITLEBAR_MAXIMIZE 0
 #define TITLEBAR_SHADE    1
@@ -170,7 +170,7 @@ static gint read_doubleclick_action()
     gint max = 0, shade = 0, other = 0;
 
     top = tree_get_node("mouse/context:name=Titlebar"
-                        "/mousebind:button=Left:action=DoubleClick", NULL);
+                        "/mousebind:button=Left:action=DoubleClick", nullptr);
     n = top->children;
 
     /* save the current state */
@@ -180,7 +180,7 @@ static gint read_doubleclick_action()
        without recursion! */
     c = saved_custom;
     while (c) {
-        xmlSetNs(c, NULL);
+        xmlSetNs(c, nullptr);
         if (c->children)
             c = c->children;
         else if (c->next)
@@ -188,7 +188,7 @@ static gint read_doubleclick_action()
         while (c->parent && !c->parent->next)
             c = c->parent;
         if (!c->parent)
-            c = NULL;
+            c = nullptr;
     }
 
     while (n) {
@@ -217,7 +217,7 @@ static void write_doubleclick_action(gint a)
     xmlNodePtr n;
 
     n = tree_get_node("mouse/context:name=Titlebar"
-                      "/mousebind:button=Left:action=DoubleClick", NULL);
+                      "/mousebind:button=Left:action=DoubleClick", nullptr);
 
     /* remove all children */
     while (n->children) {
@@ -226,11 +226,11 @@ static void write_doubleclick_action(gint a)
     }
 
     if (a == TITLEBAR_MAXIMIZE) {
-        n = xmlNewChild(n, NULL, "action", NULL);
-        xmlSetProp(n, "name", "ToggleMaximizeFull");
+        n = xmlNewChild(n, nullptr, BAD_CAST "action", nullptr);
+        xmlSetProp(n, BAD_CAST "name", BAD_CAST "ToggleMaximizeFull");
     } else if (a == TITLEBAR_SHADE) {
-        n = xmlNewChild(n, NULL, "action", NULL);
-        xmlSetProp(n, "name", "ToggleShade");
+        n = xmlNewChild(n, nullptr, BAD_CAST "action", nullptr);
+        xmlSetProp(n, BAD_CAST "name", BAD_CAST "ToggleShade");
     } else {
         xmlNodePtr c = saved_custom->children;
         while (c) {

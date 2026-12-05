@@ -6,67 +6,66 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: obconf 2.0.3\n"
-"Report-Msgid-Bugs-To: http://bugzilla.icculus.org/\n"
-"POT-Creation-Date: 2013-08-11 20:49-0400\n"
+"Report-Msgid-Bugs-To: http://bugzilla.icculus.org\n"
+"POT-Creation-Date: 2025-09-09 10:15-0300\n"
 "PO-Revision-Date: 2007-07-22 15:36+0200\n"
 "Last-Translator: Cyrille Bagard <nocbos@gmail.com>\n"
 "Language-Team: French\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=iso-8859-1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/strings.c:7
+#: data/obconf.desktop.in:3 data/obconf.ui:124
 msgid "Openbox Configuration Manager"
 msgstr "Gestionnaire de configuration d'Openbox"
 
-#: src/strings.c:8
+#: data/obconf.desktop.in:4
+#, fuzzy
+msgid "Configuration Manager"
+msgstr "Gestionnaire de configuration d'Openbox"
+
+#: data/obconf.desktop.in:5
+msgid "Tweak settings for Openbox"
+msgstr ""
+
+#: data/obconf.ui:171
 msgid "<span weight=\"bold\">Theme</span>"
-msgstr "<span weight=\"bold\">Thème</span>"
+msgstr "<span weight=\"bold\">ThÃ¨me</span>"
 
-#: src/strings.c:9 src/strings.c:14 src/strings.c:18 src/strings.c:27
-#: src/strings.c:43 src/strings.c:52 src/strings.c:55 src/strings.c:63
-#: src/strings.c:69 src/strings.c:73 src/strings.c:82 src/strings.c:90
-#: src/strings.c:95 src/strings.c:108 src/strings.c:110 src/strings.c:117
-#: src/strings.c:123 src/strings.c:126 src/strings.c:128 src/strings.c:135
-#: src/strings.c:147 src/strings.c:150 src/strings.c:161 src/strings.c:164
-#: src/strings.c:170 src/strings.c:175 src/strings.c:177 src/strings.c:180
-msgid "    "
-msgstr "    "
-
-#: src/strings.c:10
+#: data/obconf.ui:258
 msgid "_Install a new theme..."
-msgstr "_Installer un nouveau thème..."
+msgstr "_Installer un nouveau thÃ¨me..."
 
-#: src/strings.c:11
+#: data/obconf.ui:316
 msgid "Create a theme _archive (.obt)..."
-msgstr "Créer une _archive de thème (.obt)..."
+msgstr "CrÃ©er une _archive de thÃ¨me (.obt)..."
 
-#: src/strings.c:12
+#: data/obconf.ui:344
 msgid "Theme"
-msgstr "Thème"
+msgstr "ThÃ¨me"
 
-#: src/strings.c:13
+#: data/obconf.ui:365
 msgid "<span weight=\"bold\">Windows</span>"
-msgstr "<span weight=\"bold\">Fenêtres</span>"
+msgstr "<span weight=\"bold\">FenÃªtres</span>"
 
-#: src/strings.c:15
+#: data/obconf.ui:393
 msgid "_Windows retain a border when undecorated"
-msgstr "Les fenêtres sans _décoration conservent une bordure"
+msgstr "Les fenÃªtres sans _dÃ©coration conservent une bordure"
 
-#: src/strings.c:16
+#: data/obconf.ui:409
 msgid "A_nimate iconify and restore"
-msgstr "A_nimer les réductions et les restaurations"
+msgstr "A_nimer les rÃ©ductions et les restaurations"
 
-#: src/strings.c:17
+#: data/obconf.ui:461
 msgid "<span weight=\"bold\">Window Titles</span>"
-msgstr "<span weight=\"bold\">Titres de fenêtre</span>"
+msgstr "<span weight=\"bold\">Titres de fenÃªtre</span>"
 
-#: src/strings.c:19
+#: data/obconf.ui:487
 msgid "_Button order:"
 msgstr "Ordre des _boutons : "
 
-#: src/strings.c:20
+#: data/obconf.ui:501
 msgid ""
 "N - The window's icon\n"
 "D - The all-desktops (sticky) button\n"
@@ -76,15 +75,15 @@ msgid ""
 "M - The maximize button\n"
 "C - The close button"
 msgstr ""
-"N - L'icône de la fenêtre\n"
+"N - L'icÃ´ne de la fenÃªtre\n"
 "D - Le bouton de colle sur tous les bureaux\n"
-"S - Le bouton d'enroulement/déroulement\n"
-"L - L'étiquette (titre de fenêtre)\n"
-"I - Le bouton de réduction\n"
+"S - Le bouton d'enroulement/dÃ©roulement\n"
+"L - L'Ã©tiquette (titre de fenÃªtre)\n"
+"I - Le bouton de rÃ©duction\n"
 "M - Le bouton de maximisation\n"
 "C - Le bouton de fermeture"
 
-#: src/strings.c:28
+#: data/obconf.ui:535
 msgid ""
 "N:\n"
 "L:\n"
@@ -96,19 +95,19 @@ msgstr ""
 "I:\n"
 "M:"
 
-#: src/strings.c:32
+#: data/obconf.ui:552
 msgid ""
 "Window icon\n"
 "Window label (Title)\n"
 "Iconify (Minimize)\n"
 "Maximize"
 msgstr ""
-"Icône de fenêtre\n"
-"Etiquette de fenêtre (titre)\n"
+"IcÃ´ne de fenÃªtre\n"
+"Etiquette de fenÃªtre (titre)\n"
 "Iconifier (minimiser)\n"
 "Maximiser"
 
-#: src/strings.c:36
+#: data/obconf.ui:581
 msgid ""
 "C:\n"
 "S:\n"
@@ -118,499 +117,482 @@ msgstr ""
 "S:\n"
 "D:"
 
-#: src/strings.c:39
+#: data/obconf.ui:597
 msgid ""
 "Close\n"
 "Shade (Roll up)\n"
 "Omnipresent (On all desktops)"
 msgstr ""
 "Fermer\n"
-"Dérouler\n"
-"Omniprésent (sur tous les bureaux)"
+"DÃ©rouler\n"
+"OmniprÃ©sent (sur tous les bureaux)"
 
-#: src/strings.c:42
+#: data/obconf.ui:640
 msgid "<span weight=\"bold\">Fonts</span>"
-msgstr "<span weight=\"bold\">Polices de caractères</span>"
+msgstr "<span weight=\"bold\">Polices de caractÃ¨res</span>"
 
-#: src/strings.c:44
+#: data/obconf.ui:700
 msgid "_Active window title: "
-msgstr "Titre de fenêtre a_ctive : "
+msgstr "Titre de fenÃªtre a_ctive : "
 
-#: src/strings.c:45
+#: data/obconf.ui:714
 msgid "_Inactive window title: "
-msgstr "Titre de fenêtre _inactive : "
+msgstr "Titre de fenÃªtre _inactive : "
 
-#: src/strings.c:46
+#: data/obconf.ui:728
 msgid "Menu _header: "
-msgstr "_En-tête de menu : "
+msgstr "_En-tÃªte de menu : "
 
-#: src/strings.c:47
+#: data/obconf.ui:742
 msgid "_Menu Item: "
-msgstr "Elément de _menu : "
+msgstr "ElÃ©ment de _menu : "
 
-#: src/strings.c:48
+#: data/obconf.ui:756
 msgid "Active _On-screen display: "
 msgstr ""
 
-#: src/strings.c:49
+#: data/obconf.ui:782
 msgid "Inactive O_n-screen display: "
 msgstr ""
 
-#: src/strings.c:50
+#: data/obconf.ui:852
 msgid "Appearance"
 msgstr "Apparence"
 
-#: src/strings.c:51 src/strings.c:107
+#: data/obconf.ui:873 data/obconf.ui:1843
 msgid "<span weight=\"bold\">Focusing Windows</span>"
-msgstr "<span weight=\"bold\">Focus des fenêtres</span>"
+msgstr "<span weight=\"bold\">Focus des fenÃªtres</span>"
 
-#: src/strings.c:53
+#: data/obconf.ui:892
 msgid "Focus _new windows when they appear"
-msgstr "Donner le focus aux _nouvelles fenêtres quand elles apparaissent"
+msgstr "Donner le focus aux _nouvelles fenÃªtres quand elles apparaissent"
 
-#: src/strings.c:54
+#: data/obconf.ui:930
 msgid "<span weight=\"bold\">Placing Windows</span>"
-msgstr "<span weight=\"bold\">Placement des fenêtres</span>"
+msgstr "<span weight=\"bold\">Placement des fenÃªtres</span>"
 
-#: src/strings.c:56
+#: data/obconf.ui:949
 msgid "_Place new windows under the mouse pointer"
-msgstr "_Placer les nouvelles fenêtres sous le pointeur de la souris"
+msgstr "_Placer les nouvelles fenÃªtres sous le pointeur de la souris"
 
-#: src/strings.c:57
-msgid "_Center new windows when they are placed"
-msgstr "_Centrer les nouvelles fenêtres quand elles sont placées"
-
-#: src/strings.c:58
+#: data/obconf.ui:975
 msgid "Prefer to place new windows _on:"
-msgstr "Placer de préférence les n_ouvelles fenêtres sur :"
+msgstr "Placer de prÃ©fÃ©rence les n_ouvelles fenÃªtres sur :"
 
-#: src/strings.c:59
-msgid "All monitors"
-msgstr "Tous les écrans"
+#: data/obconf.ui:991
+#, fuzzy
+msgid "The primary monitor"
+msgstr "L'Ã©cran actif"
 
-#: src/strings.c:60
+#: data/obconf.ui:992
 msgid "The active monitor"
-msgstr "L'écran actif"
+msgstr "L'Ã©cran actif"
 
-#: src/strings.c:61
+#: data/obconf.ui:993
 msgid "The monitor with the mouse"
-msgstr "L'écran avec la souris"
+msgstr "L'Ã©cran avec la souris"
 
-#: src/strings.c:62
+#: data/obconf.ui:994
+msgid "All monitors"
+msgstr "Tous les Ã©crans"
+
+#: data/obconf.ui:1035
 msgid "<span weight=\"bold\">Primary Monitor</span>"
 msgstr ""
 
-#: src/strings.c:64
+#: data/obconf.ui:1060
 msgid ""
 "The primary monitor is where Openbox will place dialogs, such as the one "
 "used for cycling windows."
 msgstr ""
 
-#: src/strings.c:65
+#: data/obconf.ui:1088
 msgid "Primary _monitor:"
 msgstr ""
 
-#: src/strings.c:66
+#: data/obconf.ui:1104
 msgid "Fixed Monitor"
 msgstr ""
 
-#: src/strings.c:67
+#: data/obconf.ui:1105
 msgid "Active Monitor"
 msgstr ""
 
-#: src/strings.c:68
+#: data/obconf.ui:1106
 msgid "Monitor With Mouse Pointer"
 msgstr ""
 
-#: src/strings.c:70
+#: data/obconf.ui:1133
 msgid "_Fixed monitor:"
 msgstr ""
 
-#: src/strings.c:71
+#: data/obconf.ui:1184
 msgid "Windows"
-msgstr "Fenêtres"
+msgstr "FenÃªtres"
 
-#: src/strings.c:72
+#: data/obconf.ui:1205
 msgid "<span weight=\"bold\">Moving and Resizing Windows</span>"
-msgstr "<span weight=\"bold\">Déplacer et redimensionner les fenêtres</span>"
+msgstr "<span weight=\"bold\">DÃ©placer et redimensionner les fenÃªtres</span>"
 
-#: src/strings.c:74
+#: data/obconf.ui:1224
 msgid "Update the window contents while _resizing"
-msgstr "Mettre à jour le contenu d'une fenêtre _redimensionnée"
+msgstr "Mettre Ã  jour le contenu d'une fenÃªtre _redimensionnÃ©e"
 
-#: src/strings.c:75
+#: data/obconf.ui:1247
 msgid "Drag _threshold distance:"
 msgstr "Distance de _seuil pour le Drag :"
 
-#: src/strings.c:76 src/strings.c:78 src/strings.c:80 src/strings.c:100
-#: src/strings.c:105 src/strings.c:138 src/strings.c:140 src/strings.c:142
-#: src/strings.c:144
+#: data/obconf.ui:1279 data/obconf.ui:1335 data/obconf.ui:1391
+#: data/obconf.ui:1684 data/obconf.ui:1769 data/obconf.ui:2517
+#: data/obconf.ui:2659 data/obconf.ui:2785 data/obconf.ui:2920
 msgid "px"
 msgstr "px"
 
-#: src/strings.c:77
+#: data/obconf.ui:1303
 msgid "Amount of resistance against other _windows:"
-msgstr "Force de résistance contre les autres _fenêtres :"
+msgstr "Force de rÃ©sistance contre les autres _fenÃªtres :"
 
-#: src/strings.c:79
+#: data/obconf.ui:1359
 msgid "Amount of resistance against screen _edges:"
-msgstr "Force de résistance contre les b_ords de l'écran :"
+msgstr "Force de rÃ©sistance contre les b_ords de l'Ã©cran :"
 
-#: src/strings.c:81
+#: data/obconf.ui:1408
 msgid "_Switch desktops when moving a window past the screen edge"
 msgstr ""
-"Ba_sculer d'un bureau à un autre quand une fenêtre déplacée dépasse le bord "
-"de l'écran."
+"Ba_sculer d'un bureau Ã  un autre quand une fenÃªtre dÃ©placÃ©e dÃ©passe le bord "
+"de l'Ã©cran."
 
-#: src/strings.c:83
+#: data/obconf.ui:1432
 msgid "_Amount of time to wait before switching:"
-msgstr "Temps à _attendre avant le basculement :"
+msgstr "Temps Ã  _attendre avant le basculement :"
 
-#: src/strings.c:84 src/strings.c:115 src/strings.c:122 src/strings.c:130
-#: src/strings.c:179 src/strings.c:182
+#: data/obconf.ui:1464 data/obconf.ui:1971 data/obconf.ui:2118
+#: data/obconf.ui:2275 data/obconf.ui:3458 data/obconf.ui:3515
 msgid "ms"
 msgstr "ms"
 
-#: src/strings.c:85
+#: data/obconf.ui:1503
 msgid "<span weight=\"bold\">Information Dialog</span>"
-msgstr "<span weight=\"bold\">Boîte d'information</span>"
+msgstr "<span weight=\"bold\">BoÃ®te d'information</span>"
 
-#: src/strings.c:86
+#: data/obconf.ui:1528
 msgid "Show _information dialog:"
-msgstr "Afficher la boîte d'_information :"
+msgstr "Afficher la boÃ®te d'_information :"
 
-#: src/strings.c:87
+#: data/obconf.ui:1544
 msgid "When resizing terminal windows"
-msgstr "Lors du redimensionnement d'une fenêtre de Terminal"
+msgstr "Lors du redimensionnement d'une fenÃªtre de Terminal"
 
-#: src/strings.c:88
+#: data/obconf.ui:1545
 msgid "Always"
 msgstr "Toujours"
 
-#: src/strings.c:89
+#: data/obconf.ui:1546
 msgid "Never"
 msgstr "Jamais"
 
-#: src/strings.c:91
+#: data/obconf.ui:1579
 msgid "Information dialog's _position:"
-msgstr "_Position de la boîte d'information :"
+msgstr "_Position de la boÃ®te d'information :"
 
-#: src/strings.c:92
+#: data/obconf.ui:1595
 msgid "Centered on the window"
-msgstr "Centré sur la fenêtre"
+msgstr "CentrÃ© sur la fenÃªtre"
 
-#: src/strings.c:93
+#: data/obconf.ui:1596
 msgid "Above the window"
-msgstr "Au-dessus de la fenêtre"
+msgstr "Au-dessus de la fenÃªtre"
 
-#: src/strings.c:94
+#: data/obconf.ui:1597
 msgid "Fixed position on screen"
-msgstr "Position fixe à l'écran"
+msgstr "Position fixe Ã  l'Ã©cran"
 
-#: src/strings.c:96
+#: data/obconf.ui:1630
 msgid "Fixed _x position:"
-msgstr "Position _x fixée :"
+msgstr "Position _x fixÃ©e :"
 
-#: src/strings.c:97 src/strings.c:102
+#: data/obconf.ui:1646 data/obconf.ui:1731
 msgid "Centered"
-msgstr "Centré"
+msgstr "CentrÃ©"
 
-#: src/strings.c:98
+#: data/obconf.ui:1647
 msgid "From left edge"
 msgstr "Depuis le bord gauche"
 
-#: src/strings.c:99
+#: data/obconf.ui:1648
 msgid "From right edge"
 msgstr "Depuis le bord droit"
 
-#: src/strings.c:101
+#: data/obconf.ui:1715
 msgid "Fixed _y position:"
-msgstr "Position _y fixée :"
+msgstr "Position _y fixÃ©e :"
 
-#: src/strings.c:103
+#: data/obconf.ui:1732
 msgid "From top edge"
-msgstr "Depuis le bord supérieur"
+msgstr "Depuis le bord supÃ©rieur"
 
-#: src/strings.c:104
+#: data/obconf.ui:1733
 msgid "From bottom edge"
-msgstr "Depuis le bord inférieur"
+msgstr "Depuis le bord infÃ©rieur"
 
-#: src/strings.c:106
+#: data/obconf.ui:1822
 msgid "Move & Resize"
-msgstr "Déplacer et redimensionner"
+msgstr "DÃ©placer et redimensionner"
 
-#: src/strings.c:109
+#: data/obconf.ui:1862
 msgid "_Focus windows when the mouse pointer moves over them"
-msgstr "Donner le f_ocus aux fenêtres quand la souris les survole"
+msgstr "Donner le f_ocus aux fenÃªtres quand la souris les survole"
 
-#: src/strings.c:111
+#: data/obconf.ui:1885
 msgid "Move focus under the mouse when _switching desktops"
 msgstr ""
 "Placer le focus en-dessous de la souris lors d'un _basculement de bureau"
 
-#: src/strings.c:112
+#: data/obconf.ui:1901
 msgid "Move focus _under the mouse when the mouse is not moving"
 msgstr "Place le focus en-de_ssous de la souris quand la souris ne bouge pas"
 
-#: src/strings.c:113
+#: data/obconf.ui:1917
 msgid "_Raise windows when the mouse pointer moves over them"
-msgstr "_Réhausser les fenêtres quand la souris se déplace au-dessus d'elles"
+msgstr "_RÃ©hausser les fenÃªtres quand la souris se dÃ©place au-dessus d'elles"
 
-#: src/strings.c:114
+#: data/obconf.ui:1940
 msgid "_Delay before focusing and raising windows:"
-msgstr "_Délai avant de donner le focus et de réhausser les fenêtres :"
+msgstr "_DÃ©lai avant de donner le focus et de rÃ©hausser les fenÃªtres :"
 
-#: src/strings.c:116
+#: data/obconf.ui:2017
 msgid "<span weight=\"bold\">Titlebar</span>"
 msgstr "<span weight=\"bold\">Barre de titre</span>"
 
-#: src/strings.c:118
+#: data/obconf.ui:2043
 msgid "Double click on the _titlebar:"
 msgstr "Double-clic sur la barre de _titre :"
 
-#: src/strings.c:119
+#: data/obconf.ui:2059
 msgid "Maximizes the window"
-msgstr "Maximise la fenêtre"
+msgstr "Maximise la fenÃªtre"
 
-#: src/strings.c:120
+#: data/obconf.ui:2060
 msgid "Shades the window"
-msgstr "Déroule la fenêtre"
+msgstr "DÃ©roule la fenÃªtre"
 
-#: src/strings.c:121
+#: data/obconf.ui:2086
 msgid "Double click ti_me:"
-msgstr "D_urée d'un double-clic :"
+msgstr "D_urÃ©e d'un double-clic :"
 
-#: src/strings.c:124
+#: data/obconf.ui:2160
+msgid "    "
+msgstr "    "
+
+#: data/obconf.ui:2185
 msgid "Mouse"
 msgstr "Souris"
 
-#: src/strings.c:125
+#: data/obconf.ui:2200
 msgid "<span weight=\"bold\">Desktops</span>"
 msgstr "<span weight=\"bold\">Bureaux</span>"
 
-#: src/strings.c:127
+#: data/obconf.ui:2219
 msgid "_Show a notification when switching desktops"
 msgstr "Afficher une notification lor_s du changement de bureau"
 
-#: src/strings.c:129
+#: data/obconf.ui:2243
 msgid "_Amount of time to show the notification for:"
-msgstr "Délai pour montrer la notific_ation :"
+msgstr "DÃ©lai pour montrer la notific_ation :"
 
-#: src/strings.c:131
+#: data/obconf.ui:2299
 msgid "_Number of desktops: "
 msgstr "_Nombre de bureaux :"
 
-#: src/strings.c:132
+#: data/obconf.ui:2337
 msgid "_Desktop names:"
 msgstr "Noms des _bureaux :"
 
-#: src/strings.c:133
+#: data/obconf.ui:2381
 msgid "Desktops"
 msgstr "Bureaux"
 
-#: src/strings.c:134
+#: data/obconf.ui:2396
 msgid "<span weight=\"bold\">Desktop Margins</span>"
 msgstr "<span weight=\"bold\">Marges de bureau</span>"
 
-#: src/strings.c:136
+#: data/obconf.ui:2417
 msgid ""
 "Desktop margins are reserved areas on the edge of your screen.  New windows "
 "will not be placed within a margin, and maximized windows will not cover "
 "them."
 msgstr ""
-"Les marges de bureau sont des zones réservées sur les bords de votre écran. "
-"Les nouvelles fenêtres n'y seront pas placées, et les fenêtres maximisées ne "
+"Les marges de bureau sont des zones rÃ©servÃ©es sur les bords de votre Ã©cran. "
+"Les nouvelles fenÃªtres n'y seront pas placÃ©es, et les fenÃªtres maximisÃ©es ne "
 "les recouvriront pas."
 
-#: src/strings.c:137
+#: data/obconf.ui:2468
 msgid "_Top"
 msgstr "_Haut"
 
-#: src/strings.c:139
+#: data/obconf.ui:2610
 msgid "_Left"
 msgstr "_Gauche"
 
-#: src/strings.c:141
+#: data/obconf.ui:2736
 msgid "_Right"
 msgstr "_Droite"
 
-#: src/strings.c:143
+#: data/obconf.ui:2871
 msgid "_Bottom"
 msgstr "_Bas"
 
-#: src/strings.c:145
+#: data/obconf.ui:3003
 msgid "Margins"
 msgstr "Marges"
 
-#: src/strings.c:146
+#: data/obconf.ui:3024
 msgid "<span weight=\"bold\">Dock</span>"
 msgstr "<span weight=\"bold\">Dock</span>"
 
-#: src/strings.c:148
+#: data/obconf.ui:3040
 msgid ""
 "The dock is a special container for \"dockapps\", or dock applications.  It "
 "is not visible on screen until a dockapp is run.  Dockapps can be used to "
 "show things like a clock, or to provide you with a system tray."
 msgstr ""
-"Le dock est un conteneur spécial pour les \"dockapps\", ou les applications "
-"dockables. Il n'est pas visible à l'écran jusqu'à ce qu'une telle "
-"application soit lancée.  Les applications dockables peuvent être utilisées "
+"Le dock est un conteneur spÃ©cial pour les \"dockapps\", ou les applications "
+"dockables. Il n'est pas visible Ã  l'Ã©cran jusqu'Ã  ce qu'une telle "
+"application soit lancÃ©e.  Les applications dockables peuvent Ãªtre utilisÃ©es "
 "pour afficher des choses comme une horloge, ou pour vous fournir un systray."
 
-#: src/strings.c:149
+#: data/obconf.ui:3068
 msgid "<span weight=\"bold\">Position</span>"
 msgstr "<span weight=\"bold\">Position</span>"
 
-#: src/strings.c:151
+#: data/obconf.ui:3094
 msgid "_Position:"
 msgstr "_Position :"
 
-#: src/strings.c:152
+#: data/obconf.ui:3110
 msgid "Top Left"
-msgstr "En haut à gauche"
+msgstr "En haut Ã  gauche"
 
-#: src/strings.c:153
+#: data/obconf.ui:3111
 msgid "Top"
 msgstr "En haut"
 
-#: src/strings.c:154
+#: data/obconf.ui:3112
 msgid "Top Right"
-msgstr "En haut à droite"
+msgstr "En haut Ã  droite"
 
-#: src/strings.c:155
+#: data/obconf.ui:3113
 msgid "Left"
 msgstr "A gauche"
 
-#: src/strings.c:156
+#: data/obconf.ui:3114
 msgid "Right"
 msgstr "A droite"
 
-#: src/strings.c:157
+#: data/obconf.ui:3115
 msgid "Bottom Left"
-msgstr "En bas à gauche"
+msgstr "En bas Ã  gauche"
 
-#: src/strings.c:158
+#: data/obconf.ui:3116
 msgid "Bottom"
 msgstr "En bas"
 
-#: src/strings.c:159
+#: data/obconf.ui:3117
 msgid "Bottom Right"
-msgstr "En bas à droite"
+msgstr "En bas Ã  droite"
 
-#: src/strings.c:160
+#: data/obconf.ui:3118
 msgid "Floating"
 msgstr "Flottante"
 
-#: src/strings.c:162
+#: data/obconf.ui:3145
 msgid "_Floating position:"
 msgstr "Position _flottante :"
 
-#: src/strings.c:163
+#: data/obconf.ui:3176
 msgid "x"
 msgstr "x"
 
-#: src/strings.c:165
+#: data/obconf.ui:3210
 msgid "Allow _windows to be placed within the dock's area"
-msgstr "Permettre aux fenêtres d'être placées dans la _zone de Dock"
+msgstr "Permettre aux fenÃªtres d'Ãªtre placÃ©es dans la _zone de Dock"
 
-#: src/strings.c:166
+#: data/obconf.ui:3234
 msgid "_Orientation: "
 msgstr "_Orientation :"
 
-#: src/strings.c:167
+#: data/obconf.ui:3250
 msgid "Vertical"
 msgstr "Verticale"
 
-#: src/strings.c:168
+#: data/obconf.ui:3251
 msgid "Horizontal"
 msgstr "Horizontale"
 
-#: src/strings.c:169
+#: data/obconf.ui:3292
 msgid "<span weight=\"bold\">Stacking</span>"
 msgstr "<span weight=\"bold\">Emplilement</span>"
 
-#: src/strings.c:171
+#: data/obconf.ui:3311
 msgid "Keep dock _above other windows"
-msgstr "Garder les Docks au-dess_us des autres fenêtres"
+msgstr "Garder les Docks au-dess_us des autres fenÃªtres"
 
-#: src/strings.c:172
+#: data/obconf.ui:3327
 msgid "A_llow dock to be both above and below windows"
-msgstr "Autoriser les Docks à être en-dessous _et au-dessus des fenêtres"
+msgstr "Autoriser les Docks Ã  Ãªtre en-dessous _et au-dessus des fenÃªtres"
 
-#: src/strings.c:173
+#: data/obconf.ui:3344
 msgid "Keep dock _below other windows"
-msgstr "Garder les Docks en-des_sous des autres fenêtres"
+msgstr "Garder les Docks en-des_sous des autres fenÃªtres"
 
-#: src/strings.c:174
+#: data/obconf.ui:3383
 msgid "<span weight=\"bold\">Hiding</span>"
 msgstr "<span weight=\"bold\">Dissimulation</span>"
 
-#: src/strings.c:176
+#: data/obconf.ui:3402
 msgid "_Hide off screen"
-msgstr "Cac_her de l'écran"
+msgstr "Cac_her de l'Ã©cran"
 
-#: src/strings.c:178
+#: data/obconf.ui:3426
 msgid "_Delay before hiding:"
-msgstr "_Délai avant de cacher :"
+msgstr "_DÃ©lai avant de cacher :"
 
-#: src/strings.c:181
+#: data/obconf.ui:3483
 msgid "Delay before _showing:"
-msgstr "Délai avant de _montrer :"
+msgstr "DÃ©lai avant de _montrer :"
 
-#: src/strings.c:183
+#: data/obconf.ui:3547
 msgid "Dock"
 msgstr "Dock"
 
-#: src/strings.c:184
+#: data/obconf.ui:3576
 msgid "Abo_ut"
 msgstr "_A propos"
 
-#: src/strings.c:185
-msgid "About ObConf"
-msgstr "A propos d'ObConf"
+#: data/obconf.ui:3604
+msgid "_Close"
+msgstr ""
 
-#: src/strings.c:186
-msgid "<span weight=\"bold\" size=\"xx-large\">ObConf VERSION</span>"
-msgstr "<span weight=\"bold\" size=\"xx-large\">ObConf VERSION</span>"
-
-#: src/strings.c:187
+#: data/obconf.ui:3642
 msgid "A preferences manager for Openbox"
-msgstr "Un gestionnaire de préférences pour Openbox"
+msgstr "Un gestionnaire de prÃ©fÃ©rences pour Openbox"
 
-#: src/strings.c:188
-msgid ""
-"Copyright (c) 2003-2008\n"
-"Dana Jansens <danakj@orodu.net>\n"
-"Tim Riley <tr@slackzone.org>\n"
-"Javeed Shaikh <syscrash2k@gmail.com>"
-msgstr ""
-"Copyright (c) 2003-2008\n"
-"Dana Jansens <danakj@orodu.net>\n"
-"Tim Riley <tr@slackzone.org>\n"
-"Javeed Shaikh <syscrash2k@gmail.com>"
-
-#: src/strings.c:192
-msgid "window1"
-msgstr "window1"
-
-#: src/strings.c:193
-msgid "<span weight=\"bold\">Press the key you wish to bind...</span>"
-msgstr ""
-"<span weight=\"bold\">Pressez la touche que vous souhaitez attacher...</span>"
-
-#: src/main.c:62
+#: src/main.c:63
 msgid "ObConf Error"
 msgstr ""
 
-#: src/main.c:76 src/main.c:78 src/main.c:80
+#: src/main.c:77 src/main.c:79 src/main.c:81
+#, c-format
 msgid "Copyright (c)"
 msgstr "Copyright (c)"
 
-#: src/main.c:91
+#: src/main.c:92
+#, c-format
 msgid "Syntax: obconf [options] [ARCHIVE.obt]\n"
 msgstr "Syntaxe : obconf [options] [ARCHIVE.obt]\n"
 
-#: src/main.c:92
+#: src/main.c:93
+#, c-format
 msgid ""
 "\n"
 "Options:\n"
@@ -618,39 +600,45 @@ msgstr ""
 "\n"
 "Options :\n"
 
-#: src/main.c:93
+#: src/main.c:94
+#, c-format
 msgid "  --help                Display this help and exit\n"
 msgstr "  --help                Afficher cette aide et quitter\n"
 
-#: src/main.c:94
+#: src/main.c:95
+#, c-format
 msgid "  --version             Display the version and exit\n"
 msgstr "  --version             Afficher la version et quitter\n"
 
-#: src/main.c:95
+#: src/main.c:96
+#, c-format
 msgid "  --install ARCHIVE.obt Install the given theme archive and select it\n"
 msgstr ""
-"  --install ARCHIVE.obt Installer l'archive de thème donnée et la "
-"sélectionner\n"
+"  --install ARCHIVE.obt Installer l'archive de thÃ¨me donnÃ©e et la "
+"sÃ©lectionner\n"
 
-#: src/main.c:96
+#: src/main.c:97
+#, c-format
 msgid ""
 "  --archive THEME       Create a theme archive from the given theme "
 "directory\n"
 msgstr ""
-"  --archive THEME       Créer une archive de thème à partir du répertoire de "
-"thème courant\n"
-
-#: src/main.c:97
-msgid "  --config-file FILE    Specify the path to the config file to use\n"
-msgstr ""
-"  --config-file FILE    Spécifie le chemin du fichier de configuration à "
-"utiliser\n"
+"  --archive THEME       CrÃ©er une archive de thÃ¨me Ã  partir du rÃ©pertoire de "
+"thÃ¨me courant\n"
 
 #: src/main.c:98
+#, c-format
+msgid "  --config-file FILE    Specify the path to the config file to use\n"
+msgstr ""
+"  --config-file FILE    SpÃ©cifie le chemin du fichier de configuration Ã  "
+"utiliser\n"
+
+#: src/main.c:99
+#, c-format
 msgid "  --tab NUMBER          Switch to tab number NUMBER on startup\n"
 msgstr ""
 
-#: src/main.c:99
+#: src/main.c:100
 #, c-format
 msgid ""
 "\n"
@@ -658,42 +646,51 @@ msgid ""
 "\n"
 msgstr ""
 "\n"
-"Veuillez soumettre les rapports de bogues à %s\n"
+"Veuillez soumettre les rapports de bogues Ã  %s\n"
 "\n"
 
-#: src/main.c:115
+#. no args left
+#: src/main.c:116
+#, c-format
 msgid "--install requires an argument\n"
 msgstr "--install requiert un argument\n"
 
-#: src/main.c:121
+#. no args left
+#: src/main.c:122
+#, c-format
 msgid "--archive requires an argument\n"
 msgstr "--archive requiert un argument\n"
 
-#: src/main.c:127
+#. no args left
+#: src/main.c:128
+#, c-format
 msgid "--config-file requires an argument\n"
 msgstr "--config-file requiert un argument\n"
 
-#: src/main.c:133
+#. no args left
+#: src/main.c:134
+#, c-format
 msgid "--tab requires an argument\n"
 msgstr ""
 
-#: src/main.c:225
+#: src/main.c:230
+#, fuzzy
 msgid ""
-"Failed to load the obconf.glade interface file. You have probably failed to "
+"Failed to load the obconf.ui interface file. You have probably failed to "
 "install ObConf properly."
 msgstr ""
 "Echec du chargement du fichier d'interface obconf.glade. Vous n'avez "
-"probablement pas installé ObConf correctement."
+"probablement pas installÃ© ObConf correctement."
 
-#: src/main.c:251
+#: src/main.c:258
 msgid ""
 "Failed to load an rc.xml. You have probably failed to install Openbox "
 "properly."
 msgstr ""
 "Echec du chargement d'un fichier rc.xml. Vous n'avez probablement pas "
-"installé ObConf correctement."
+"installÃ© ObConf correctement."
 
-#: src/main.c:264
+#: src/main.c:271
 #, c-format
 msgid ""
 "Error while parsing the Openbox configuration file.  Your configuration file "
@@ -712,21 +709,21 @@ msgstr "(bureau sans nom)"
 
 #: src/theme.c:109 src/theme.c:141
 msgid "Choose an Openbox theme"
-msgstr "Choisir un thème Openbox"
+msgstr "Choisir un thÃ¨me Openbox"
 
 #: src/theme.c:118
 msgid "Openbox theme archives"
-msgstr "Archives de thème Openbox"
+msgstr "Archives de thÃ¨me Openbox"
 
 #: src/archive.c:40
 #, c-format
 msgid "\"%s\" was installed to %s"
-msgstr "\"%s\" a été installé dans %s"
+msgstr "\"%s\" a Ã©tÃ© installÃ© dans %s"
 
 #: src/archive.c:65
 #, c-format
 msgid "\"%s\" was successfully created"
-msgstr "\"%s\" a été créé avec succès"
+msgstr "\"%s\" a Ã©tÃ© crÃ©Ã© avec succÃ¨s"
 
 #: src/archive.c:101
 #, c-format
@@ -735,8 +732,8 @@ msgid ""
 "The following errors were reported:\n"
 "%s"
 msgstr ""
-"Impossible de créer l'archive de thème \"%s\".\n"
-"Les erreurs suivantes ont été rapportées :\n"
+"Impossible de crÃ©er l'archive de thÃ¨me \"%s\".\n"
+"Les erreurs suivantes ont Ã©tÃ© rapportÃ©es :\n"
 "%s"
 
 #: src/archive.c:106 src/archive.c:202
@@ -747,17 +744,17 @@ msgstr "Impossible de lancer la commande \"tar\" : %s"
 #: src/archive.c:126
 #, c-format
 msgid "Unable to create directory \"%s\": %s"
-msgstr "Impossible de créer le répertoire \"%s\" : %s"
+msgstr "Impossible de crÃ©er le rÃ©pertoire \"%s\" : %s"
 
 #: src/archive.c:148
 #, c-format
 msgid "\"%s\" does not appear to be a valid Openbox theme directory"
-msgstr "\"%s\" n'a pas l'air d'être un répertoire de thème Openbox valide"
+msgstr "\"%s\" n'a pas l'air d'Ãªtre un rÃ©pertoire de thÃ¨me Openbox valide"
 
 #: src/archive.c:158
 #, c-format
 msgid "Unable to move to directory \"%s\": %s"
-msgstr "Impossible de déplacer le répertoire \"%s\" : %s"
+msgstr "Impossible de dÃ©placer le rÃ©pertoire \"%s\" : %s"
 
 #: src/archive.c:209
 #, c-format
@@ -769,11 +766,39 @@ msgid ""
 "%s"
 msgstr ""
 "Impossible d'extraire le fichier \"%s\".\n"
-"Veuillez vous assurer que \"%s\" est disponible en écriture et que le "
-"fichier est une archive de thème Openbox valide.\n"
-"Les erreurs suivantes ont été rapportées :\n"
+"Veuillez vous assurer que \"%s\" est disponible en Ã©criture et que le "
+"fichier est une archive de thÃ¨me Openbox valide.\n"
+"Les erreurs suivantes ont Ã©tÃ© rapportÃ©es :\n"
 "%s"
 
-#: src/mouse.c:72
+#: src/mouse.c:71
 msgid "Custom actions"
-msgstr "Actions personnalisées"
+msgstr "Actions personnalisÃ©es"
+
+#~ msgid "About ObConf"
+#~ msgstr "A propos d'ObConf"
+
+#~ msgid "<span weight=\"bold\" size=\"xx-large\">ObConf VERSION</span>"
+#~ msgstr "<span weight=\"bold\" size=\"xx-large\">ObConf VERSION</span>"
+
+#~ msgid "window1"
+#~ msgstr "window1"
+
+#~ msgid "<span weight=\"bold\">Press the key you wish to bind...</span>"
+#~ msgstr ""
+#~ "<span weight=\"bold\">Pressez la touche que vous souhaitez attacher...</"
+#~ "span>"
+
+#~ msgid "_Center new windows when they are placed"
+#~ msgstr "_Centrer les nouvelles fenÃªtres quand elles sont placÃ©es"
+
+#~ msgid ""
+#~ "Copyright (c) 2003-2008\n"
+#~ "Dana Jansens <danakj@orodu.net>\n"
+#~ "Tim Riley <tr@slackzone.org>\n"
+#~ "Javeed Shaikh <syscrash2k@gmail.com>"
+#~ msgstr ""
+#~ "Copyright (c) 2003-2008\n"
+#~ "Dana Jansens <danakj@orodu.net>\n"
+#~ "Tim Riley <tr@slackzone.org>\n"
+#~ "Javeed Shaikh <syscrash2k@gmail.com>"

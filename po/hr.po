@@ -6,69 +6,68 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: obconf 2.0.3\n"
-"Report-Msgid-Bugs-To: http://bugzilla.icculus.org/\n"
-"POT-Creation-Date: 2013-08-11 20:49-0400\n"
+"Report-Msgid-Bugs-To: http://bugzilla.icculus.org\n"
+"POT-Creation-Date: 2025-09-09 10:15-0300\n"
 "PO-Revision-Date: 2009-04-16 12:18+0100\n"
 "Last-Translator: boljsa <asjlob AT vip.hr>\n"
 "Language-Team: Croatian <asjlob AT vip.hr>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=iso-8859-2\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Poedit-Language: Croatian\n"
 "X-Poedit-Country: CROATIA\n"
 
-#: src/strings.c:7
+#: data/obconf.desktop.in:3 data/obconf.ui:124
 msgid "Openbox Configuration Manager"
 msgstr "Openbox Upravitelj Konfiguracije"
 
-#: src/strings.c:8
+#: data/obconf.desktop.in:4
+#, fuzzy
+msgid "Configuration Manager"
+msgstr "Openbox Upravitelj Konfiguracije"
+
+#: data/obconf.desktop.in:5
+msgid "Tweak settings for Openbox"
+msgstr ""
+
+#: data/obconf.ui:171
 msgid "<span weight=\"bold\">Theme</span>"
 msgstr "<span weight=\"bold\">Tema</span>"
 
-#: src/strings.c:9 src/strings.c:14 src/strings.c:18 src/strings.c:27
-#: src/strings.c:43 src/strings.c:52 src/strings.c:55 src/strings.c:63
-#: src/strings.c:69 src/strings.c:73 src/strings.c:82 src/strings.c:90
-#: src/strings.c:95 src/strings.c:108 src/strings.c:110 src/strings.c:117
-#: src/strings.c:123 src/strings.c:126 src/strings.c:128 src/strings.c:135
-#: src/strings.c:147 src/strings.c:150 src/strings.c:161 src/strings.c:164
-#: src/strings.c:170 src/strings.c:175 src/strings.c:177 src/strings.c:180
-msgid "    "
-msgstr "    "
-
-#: src/strings.c:10
+#: data/obconf.ui:258
 msgid "_Install a new theme..."
 msgstr "_Instaliraj novu temu..."
 
-#: src/strings.c:11
+#: data/obconf.ui:316
 msgid "Create a theme _archive (.obt)..."
 msgstr "Kreiraj _arhivu teme (.obt)..."
 
-#: src/strings.c:12
+#: data/obconf.ui:344
 msgid "Theme"
 msgstr "Tema"
 
-#: src/strings.c:13
+#: data/obconf.ui:365
 msgid "<span weight=\"bold\">Windows</span>"
 msgstr "<span weight=\"bold\">Prozori</span>"
 
-#: src/strings.c:15
+#: data/obconf.ui:393
 msgid "_Windows retain a border when undecorated"
-msgstr "_Prozori zadræavaju obrub kada su neukraπeni"
+msgstr "_Prozori zadr≈æavaju obrub kada su neukra≈°eni"
 
-#: src/strings.c:16
+#: data/obconf.ui:409
 msgid "A_nimate iconify and restore"
-msgstr "A_nimiraj ikoniziranje i vraÊanje"
+msgstr "A_nimiraj ikoniziranje i vraƒáanje"
 
-#: src/strings.c:17
+#: data/obconf.ui:461
 msgid "<span weight=\"bold\">Window Titles</span>"
 msgstr "<span weight=\"bold\">Naslovi Prozora</span>"
 
-#: src/strings.c:19
+#: data/obconf.ui:487
 msgid "_Button order:"
 msgstr "_Redoslijed dugmadi:"
 
-#: src/strings.c:20
+#: data/obconf.ui:501
 msgid ""
 "N - The window's icon\n"
 "D - The all-desktops (sticky) button\n"
@@ -79,14 +78,14 @@ msgid ""
 "C - The close button"
 msgstr ""
 "N - Ikona prozora\n"
-"D - Dugme sve radne povrπine\n"
+"D - Dugme sve radne povr≈°ine\n"
 "S - Dugme skrivanja\n"
 "L - Oznaka (naslov prozora)\n"
 "I - Dugme minimizacije\n"
 "M - Dugme maksimizacije\n"
 "C - Dugme izlaza"
 
-#: src/strings.c:28
+#: data/obconf.ui:535
 msgid ""
 "N:\n"
 "L:\n"
@@ -98,7 +97,7 @@ msgstr ""
 "I:\n"
 "M:"
 
-#: src/strings.c:32
+#: data/obconf.ui:552
 msgid ""
 "Window icon\n"
 "Window label (Title)\n"
@@ -110,7 +109,7 @@ msgstr ""
 "Minimiziranje\n"
 "Maskimiziranje"
 
-#: src/strings.c:36
+#: data/obconf.ui:581
 msgid ""
 "C:\n"
 "S:\n"
@@ -120,7 +119,7 @@ msgstr ""
 "S:\n"
 "D:"
 
-#: src/strings.c:39
+#: data/obconf.ui:597
 msgid ""
 "Close\n"
 "Shade (Roll up)\n"
@@ -128,489 +127,471 @@ msgid ""
 msgstr ""
 "Izlaz\n"
 "Skrivanje\n"
-"Svuda prisutan (Na svim radnim povrπinama)"
+"Svuda prisutan (Na svim radnim povr≈°inama)"
 
-#: src/strings.c:42
+#: data/obconf.ui:640
 msgid "<span weight=\"bold\">Fonts</span>"
 msgstr "<span weight=\"bold\">Fontovi</span>"
 
-#: src/strings.c:44
+#: data/obconf.ui:700
 msgid "_Active window title: "
 msgstr "_Aktivni naslov prozora: "
 
-#: src/strings.c:45
+#: data/obconf.ui:714
 msgid "_Inactive window title: "
 msgstr "_Neaktivni naslov prozora: "
 
-#: src/strings.c:46
+#: data/obconf.ui:728
 msgid "Menu _header: "
 msgstr "Zaglavlje _izbornika: "
 
-#: src/strings.c:47
+#: data/obconf.ui:742
 msgid "_Menu Item: "
 msgstr "_Stavka Izbornika:"
 
-#: src/strings.c:48
+#: data/obconf.ui:756
 msgid "Active _On-screen display: "
 msgstr ""
 
-#: src/strings.c:49
+#: data/obconf.ui:782
 msgid "Inactive O_n-screen display: "
 msgstr ""
 
-#: src/strings.c:50
+#: data/obconf.ui:852
 msgid "Appearance"
 msgstr "Izgled"
 
-#: src/strings.c:51 src/strings.c:107
+#: data/obconf.ui:873 data/obconf.ui:1843
 msgid "<span weight=\"bold\">Focusing Windows</span>"
 msgstr "<span weight=\"bold\">Fokusiranje Prozora</span>"
 
-#: src/strings.c:53
+#: data/obconf.ui:892
 msgid "Focus _new windows when they appear"
 msgstr "Fokusiraj _nove prozore kada se pojave"
 
-#: src/strings.c:54
+#: data/obconf.ui:930
 msgid "<span weight=\"bold\">Placing Windows</span>"
-msgstr "<span weight=\"bold\">Smjeπtaj Prozora</span>"
+msgstr "<span weight=\"bold\">Smje≈°taj Prozora</span>"
 
-#: src/strings.c:56
+#: data/obconf.ui:949
 msgid "_Place new windows under the mouse pointer"
-msgstr "_Postavi nove prozore ispod pokazivaËa miπa"
+msgstr "_Postavi nove prozore ispod pokazivaƒça mi≈°a"
 
-#: src/strings.c:57
-msgid "_Center new windows when they are placed"
-msgstr "_Centriraj nove prozore kada su postavljeni"
-
-#: src/strings.c:58
+#: data/obconf.ui:975
 msgid "Prefer to place new windows _on:"
 msgstr "Preferiraj postavljanje novih prozora na:"
 
-#: src/strings.c:59
-msgid "All monitors"
-msgstr "Sve monitore"
+#: data/obconf.ui:991
+#, fuzzy
+msgid "The primary monitor"
+msgstr "Aktivni monitor"
 
-#: src/strings.c:60
+#: data/obconf.ui:992
 msgid "The active monitor"
 msgstr "Aktivni monitor"
 
-#: src/strings.c:61
+#: data/obconf.ui:993
 msgid "The monitor with the mouse"
-msgstr "Monitor sa pokazivaËem miπa"
+msgstr "Monitor sa pokazivaƒçem mi≈°a"
 
-#: src/strings.c:62
+#: data/obconf.ui:994
+msgid "All monitors"
+msgstr "Sve monitore"
+
+#: data/obconf.ui:1035
 msgid "<span weight=\"bold\">Primary Monitor</span>"
 msgstr ""
 
-#: src/strings.c:64
+#: data/obconf.ui:1060
 msgid ""
 "The primary monitor is where Openbox will place dialogs, such as the one "
 "used for cycling windows."
 msgstr ""
 
-#: src/strings.c:65
+#: data/obconf.ui:1088
 msgid "Primary _monitor:"
 msgstr ""
 
-#: src/strings.c:66
+#: data/obconf.ui:1104
 msgid "Fixed Monitor"
 msgstr ""
 
-#: src/strings.c:67
+#: data/obconf.ui:1105
 msgid "Active Monitor"
 msgstr ""
 
-#: src/strings.c:68
+#: data/obconf.ui:1106
 msgid "Monitor With Mouse Pointer"
 msgstr ""
 
-#: src/strings.c:70
+#: data/obconf.ui:1133
 msgid "_Fixed monitor:"
 msgstr ""
 
-#: src/strings.c:71
+#: data/obconf.ui:1184
 msgid "Windows"
 msgstr "Prozori"
 
-#: src/strings.c:72
+#: data/obconf.ui:1205
 msgid "<span weight=\"bold\">Moving and Resizing Windows</span>"
 msgstr ""
-"<span weight=\"bold\">Premjeπtanje i Mijenjanje VeliËine Prozora</span>"
+"<span weight=\"bold\">Premje≈°tanje i Mijenjanje Veliƒçine Prozora</span>"
 
-#: src/strings.c:74
+#: data/obconf.ui:1224
 msgid "Update the window contents while _resizing"
-msgstr "Aæuriraj sadræaj prozora prilikom _mijenjanja veliËine"
+msgstr "A≈æuriraj sadr≈æaj prozora prilikom _mijenjanja veliƒçine"
 
-#: src/strings.c:75
+#: data/obconf.ui:1247
 msgid "Drag _threshold distance:"
 msgstr "Pomicanje _praga udaljenosti:"
 
-#: src/strings.c:76 src/strings.c:78 src/strings.c:80 src/strings.c:100
-#: src/strings.c:105 src/strings.c:138 src/strings.c:140 src/strings.c:142
-#: src/strings.c:144
+#: data/obconf.ui:1279 data/obconf.ui:1335 data/obconf.ui:1391
+#: data/obconf.ui:1684 data/obconf.ui:1769 data/obconf.ui:2517
+#: data/obconf.ui:2659 data/obconf.ui:2785 data/obconf.ui:2920
 msgid "px"
 msgstr "px"
 
-#: src/strings.c:77
+#: data/obconf.ui:1303
 msgid "Amount of resistance against other _windows:"
-msgstr "KoliËina otpora naspram drugih _prozora:"
+msgstr "Koliƒçina otpora naspram drugih _prozora:"
 
-#: src/strings.c:79
+#: data/obconf.ui:1359
 msgid "Amount of resistance against screen _edges:"
-msgstr "KoliËina otpora naspram rubova _ekrana:"
+msgstr "Koliƒçina otpora naspram rubova _ekrana:"
 
-#: src/strings.c:81
+#: data/obconf.ui:1408
 msgid "_Switch desktops when moving a window past the screen edge"
-msgstr "_Zamijeni radne povrπine kod pomicanja prozora preko ruba zaslona"
+msgstr "_Zamijeni radne povr≈°ine kod pomicanja prozora preko ruba zaslona"
 
-#: src/strings.c:83
+#: data/obconf.ui:1432
 msgid "_Amount of time to wait before switching:"
-msgstr "_Vrijeme Ëekanja prije zamjene:"
+msgstr "_Vrijeme ƒçekanja prije zamjene:"
 
-#: src/strings.c:84 src/strings.c:115 src/strings.c:122 src/strings.c:130
-#: src/strings.c:179 src/strings.c:182
+#: data/obconf.ui:1464 data/obconf.ui:1971 data/obconf.ui:2118
+#: data/obconf.ui:2275 data/obconf.ui:3458 data/obconf.ui:3515
 msgid "ms"
 msgstr "ms"
 
-#: src/strings.c:85
+#: data/obconf.ui:1503
 msgid "<span weight=\"bold\">Information Dialog</span>"
 msgstr "<span weight=\"bold\">Informativni Dijalog</span>"
 
-#: src/strings.c:86
+#: data/obconf.ui:1528
 msgid "Show _information dialog:"
-msgstr "Prikaæi _informacijski dijalog:"
+msgstr "Prika≈æi _informacijski dijalog:"
 
-#: src/strings.c:87
+#: data/obconf.ui:1544
 msgid "When resizing terminal windows"
-msgstr "Kod mijenjanja veliËine prozora terminala"
+msgstr "Kod mijenjanja veliƒçine prozora terminala"
 
-#: src/strings.c:88
+#: data/obconf.ui:1545
 msgid "Always"
 msgstr "Uvijek"
 
-#: src/strings.c:89
+#: data/obconf.ui:1546
 msgid "Never"
 msgstr "Nikad"
 
-#: src/strings.c:91
+#: data/obconf.ui:1579
 msgid "Information dialog's _position:"
 msgstr "Pozicija dijaloga _informacije:"
 
-#: src/strings.c:92
+#: data/obconf.ui:1595
 msgid "Centered on the window"
 msgstr "Centrirano na prozoru"
 
-#: src/strings.c:93
+#: data/obconf.ui:1596
 msgid "Above the window"
 msgstr "Iznad prozora"
 
-#: src/strings.c:94
+#: data/obconf.ui:1597
 msgid "Fixed position on screen"
 msgstr "Fiksirana pozicija na zaslonu"
 
-#: src/strings.c:96
+#: data/obconf.ui:1630
 msgid "Fixed _x position:"
 msgstr "Fiksirana _x pozicija:"
 
-#: src/strings.c:97 src/strings.c:102
+#: data/obconf.ui:1646 data/obconf.ui:1731
 msgid "Centered"
 msgstr "Centrirano"
 
-#: src/strings.c:98
+#: data/obconf.ui:1647
 msgid "From left edge"
 msgstr "Od lijevog ruba"
 
-#: src/strings.c:99
+#: data/obconf.ui:1648
 msgid "From right edge"
 msgstr "Od desnog ruba"
 
-#: src/strings.c:101
+#: data/obconf.ui:1715
 msgid "Fixed _y position:"
 msgstr "Fiksirana _y pozicija:"
 
-#: src/strings.c:103
+#: data/obconf.ui:1732
 msgid "From top edge"
 msgstr "Od donjeg ruba"
 
-#: src/strings.c:104
+#: data/obconf.ui:1733
 msgid "From bottom edge"
 msgstr "Od gornjeg ruba"
 
-#: src/strings.c:106
+#: data/obconf.ui:1822
 msgid "Move & Resize"
 msgstr "Pomicanje & Promjena"
 
-#: src/strings.c:109
+#: data/obconf.ui:1862
 msgid "_Focus windows when the mouse pointer moves over them"
-msgstr "_Fokusiraj prozore kada pokazivaË miπa prijee preko njih"
+msgstr "_Fokusiraj prozore kada pokazivaƒç mi≈°a prijeƒëe preko njih"
 
-#: src/strings.c:111
+#: data/obconf.ui:1885
 msgid "Move focus under the mouse when _switching desktops"
-msgstr "Pomakni fokus ispod miπa kod _mijenjanja radnih povrπina"
+msgstr "Pomakni fokus ispod mi≈°a kod _mijenjanja radnih povr≈°ina"
 
-#: src/strings.c:112
+#: data/obconf.ui:1901
 msgid "Move focus _under the mouse when the mouse is not moving"
-msgstr "Pomakni fokus _ispod miπa kada se miπ ne miËe"
+msgstr "Pomakni fokus _ispod mi≈°a kada se mi≈° ne miƒçe"
 
-#: src/strings.c:113
+#: data/obconf.ui:1917
 msgid "_Raise windows when the mouse pointer moves over them"
-msgstr "_PoveÊaj prozore kada pokazivaË miπa prijee preko njih"
+msgstr "_Poveƒáaj prozore kada pokazivaƒç mi≈°a prijeƒëe preko njih"
 
-#: src/strings.c:114
+#: data/obconf.ui:1940
 msgid "_Delay before focusing and raising windows:"
-msgstr "_Odgodi prije fokusiranja i poveÊanja prozora:"
+msgstr "_Odgodi prije fokusiranja i poveƒáanja prozora:"
 
-#: src/strings.c:116
+#: data/obconf.ui:2017
 msgid "<span weight=\"bold\">Titlebar</span>"
 msgstr "<span weight=\"bold\">Naslovna Traka</span>"
 
-#: src/strings.c:118
+#: data/obconf.ui:2043
 msgid "Double click on the _titlebar:"
 msgstr "Dvoklik na naslovnu _traku:"
 
-#: src/strings.c:119
+#: data/obconf.ui:2059
 msgid "Maximizes the window"
 msgstr "Maksimizira prozor"
 
-#: src/strings.c:120
+#: data/obconf.ui:2060
 msgid "Shades the window"
 msgstr "Skriva prozor"
 
-#: src/strings.c:121
+#: data/obconf.ui:2086
 msgid "Double click ti_me:"
 msgstr "Vrijeme dvo_klika:"
 
-#: src/strings.c:124
+#: data/obconf.ui:2160
+msgid "    "
+msgstr "    "
+
+#: data/obconf.ui:2185
 msgid "Mouse"
-msgstr "Miπ"
+msgstr "Mi≈°"
 
-#: src/strings.c:125
+#: data/obconf.ui:2200
 msgid "<span weight=\"bold\">Desktops</span>"
-msgstr "<span weight=\"bold\">Radne Povrπine</span>"
+msgstr "<span weight=\"bold\">Radne Povr≈°ine</span>"
 
-#: src/strings.c:127
+#: data/obconf.ui:2219
 msgid "_Show a notification when switching desktops"
-msgstr "_Prikaæi obavijest kod promjene radnih povrπina"
+msgstr "_Prika≈æi obavijest kod promjene radnih povr≈°ina"
 
-#: src/strings.c:129
+#: data/obconf.ui:2243
 msgid "_Amount of time to show the notification for:"
 msgstr "_Vrijeme prikazivanja obavijesti:"
 
-#: src/strings.c:131
+#: data/obconf.ui:2299
 msgid "_Number of desktops: "
-msgstr "_Broj radnih povrπina: "
+msgstr "_Broj radnih povr≈°ina: "
 
-#: src/strings.c:132
+#: data/obconf.ui:2337
 msgid "_Desktop names:"
-msgstr "_Imena radnih povrπina:"
+msgstr "_Imena radnih povr≈°ina:"
 
-#: src/strings.c:133
+#: data/obconf.ui:2381
 msgid "Desktops"
-msgstr "Radne Povrπine"
+msgstr "Radne Povr≈°ine"
 
-#: src/strings.c:134
+#: data/obconf.ui:2396
 msgid "<span weight=\"bold\">Desktop Margins</span>"
-msgstr "<span weight=\"bold\">Margine Radnih Povrπina</span>"
+msgstr "<span weight=\"bold\">Margine Radnih Povr≈°ina</span>"
 
-#: src/strings.c:136
+#: data/obconf.ui:2417
 msgid ""
 "Desktop margins are reserved areas on the edge of your screen.  New windows "
 "will not be placed within a margin, and maximized windows will not cover "
 "them."
 msgstr ""
-"Margine radnih povrπina su rezervirana podruËja na rubu vaπeg zaslona.  Novi "
-"prozori neÊe biti smjeπteni unutar margine i maksimizirani prozori ih neÊe "
+"Margine radnih povr≈°ina su rezervirana podruƒçja na rubu va≈°eg zaslona.  Novi "
+"prozori neƒáe biti smje≈°teni unutar margine i maksimizirani prozori ih neƒáe "
 "prekriti."
 
-#: src/strings.c:137
+#: data/obconf.ui:2468
 msgid "_Top"
 msgstr "_Vrh"
 
-#: src/strings.c:139
+#: data/obconf.ui:2610
 msgid "_Left"
 msgstr "_Lijevo"
 
-#: src/strings.c:141
+#: data/obconf.ui:2736
 msgid "_Right"
 msgstr "_Desno"
 
-#: src/strings.c:143
+#: data/obconf.ui:2871
 msgid "_Bottom"
 msgstr "_Dno"
 
-#: src/strings.c:145
+#: data/obconf.ui:3003
 msgid "Margins"
 msgstr "Margine"
 
-#: src/strings.c:146
+#: data/obconf.ui:3024
 msgid "<span weight=\"bold\">Dock</span>"
 msgstr "<span weight=\"bold\">Dock</span>"
 
-#: src/strings.c:148
+#: data/obconf.ui:3040
 msgid ""
 "The dock is a special container for \"dockapps\", or dock applications.  It "
 "is not visible on screen until a dockapp is run.  Dockapps can be used to "
 "show things like a clock, or to provide you with a system tray."
 msgstr ""
 "Dock je specijalni spremnik za \"dokappps\" ili dock aplikacije. Nije "
-"vidljiv na zaslonu dok je dockapp pokrenut. Dockapps moæe biti koriπten za "
-"prikaz stvari kao sat ili vam moæe pruæiti sustavsku traku."
+"vidljiv na zaslonu dok je dockapp pokrenut. Dockapps mo≈æe biti kori≈°ten za "
+"prikaz stvari kao sat ili vam mo≈æe pru≈æiti sustavsku traku."
 
-#: src/strings.c:149
+#: data/obconf.ui:3068
 msgid "<span weight=\"bold\">Position</span>"
 msgstr "<span weight=\"bold\">Pozicija</span>"
 
-#: src/strings.c:151
+#: data/obconf.ui:3094
 msgid "_Position:"
 msgstr "_Pozicija:"
 
-#: src/strings.c:152
+#: data/obconf.ui:3110
 msgid "Top Left"
 msgstr "Gore Lijevo"
 
-#: src/strings.c:153
+#: data/obconf.ui:3111
 msgid "Top"
 msgstr "Vrh"
 
-#: src/strings.c:154
+#: data/obconf.ui:3112
 msgid "Top Right"
 msgstr "Gore Desno"
 
-#: src/strings.c:155
+#: data/obconf.ui:3113
 msgid "Left"
 msgstr "Lijevo"
 
-#: src/strings.c:156
+#: data/obconf.ui:3114
 msgid "Right"
 msgstr "Desno"
 
-#: src/strings.c:157
+#: data/obconf.ui:3115
 msgid "Bottom Left"
 msgstr "Dolje Lijevo"
 
-#: src/strings.c:158
+#: data/obconf.ui:3116
 msgid "Bottom"
 msgstr "Dno"
 
-#: src/strings.c:159
+#: data/obconf.ui:3117
 msgid "Bottom Right"
 msgstr "Dolje Desno"
 
-#: src/strings.c:160
+#: data/obconf.ui:3118
 msgid "Floating"
-msgstr "PlutajuÊi"
+msgstr "Plutajuƒái"
 
-#: src/strings.c:162
+#: data/obconf.ui:3145
 msgid "_Floating position:"
-msgstr "_PlutajuÊa pozicija:"
+msgstr "_Plutajuƒáa pozicija:"
 
-#: src/strings.c:163
+#: data/obconf.ui:3176
 msgid "x"
 msgstr "x"
 
-#: src/strings.c:165
+#: data/obconf.ui:3210
 msgid "Allow _windows to be placed within the dock's area"
-msgstr "Dopusti _prozorima smjeπtanje unutar dock prostora"
+msgstr "Dopusti _prozorima smje≈°tanje unutar dock prostora"
 
-#: src/strings.c:166
+#: data/obconf.ui:3234
 msgid "_Orientation: "
 msgstr "_Orijentacija: "
 
-#: src/strings.c:167
+#: data/obconf.ui:3250
 msgid "Vertical"
 msgstr "Vertikalna"
 
-#: src/strings.c:168
+#: data/obconf.ui:3251
 msgid "Horizontal"
 msgstr "Horizontalna"
 
-#: src/strings.c:169
+#: data/obconf.ui:3292
 msgid "<span weight=\"bold\">Stacking</span>"
 msgstr "<span weight=\"bold\">Grupiranje</span>"
 
-#: src/strings.c:171
+#: data/obconf.ui:3311
 msgid "Keep dock _above other windows"
-msgstr "Dræi dock _iznad drugih prozora"
+msgstr "Dr≈æi dock _iznad drugih prozora"
 
-#: src/strings.c:172
+#: data/obconf.ui:3327
 msgid "A_llow dock to be both above and below windows"
 msgstr "D_opusti da dock bude i iznad i ispod prozora"
 
-#: src/strings.c:173
+#: data/obconf.ui:3344
 msgid "Keep dock _below other windows"
-msgstr "Dræi dock _ispod drugih prozora"
+msgstr "Dr≈æi dock _ispod drugih prozora"
 
-#: src/strings.c:174
+#: data/obconf.ui:3383
 msgid "<span weight=\"bold\">Hiding</span>"
 msgstr "<span weight=\"bold\">Skrivanje</span>"
 
-#: src/strings.c:176
+#: data/obconf.ui:3402
 msgid "_Hide off screen"
 msgstr "_Sakri zaslon"
 
-#: src/strings.c:178
+#: data/obconf.ui:3426
 msgid "_Delay before hiding:"
 msgstr "_Odgodi prije skirvanja:"
 
-#: src/strings.c:181
+#: data/obconf.ui:3483
 msgid "Delay before _showing:"
 msgstr "Odgodi prije _pokazivanja:"
 
-#: src/strings.c:183
+#: data/obconf.ui:3547
 msgid "Dock"
 msgstr "Dock"
 
-#: src/strings.c:184
+#: data/obconf.ui:3576
 msgid "Abo_ut"
 msgstr "O _ObConf"
 
-#: src/strings.c:185
-msgid "About ObConf"
-msgstr "O ObConf"
+#: data/obconf.ui:3604
+msgid "_Close"
+msgstr ""
 
-#: src/strings.c:186
-msgid "<span weight=\"bold\" size=\"xx-large\">ObConf VERSION</span>"
-msgstr "<span weight=\"bold\" size=\"xx-large\">ObConf VERZIJA</span>"
-
-#: src/strings.c:187
+#: data/obconf.ui:3642
 msgid "A preferences manager for Openbox"
 msgstr "Upravitelj postavki za Openbox"
 
-#: src/strings.c:188
-msgid ""
-"Copyright (c) 2003-2008\n"
-"Dana Jansens <danakj@orodu.net>\n"
-"Tim Riley <tr@slackzone.org>\n"
-"Javeed Shaikh <syscrash2k@gmail.com>"
-msgstr ""
-"Copyright (c) 2003-2008\n"
-"Dana Jansens <danakj@orodu.net>\n"
-"Tim Riley <tr@slackzone.org>\n"
-"Javeed Shaikh <syscrash2k@gmail.com>"
-
-#: src/strings.c:192
-msgid "window1"
-msgstr "prozor1"
-
-#: src/strings.c:193
-msgid "<span weight=\"bold\">Press the key you wish to bind...</span>"
-msgstr ""
-"<span weight=\"bold\">Pritisnite tipku kojoj æelite dodijeliti vrijednost..."
-"</span>"
-
-#: src/main.c:62
+#: src/main.c:63
 msgid "ObConf Error"
 msgstr ""
 
-#: src/main.c:76 src/main.c:78 src/main.c:80
+#: src/main.c:77 src/main.c:79 src/main.c:81
+#, c-format
 msgid "Copyright (c)"
 msgstr "Copyright (c)"
 
-#: src/main.c:91
+#: src/main.c:92
+#, c-format
 msgid "Syntax: obconf [options] [ARCHIVE.obt]\n"
 msgstr "Sintaksa: obconf [opcije] [ARHIVA.obt]\n"
 
-#: src/main.c:92
+#: src/main.c:93
+#, c-format
 msgid ""
 "\n"
 "Options:\n"
@@ -618,36 +599,42 @@ msgstr ""
 "\n"
 "Opcije:\n"
 
-#: src/main.c:93
-msgid "  --help                Display this help and exit\n"
-msgstr "  --help                Pokaæi ovu pomoÊ i izai\n"
-
 #: src/main.c:94
-msgid "  --version             Display the version and exit\n"
-msgstr "  --version             Poakæi verziju i izai\n"
+#, c-format
+msgid "  --help                Display this help and exit\n"
+msgstr "  --help                Poka≈æi ovu pomoƒá i izaƒëi\n"
 
 #: src/main.c:95
+#, c-format
+msgid "  --version             Display the version and exit\n"
+msgstr "  --version             Poak≈æi verziju i izaƒëi\n"
+
+#: src/main.c:96
+#, c-format
 msgid "  --install ARCHIVE.obt Install the given theme archive and select it\n"
 msgstr "  --install ARHIVU.obt Instalira navedenu temu i odabira je\n"
 
-#: src/main.c:96
+#: src/main.c:97
+#, c-format
 msgid ""
 "  --archive THEME       Create a theme archive from the given theme "
 "directory\n"
 msgstr ""
 "  --archive THEME       Kreira arhivu teme iz navedenog direktorija tema\n"
 
-#: src/main.c:97
+#: src/main.c:98
+#, c-format
 msgid "  --config-file FILE    Specify the path to the config file to use\n"
 msgstr ""
 "  --config-file FILE    Specificira putanju prema konfiguracijskoj datoteci "
-"za koriπtenje\n"
+"za kori≈°tenje\n"
 
-#: src/main.c:98
+#: src/main.c:99
+#, c-format
 msgid "  --tab NUMBER          Switch to tab number NUMBER on startup\n"
 msgstr ""
 
-#: src/main.c:99
+#: src/main.c:100
 #, c-format
 msgid ""
 "\n"
@@ -655,41 +642,50 @@ msgid ""
 "\n"
 msgstr ""
 "\n"
-"Molimo prijavite greπku u programu na %s\n"
+"Molimo prijavite gre≈°ku u programu na %s\n"
 "\n"
 
-#: src/main.c:115
+#. no args left
+#: src/main.c:116
+#, c-format
 msgid "--install requires an argument\n"
 msgstr "--install zahtjeva argument\n"
 
-#: src/main.c:121
+#. no args left
+#: src/main.c:122
+#, c-format
 msgid "--archive requires an argument\n"
 msgstr "--archive zahtjeva argument\n"
 
-#: src/main.c:127
+#. no args left
+#: src/main.c:128
+#, c-format
 msgid "--config-file requires an argument\n"
 msgstr "--config-file zahtjeva argument\n"
 
-#: src/main.c:133
+#. no args left
+#: src/main.c:134
+#, c-format
 msgid "--tab requires an argument\n"
 msgstr ""
 
-#: src/main.c:225
+#: src/main.c:230
+#, fuzzy
 msgid ""
-"Failed to load the obconf.glade interface file. You have probably failed to "
+"Failed to load the obconf.ui interface file. You have probably failed to "
 "install ObConf properly."
 msgstr ""
-"Neuspio pokuπaj pokretanja obconf.glade datoteke. Vjerojatno niste dobro "
+"Neuspio poku≈°aj pokretanja obconf.glade datoteke. Vjerojatno niste dobro "
 "instalirali ObConf."
 
-#: src/main.c:251
+#: src/main.c:258
 msgid ""
 "Failed to load an rc.xml. You have probably failed to install Openbox "
 "properly."
 msgstr ""
-"Neuspio pokuπaj pokretanja rc.xml. Vjerojatno niste dobro instalirali ObConf."
+"Neuspio poku≈°aj pokretanja rc.xml. Vjerojatno niste dobro instalirali ObConf."
 
-#: src/main.c:264
+#: src/main.c:271
 #, c-format
 msgid ""
 "Error while parsing the Openbox configuration file.  Your configuration file "
@@ -697,14 +693,14 @@ msgid ""
 "\n"
 "Message: %s"
 msgstr ""
-"Pogreπka prilikom analiziranja Openbox konfiguracijske datoteke. Vaπa "
+"Pogre≈°ka prilikom analiziranja Openbox konfiguracijske datoteke. Va≈°a "
 "konfiguracijska datoteka nije ispravan XML.\n"
 "\n"
 "Poruka: %s"
 
 #: src/desktops.c:134 src/desktops.c:165 src/desktops.c:181
 msgid "(Unnamed desktop)"
-msgstr "(Neimenovana radna povrπina)"
+msgstr "(Neimenovana radna povr≈°ina)"
 
 #: src/theme.c:109 src/theme.c:141
 msgid "Choose an Openbox theme"
@@ -722,7 +718,7 @@ msgstr "\"%s\" je instaliran u %s"
 #: src/archive.c:65
 #, c-format
 msgid "\"%s\" was successfully created"
-msgstr "\"%s\" je uspjeπno kreiran"
+msgstr "\"%s\" je uspje≈°no kreiran"
 
 #: src/archive.c:101
 #, c-format
@@ -731,19 +727,19 @@ msgid ""
 "The following errors were reported:\n"
 "%s"
 msgstr ""
-"NemoguÊe je kreirati arhivu teme \"%s\".\n"
-"Doπlo je do sljedeÊih greπaka:\n"
+"Nemoguƒáe je kreirati arhivu teme \"%s\".\n"
+"Do≈°lo je do sljedeƒáih gre≈°aka:\n"
 "%s"
 
 #: src/archive.c:106 src/archive.c:202
 #, c-format
 msgid "Unable to run the \"tar\" command: %s"
-msgstr "NemoguÊe je pokrenuti \"tar\" naredbu: %s"
+msgstr "Nemoguƒáe je pokrenuti \"tar\" naredbu: %s"
 
 #: src/archive.c:126
 #, c-format
 msgid "Unable to create directory \"%s\": %s"
-msgstr "NemoguÊe je kreirati direktorij \"%s\": %s"
+msgstr "Nemoguƒáe je kreirati direktorij \"%s\": %s"
 
 #: src/archive.c:148
 #, c-format
@@ -753,7 +749,7 @@ msgstr "\"%s\" nije ispravan Openbox direktorij tema"
 #: src/archive.c:158
 #, c-format
 msgid "Unable to move to directory \"%s\": %s"
-msgstr "NemoguÊe je uÊu u direktorij \"%s\": %s"
+msgstr "Nemoguƒáe je uƒáu u direktorij \"%s\": %s"
 
 #: src/archive.c:209
 #, c-format
@@ -764,12 +760,40 @@ msgid ""
 "The following errors were reported:\n"
 "%s"
 msgstr ""
-"NemoguÊe je raspakirati datoteku \"%s\".\n"
-"Molimo provjerite da je \"%s\" moguÊ za pisanje i da je datoteka ispravna "
+"Nemoguƒáe je raspakirati datoteku \"%s\".\n"
+"Molimo provjerite da je \"%s\" moguƒá za pisanje i da je datoteka ispravna "
 "Openbox arhiva tema.\n"
-"Doπlo je do sljedeÊih greπaka:\n"
+"Do≈°lo je do sljedeƒáih gre≈°aka:\n"
 "%s"
 
-#: src/mouse.c:72
+#: src/mouse.c:71
 msgid "Custom actions"
-msgstr "KorisniËke akcije"
+msgstr "Korisniƒçke akcije"
+
+#~ msgid "About ObConf"
+#~ msgstr "O ObConf"
+
+#~ msgid "<span weight=\"bold\" size=\"xx-large\">ObConf VERSION</span>"
+#~ msgstr "<span weight=\"bold\" size=\"xx-large\">ObConf VERZIJA</span>"
+
+#~ msgid "window1"
+#~ msgstr "prozor1"
+
+#~ msgid "<span weight=\"bold\">Press the key you wish to bind...</span>"
+#~ msgstr ""
+#~ "<span weight=\"bold\">Pritisnite tipku kojoj ≈æelite dodijeliti "
+#~ "vrijednost...</span>"
+
+#~ msgid "_Center new windows when they are placed"
+#~ msgstr "_Centriraj nove prozore kada su postavljeni"
+
+#~ msgid ""
+#~ "Copyright (c) 2003-2008\n"
+#~ "Dana Jansens <danakj@orodu.net>\n"
+#~ "Tim Riley <tr@slackzone.org>\n"
+#~ "Javeed Shaikh <syscrash2k@gmail.com>"
+#~ msgstr ""
+#~ "Copyright (c) 2003-2008\n"
+#~ "Dana Jansens <danakj@orodu.net>\n"
+#~ "Tim Riley <tr@slackzone.org>\n"
+#~ "Javeed Shaikh <syscrash2k@gmail.com>"

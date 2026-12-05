@@ -31,14 +31,14 @@
 
 static void theme_pixmap_paint(RrAppearance *a, gint w, gint h)
 {
-    Pixmap out = RrPaintPixmap(a, w, h);
-    if (out) XFreePixmap(RrDisplay(a->inst), out);
+    Pixmap out = rr_paint_pixmap(a, w, h);
+    if (out) XFreePixmap(rr_display(a->inst), out);
 }
 
-static guint32 rr_color_pixel(const RrColor *c)
+static guint32 rr_color_pixel(RrColor c)
 {
-    return (guint32)((RrColorRed(c) << 24) + (RrColorGreen(c) << 16) +
-                     + (RrColorBlue(c) << 8) + 0xff);
+    return (guint32)((rr_color_red(c) << 24) + (rr_color_green(c) << 16) +
+                     (rr_color_blue(c) << 8) + 0xff);
 }
 
 /* XXX: Make this more general */
@@ -92,20 +92,20 @@ static GdkPixbuf* preview_menu(RrTheme *theme)
     bullet = theme->a_menu_bullet_normal;
 
     /* determine window size */
-    RrMinSize(normal, &width, &th);
+    rr_min_size(normal, &width, &th);
     width += th + PADDING; /* make space for the bullet */
 
     width += 2*theme->mbwidth + 2*PADDING;
 
     /* get minimum title size */
-    RrMinSize(title, &tw, &title_h);
+    rr_min_size(title, &tw, &title_h);
 
     /* size of background behind each text line */
     bw = width - 2*theme->mbwidth;
     //title_h += 2*PADDING;
     title_h = theme->menu_title_height;
 
-    RrMinSize(normal, &unused, &th);
+    rr_min_size(normal, &unused, &th);
     bh = th + 2*PADDING;
 
     height = title_h + 3*bh + 3*theme->mbwidth;
@@ -163,7 +163,7 @@ static GdkPixbuf* preview_menu(RrTheme *theme)
     normal->surface.parent = background;
     normal->surface.parentx = PADDING;
     normal->surface.parenty = PADDING;
-    RrMinSize(normal, &tw, &th);
+    rr_min_size(normal, &tw, &th);
     theme_pixmap_paint(normal, tw, th);
     surface = cairo_xlib_surface_create(xdisplay, normal->pixmap,
                                         xvisual,
@@ -174,7 +174,7 @@ static GdkPixbuf* preview_menu(RrTheme *theme)
                          x + PADDING, y + PADDING);
 
     /* draw bullet */
-    RrMinSize(normal, &tw, &th);
+    rr_min_size(normal, &tw, &th);
     bullet->surface.parent = background;
     bullet->surface.parentx = bw - th;
     bullet->surface.parenty = PADDING;
@@ -202,7 +202,7 @@ static GdkPixbuf* preview_menu(RrTheme *theme)
     gdk_pixbuf_copy_area(tmp_pixbuf, 0, 0, bw, bh, pixbuf, x, y);
 
     /* draw disabled entry */
-    RrMinSize(disabled, &tw, &th);
+    rr_min_size(disabled, &tw, &th);
     disabled->surface.parent = background;
     disabled->surface.parentx = PADDING;
     disabled->surface.parenty = PADDING;
@@ -232,7 +232,7 @@ static GdkPixbuf* preview_menu(RrTheme *theme)
     gdk_pixbuf_copy_area(tmp_pixbuf, 0, 0, bw, bh, pixbuf, x, y);
 
     /* draw selected entry */
-    RrMinSize(selected, &tw, &th);
+    rr_min_size(selected, &tw, &th);
     selected->surface.parent = background;
     selected->surface.parentx = PADDING;
     selected->surface.parenty = PADDING;
@@ -260,7 +260,7 @@ static GdkPixbuf* preview_window(RrTheme *theme, const gchar *titlelayout,
     GdkScreen *screen;
     Display *xdisplay;
     Visual *xvisual;
-    GdkPixbuf *pixbuf = NULL, *tmp_pixbuf = NULL;
+    GdkPixbuf *pixbuf = nullptr, *tmp_pixbuf = nullptr;
     GdkPixbuf *scratch;
 
     gint w, label_w, h, x, y;
@@ -320,13 +320,17 @@ static GdkPixbuf* preview_window(RrTheme *theme, const gchar *titlelayout,
     for (layout = titlelayout; *layout; layout++) {
         /* icon */
         if (*layout == 'N') {
+            RrImageCache *cache = rr_image_cache_new(1);
+            RrImage *icon = rr_image_new_from_data(cache,
+                                                   theme->def_win_icon,
+                                                   theme->def_win_icon_w,
+                                                   theme->def_win_icon_h);
             a = theme->a_icon;
             /* set default icon */
-            a->texture[0].type = RR_TEXTURE_RGBA;
-            a->texture[0].data.rgba.width = 48;
-            a->texture[0].data.rgba.height = 48;
-            a->texture[0].data.rgba.alpha = 0xff;
-            a->texture[0].data.rgba.data = theme->def_win_icon;
+            rr_appearance_clear_textures(a);
+            a->texture[0].type = RR_TEXTURE_IMAGE;
+            a->texture[0].data.image.alpha = 0xff;
+            a->texture[0].data.image.image = icon;
 
             a->surface.parent = title;
             a->surface.parentx = x - theme->fbwidth;
@@ -342,6 +346,10 @@ static GdkPixbuf* preview_window(RrTheme *theme, const gchar *titlelayout,
                                                      0, 0, w, h);
             cairo_surface_destroy(surface);
             gdk_pixbuf_copy_area(tmp_pixbuf, 0, 0, w, h, pixbuf, x, y);
+
+            rr_appearance_clear_textures(a);
+            rr_image_unref(icon);
+            rr_image_cache_unref(cache);
 
             x += theme->button_size + 2 + theme->paddingx + 1;
         } else if (*layout == 'L') { /* label */
@@ -507,7 +515,6 @@ static GdkPixbuf* preview_window(RrTheme *theme, const gchar *titlelayout,
 
 static gint theme_label_width(RrTheme *theme, gboolean active)
 {
-    gint w, h;
     RrAppearance *label;
 
     if (active) {
@@ -518,7 +525,7 @@ static gint theme_label_width(RrTheme *theme, gboolean active)
         label->texture[0].data.text.string = "Inactive";
     }
 
-    return RrMinWidth(label);
+    return rr_min_width(label);
 }
 
 static gint theme_window_min_width(RrTheme *theme, const gchar *titlelayout)
@@ -555,12 +562,12 @@ GdkPixbuf *preview_theme(const gchar *name, const gchar *titlelayout,
 
     gint w, h;
 
-    RrTheme *theme = RrThemeNew(rrinst, name, FALSE,
-                                active_window_font, inactive_window_font,
-                                menu_title_font, menu_item_font,
-                                osd_active_font, osd_inactive_font);
+    RrTheme *theme = rr_theme_new(rrinst, name, false,
+                                  active_window_font, inactive_window_font,
+                                  menu_title_font, menu_item_font,
+                                  osd_active_font, osd_inactive_font);
     if (!theme)
-        return NULL;
+        return nullptr;
 
     menu = preview_menu(theme);
   
@@ -591,7 +598,7 @@ GdkPixbuf *preview_theme(const gchar *name, const gchar *titlelayout,
                          preview, 0, 2 * (theme->title_height + 5));
     g_object_unref(menu);
 
-    RrThemeFree(theme);
+    rr_theme_free(theme);
 
     return preview;
 }
