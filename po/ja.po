@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: obconf 2.0.3\n"
 "Report-Msgid-Bugs-To: http://bugzilla.icculus.org\n"
-"POT-Creation-Date: 2025-09-09 10:15-0300\n"
+"POT-Creation-Date: 2026-12-05 00:28-0300\n"
 "PO-Revision-Date: 2009-03-25 03:34+0900\n"
 "Last-Translator: IWAI, Masaharu <iwai@alib.jp>\n"
 "Language-Team: Japanese\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: data/obconf.desktop.in:3 data/obconf.ui:124
+#: data/obconf.desktop.in:3 data/obconf.ui:154
 msgid "Openbox Configuration Manager"
 msgstr "Openbox 設定マネージャ"
 
@@ -30,43 +30,47 @@ msgstr "Openbox 設定マネージャ"
 msgid "Tweak settings for Openbox"
 msgstr ""
 
-#: data/obconf.ui:171
-msgid "<span weight=\"bold\">Theme</span>"
-msgstr "<span weight=\"bold\">テーマ</span>"
+#: data/obconf-mime.xml.in:4
+msgid "openbox theme archive"
+msgstr ""
 
-#: data/obconf.ui:258
-msgid "_Install a new theme..."
-msgstr "新しいテーマのインストール..."
+#: data/x-openbox-theme.desktop.in:6
+msgid "Openbox Theme Archive"
+msgstr ""
 
-#: data/obconf.ui:316
-msgid "Create a theme _archive (.obt)..."
-msgstr "テーマアーカイブ (.obt) の生成...(_A)"
-
-#: data/obconf.ui:344
+#: data/obconf.ui:210 data/obconf.ui:387
 msgid "Theme"
 msgstr "テーマ"
 
-#: data/obconf.ui:365
-msgid "<span weight=\"bold\">Windows</span>"
-msgstr "<span weight=\"bold\">ウインドウ</span>"
+#: data/obconf.ui:301
+msgid "_Install a new theme..."
+msgstr "新しいテーマのインストール..."
 
-#: data/obconf.ui:393
+#: data/obconf.ui:359
+msgid "Create a theme _archive (.obt)..."
+msgstr "テーマアーカイブ (.obt) の生成...(_A)"
+
+#: data/obconf.ui:410 data/obconf.ui:1252
+msgid "Windows"
+msgstr "ウインドウ"
+
+#: data/obconf.ui:440
 msgid "_Windows retain a border when undecorated"
 msgstr ""
 
-#: data/obconf.ui:409
+#: data/obconf.ui:456
 msgid "A_nimate iconify and restore"
 msgstr ""
 
-#: data/obconf.ui:461
-msgid "<span weight=\"bold\">Window Titles</span>"
-msgstr "<span weight=\"bold\">ウインドウタイトル</span>"
+#: data/obconf.ui:508
+msgid "Window Titles"
+msgstr "ウインドウタイトル"
 
-#: data/obconf.ui:487
+#: data/obconf.ui:536
 msgid "_Button order:"
 msgstr "ボタンの順番:"
 
-#: data/obconf.ui:501
+#: data/obconf.ui:550
 msgid ""
 "N - The window's icon\n"
 "D - The all-desktops (sticky) button\n"
@@ -84,7 +88,7 @@ msgstr ""
 "M - 最大化ボタン\n"
 "C - 閉じるボタン"
 
-#: data/obconf.ui:535
+#: data/obconf.ui:582
 msgid ""
 "N:\n"
 "L:\n"
@@ -92,7 +96,7 @@ msgid ""
 "M:"
 msgstr ""
 
-#: data/obconf.ui:552
+#: data/obconf.ui:599
 msgid ""
 "Window icon\n"
 "Window label (Title)\n"
@@ -104,14 +108,14 @@ msgstr ""
 "アイコン化 (最小化)\n"
 "最大化"
 
-#: data/obconf.ui:581
+#: data/obconf.ui:628
 msgid ""
 "C:\n"
 "S:\n"
 "D:"
 msgstr ""
 
-#: data/obconf.ui:597
+#: data/obconf.ui:644
 msgid ""
 "Close\n"
 "Shade (Roll up)\n"
@@ -121,543 +125,460 @@ msgstr ""
 "Shade (Roll up)\n"
 "すべてのデスクトップに表示"
 
-#: data/obconf.ui:640
-msgid "<span weight=\"bold\">Fonts</span>"
-msgstr "<span weight=\"bold\">フォント</span>"
+#: data/obconf.ui:687
+msgid "Fonts"
+msgstr "フォント"
 
-#: data/obconf.ui:700
+#: data/obconf.ui:753
 msgid "_Active window title: "
 msgstr "アクティブなウインドウのタイトル (_A): "
 
-#: data/obconf.ui:714
+#: data/obconf.ui:767
 msgid "_Inactive window title: "
 msgstr "非アクティブなウインドウのタイトル (_I): "
 
-#: data/obconf.ui:728
+#: data/obconf.ui:781
 msgid "Menu _header: "
 msgstr "メニューの見出し (_H): "
 
-#: data/obconf.ui:742
+#: data/obconf.ui:795
 msgid "_Menu Item: "
 msgstr "メニューの項目 (_M): "
 
-#: data/obconf.ui:756
+#: data/obconf.ui:809
 msgid "Active _On-screen display: "
 msgstr ""
 
-#: data/obconf.ui:782
+#: data/obconf.ui:836
 msgid "Inactive O_n-screen display: "
 msgstr ""
 
-#: data/obconf.ui:852
+#: data/obconf.ui:908
 msgid "Appearance"
 msgstr "外観"
 
-#: data/obconf.ui:873 data/obconf.ui:1843
-msgid "<span weight=\"bold\">Focusing Windows</span>"
-msgstr "<span weight=\"bold\">ウインドウのフォーカス</span>"
+#: data/obconf.ui:932 data/obconf.ui:1933
+msgid "Focusing Windows"
+msgstr "ウインドウのフォーカス"
 
-#: data/obconf.ui:892
+#: data/obconf.ui:953
 msgid "Focus _new windows when they appear"
 msgstr ""
 
-#: data/obconf.ui:930
-msgid "<span weight=\"bold\">Placing Windows</span>"
+#: data/obconf.ui:991
+msgid "Placing Windows"
 msgstr ""
 
-#: data/obconf.ui:949
+#: data/obconf.ui:1012
 msgid "_Place new windows under the mouse pointer"
 msgstr ""
 
-#: data/obconf.ui:975
+#: data/obconf.ui:1038
 msgid "Prefer to place new windows _on:"
 msgstr ""
 
-#: data/obconf.ui:991
+#: data/obconf.ui:1054
 msgid "The primary monitor"
 msgstr ""
 
-#: data/obconf.ui:992
+#: data/obconf.ui:1055
 msgid "The active monitor"
 msgstr ""
 
-#: data/obconf.ui:993
+#: data/obconf.ui:1056
 msgid "The monitor with the mouse"
 msgstr ""
 
-#: data/obconf.ui:994
+#: data/obconf.ui:1057
 msgid "All monitors"
 msgstr ""
 
-#: data/obconf.ui:1035
-msgid "<span weight=\"bold\">Primary Monitor</span>"
+#: data/obconf.ui:1098
+msgid "Primary Monitor"
 msgstr ""
 
-#: data/obconf.ui:1060
+#: data/obconf.ui:1125
 msgid ""
 "The primary monitor is where Openbox will place dialogs, such as the one "
 "used for cycling windows."
 msgstr ""
 
-#: data/obconf.ui:1088
+#: data/obconf.ui:1153
 msgid "Primary _monitor:"
 msgstr ""
 
-#: data/obconf.ui:1104
+#: data/obconf.ui:1169
 msgid "Fixed Monitor"
 msgstr ""
 
-#: data/obconf.ui:1105
+#: data/obconf.ui:1170
 msgid "Active Monitor"
 msgstr ""
 
-#: data/obconf.ui:1106
+#: data/obconf.ui:1171
 msgid "Monitor With Mouse Pointer"
 msgstr ""
 
-#: data/obconf.ui:1133
+#: data/obconf.ui:1198
 msgid "_Fixed monitor:"
 msgstr ""
 
-#: data/obconf.ui:1184
-msgid "Windows"
-msgstr "ウインドウ"
+#: data/obconf.ui:1213
+msgid "Monitor number (from 1) or RandR 1.5 monitor name (e.g. eDP-1, DP-1)"
+msgstr ""
 
-#: data/obconf.ui:1205
-msgid "<span weight=\"bold\">Moving and Resizing Windows</span>"
-msgstr "<span weight=\"bold\">ウインドウの移動とサイズ変更</span>"
+#: data/obconf.ui:1276
+msgid "Moving and Resizing Windows"
+msgstr "ウインドウの移動とサイズ変更"
 
-#: data/obconf.ui:1224
+#: data/obconf.ui:1297
 msgid "Update the window contents while _resizing"
 msgstr "サイズ変更中にもサイズに合わせてウインドウの内容を更新する (_R)"
 
-#: data/obconf.ui:1247
+#: data/obconf.ui:1322
 msgid "Drag _threshold distance:"
 msgstr "ドラッグ時の判定の閾値 (_T):"
 
-#: data/obconf.ui:1279 data/obconf.ui:1335 data/obconf.ui:1391
-#: data/obconf.ui:1684 data/obconf.ui:1769 data/obconf.ui:2517
-#: data/obconf.ui:2659 data/obconf.ui:2785 data/obconf.ui:2920
+#: data/obconf.ui:1350 data/obconf.ui:1389 data/obconf.ui:1428
+#: data/obconf.ui:1482 data/obconf.ui:1773 data/obconf.ui:1856
+#: data/obconf.ui:2590 data/obconf.ui:2730 data/obconf.ui:2854
+#: data/obconf.ui:2987
 msgid "px"
 msgstr ""
 
-#: data/obconf.ui:1303
+#: data/obconf.ui:1361
 msgid "Amount of resistance against other _windows:"
 msgstr ""
 
-#: data/obconf.ui:1359
+#: data/obconf.ui:1400
 msgid "Amount of resistance against screen _edges:"
 msgstr ""
 
-#: data/obconf.ui:1408
+#: data/obconf.ui:1449
+msgid "Enable corner pointer _barriers between monitors:"
+msgstr ""
+
+#: data/obconf.ui:1499
 msgid "_Switch desktops when moving a window past the screen edge"
 msgstr ""
 
-#: data/obconf.ui:1432
+#: data/obconf.ui:1523
 msgid "_Amount of time to wait before switching:"
 msgstr ""
 
-#: data/obconf.ui:1464 data/obconf.ui:1971 data/obconf.ui:2118
-#: data/obconf.ui:2275 data/obconf.ui:3458 data/obconf.ui:3515
+#: data/obconf.ui:1553 data/obconf.ui:2061 data/obconf.ui:2208
+#: data/obconf.ui:2345 data/obconf.ui:3508 data/obconf.ui:3547
 msgid "ms"
 msgstr ""
 
-#: data/obconf.ui:1503
-msgid "<span weight=\"bold\">Information Dialog</span>"
-msgstr "<span weight=\"bold\">情報ダイアログ</span>"
+#: data/obconf.ui:1592
+msgid "Information Dialog"
+msgstr "情報ダイアログ"
 
-#: data/obconf.ui:1528
+#: data/obconf.ui:1619
 msgid "Show _information dialog:"
 msgstr "情報ダイアログの表示 (_I):"
 
-#: data/obconf.ui:1544
+#: data/obconf.ui:1635
 msgid "When resizing terminal windows"
 msgstr "ウインドウのサイズ変更時に表示する"
 
-#: data/obconf.ui:1545
+#: data/obconf.ui:1636
 msgid "Always"
 msgstr "常に表示する"
 
-#: data/obconf.ui:1546
+#: data/obconf.ui:1637
 msgid "Never"
 msgstr "表示しない"
 
-#: data/obconf.ui:1579
+#: data/obconf.ui:1670
 msgid "Information dialog's _position:"
 msgstr "情報ダイアログの表示位置 (_P):"
 
-#: data/obconf.ui:1595
+#: data/obconf.ui:1686
 msgid "Centered on the window"
 msgstr "ウインドウ中央"
 
-#: data/obconf.ui:1596
+#: data/obconf.ui:1687
 msgid "Above the window"
 msgstr "ウインドウの上"
 
-#: data/obconf.ui:1597
+#: data/obconf.ui:1688
 msgid "Fixed position on screen"
 msgstr "画面上の固定位置"
 
-#: data/obconf.ui:1630
+#: data/obconf.ui:1721
 msgid "Fixed _x position:"
 msgstr "固定位置の _x 座標:"
 
-#: data/obconf.ui:1646 data/obconf.ui:1731
+#: data/obconf.ui:1737 data/obconf.ui:1820
 msgid "Centered"
 msgstr "中央"
 
-#: data/obconf.ui:1647
+#: data/obconf.ui:1738
 msgid "From left edge"
 msgstr "0 (左端もしくは下端) から"
 
-#: data/obconf.ui:1648
+#: data/obconf.ui:1739
 msgid "From right edge"
 msgstr "最大値 (右端もしくは上端) から"
 
-#: data/obconf.ui:1715
+#: data/obconf.ui:1804
 msgid "Fixed _y position:"
 msgstr "固定位置の _y 座標:"
 
-#: data/obconf.ui:1732
+#: data/obconf.ui:1821
 msgid "From top edge"
 msgstr ""
 
-#: data/obconf.ui:1733
+#: data/obconf.ui:1822
 msgid "From bottom edge"
 msgstr ""
 
-#: data/obconf.ui:1822
+#: data/obconf.ui:1909
 msgid "Move & Resize"
 msgstr "移動とサイズ変更"
 
-#: data/obconf.ui:1862
+#: data/obconf.ui:1954
 msgid "_Focus windows when the mouse pointer moves over them"
 msgstr ""
 
-#: data/obconf.ui:1885
+#: data/obconf.ui:1977
 msgid "Move focus under the mouse when _switching desktops"
 msgstr ""
 
-#: data/obconf.ui:1901
+#: data/obconf.ui:1993
 msgid "Move focus _under the mouse when the mouse is not moving"
 msgstr ""
 
-#: data/obconf.ui:1917
+#: data/obconf.ui:2009
 msgid "_Raise windows when the mouse pointer moves over them"
 msgstr ""
 
-#: data/obconf.ui:1940
+#: data/obconf.ui:2032
 msgid "_Delay before focusing and raising windows:"
 msgstr ""
 
-#: data/obconf.ui:2017
-msgid "<span weight=\"bold\">Titlebar</span>"
-msgstr "<span weight=\"bold\">タイトルバー</span>"
+#: data/obconf.ui:2107
+msgid "Titlebar"
+msgstr "タイトルバー"
 
-#: data/obconf.ui:2043
+#: data/obconf.ui:2135
 msgid "Double click on the _titlebar:"
 msgstr "タイトルバーのダブルクリック (_t):"
 
-#: data/obconf.ui:2059
+#: data/obconf.ui:2151
 msgid "Maximizes the window"
 msgstr "ウインドウの最大化"
 
-#: data/obconf.ui:2060
+#: data/obconf.ui:2152
 msgid "Shades the window"
 msgstr "ウインドウを隠す"
 
-#: data/obconf.ui:2086
+#: data/obconf.ui:2178
 msgid "Double click ti_me:"
 msgstr "ダブルクリック時間 (_m):"
 
-#: data/obconf.ui:2160
-msgid "    "
-msgstr ""
-
-#: data/obconf.ui:2185
+#: data/obconf.ui:2252
 msgid "Mouse"
 msgstr "マウス"
 
-#: data/obconf.ui:2200
-msgid "<span weight=\"bold\">Desktops</span>"
-msgstr "<span weight=\"bold\">デスクトップ</span>"
-
-#: data/obconf.ui:2219
-msgid "_Show a notification when switching desktops"
-msgstr ""
-
-#: data/obconf.ui:2243
-msgid "_Amount of time to show the notification for:"
-msgstr ""
-
-#: data/obconf.ui:2299
-msgid "_Number of desktops: "
-msgstr "デスクトップの数: "
-
-#: data/obconf.ui:2337
-msgid "_Desktop names:"
-msgstr "デスクトップの名称:"
-
-#: data/obconf.ui:2381
+#: data/obconf.ui:2270 data/obconf.ui:2451
 msgid "Desktops"
 msgstr "デスクトップ"
 
-#: data/obconf.ui:2396
-msgid "<span weight=\"bold\">Desktop Margins</span>"
-msgstr "<span weight=\"bold\">デスクトップのマージン</span>"
+#: data/obconf.ui:2291
+msgid "_Show a notification when switching desktops"
+msgstr ""
 
-#: data/obconf.ui:2417
+#: data/obconf.ui:2315
+msgid "_Amount of time to show the notification for:"
+msgstr ""
+
+#: data/obconf.ui:2369
+msgid "_Number of desktops: "
+msgstr "デスクトップの数: "
+
+#: data/obconf.ui:2405
+msgid "_Desktop names:"
+msgstr "デスクトップの名称:"
+
+#: data/obconf.ui:2469
+msgid "Desktop Margins"
+msgstr "デスクトップのマージン"
+
+#: data/obconf.ui:2492
 msgid ""
 "Desktop margins are reserved areas on the edge of your screen.  New windows "
 "will not be placed within a margin, and maximized windows will not cover "
 "them."
 msgstr ""
 
-#: data/obconf.ui:2468
+#: data/obconf.ui:2545
 msgid "_Top"
 msgstr "上"
 
-#: data/obconf.ui:2610
+#: data/obconf.ui:2685
 msgid "_Left"
 msgstr "左"
 
-#: data/obconf.ui:2736
+#: data/obconf.ui:2809
 msgid "_Right"
 msgstr "右"
 
-#: data/obconf.ui:2871
+#: data/obconf.ui:2942
 msgid "_Bottom"
 msgstr "下"
 
-#: data/obconf.ui:3003
+#: data/obconf.ui:3070
 msgid "Margins"
 msgstr "マージン"
 
-#: data/obconf.ui:3024
-msgid "<span weight=\"bold\">Dock</span>"
-msgstr ""
+#: data/obconf.ui:3094 data/obconf.ui:3571
+msgid "Dock"
+msgstr "ドック"
 
-#: data/obconf.ui:3040
+#: data/obconf.ui:3111
 msgid ""
 "The dock is a special container for \"dockapps\", or dock applications.  It "
 "is not visible on screen until a dockapp is run.  Dockapps can be used to "
 "show things like a clock, or to provide you with a system tray."
 msgstr ""
 
-#: data/obconf.ui:3068
-msgid "<span weight=\"bold\">Position</span>"
+#: data/obconf.ui:3140
+msgid "Position"
 msgstr ""
 
-#: data/obconf.ui:3094
+#: data/obconf.ui:3164
 msgid "_Position:"
 msgstr ""
 
-#: data/obconf.ui:3110
+#: data/obconf.ui:3179
 msgid "Top Left"
 msgstr ""
 
-#: data/obconf.ui:3111
+#: data/obconf.ui:3180
 msgid "Top"
 msgstr ""
 
-#: data/obconf.ui:3112
+#: data/obconf.ui:3181
 msgid "Top Right"
 msgstr ""
 
-#: data/obconf.ui:3113
+#: data/obconf.ui:3182
 msgid "Left"
 msgstr ""
 
-#: data/obconf.ui:3114
+#: data/obconf.ui:3183
 msgid "Right"
 msgstr ""
 
-#: data/obconf.ui:3115
+#: data/obconf.ui:3184
 msgid "Bottom Left"
 msgstr ""
 
-#: data/obconf.ui:3116
+#: data/obconf.ui:3185
 msgid "Bottom"
 msgstr ""
 
-#: data/obconf.ui:3117
+#: data/obconf.ui:3186
 msgid "Bottom Right"
 msgstr ""
 
-#: data/obconf.ui:3118
+#: data/obconf.ui:3187
 msgid "Floating"
 msgstr ""
 
-#: data/obconf.ui:3145
+#: data/obconf.ui:3206
 msgid "_Floating position:"
 msgstr ""
 
-#: data/obconf.ui:3176
+#: data/obconf.ui:3235
 msgid "x"
 msgstr ""
 
-#: data/obconf.ui:3210
+#: data/obconf.ui:3267
 msgid "Allow _windows to be placed within the dock's area"
 msgstr ""
 
-#: data/obconf.ui:3234
+#: data/obconf.ui:3286
 msgid "_Orientation: "
 msgstr ""
 
-#: data/obconf.ui:3250
+#: data/obconf.ui:3301
 msgid "Vertical"
 msgstr ""
 
-#: data/obconf.ui:3251
+#: data/obconf.ui:3302
 msgid "Horizontal"
 msgstr ""
 
-#: data/obconf.ui:3292
-msgid "<span weight=\"bold\">Stacking</span>"
+#: data/obconf.ui:3347
+msgid "Stacking"
 msgstr ""
 
-#: data/obconf.ui:3311
+#: data/obconf.ui:3368
 msgid "Keep dock _above other windows"
 msgstr ""
 
-#: data/obconf.ui:3327
+#: data/obconf.ui:3384
 msgid "A_llow dock to be both above and below windows"
 msgstr ""
 
-#: data/obconf.ui:3344
+#: data/obconf.ui:3401
 msgid "Keep dock _below other windows"
 msgstr ""
 
-#: data/obconf.ui:3383
-msgid "<span weight=\"bold\">Hiding</span>"
+#: data/obconf.ui:3440
+msgid "Hiding"
 msgstr ""
 
-#: data/obconf.ui:3402
+#: data/obconf.ui:3462
 msgid "_Hide off screen"
 msgstr ""
 
-#: data/obconf.ui:3426
+#: data/obconf.ui:3480
 msgid "_Delay before hiding:"
 msgstr ""
 
-#: data/obconf.ui:3483
+#: data/obconf.ui:3519
 msgid "Delay before _showing:"
 msgstr ""
 
-#: data/obconf.ui:3547
-msgid "Dock"
-msgstr "ドック"
-
-#: data/obconf.ui:3576
+#: data/obconf.ui:3596
 msgid "Abo_ut"
 msgstr ""
 
-#: data/obconf.ui:3604
+#: data/obconf.ui:3614
 msgid "_Close"
 msgstr ""
 
-#: data/obconf.ui:3642
+#: data/obconf.ui:3646
 msgid "A preferences manager for Openbox"
 msgstr "Openbox用設定マネージャ"
 
-#: src/main.c:63
+#: src/main.c:62
 msgid "ObConf Error"
 msgstr ""
 
-#: src/main.c:77 src/main.c:79 src/main.c:81
+#: src/main.c:72 src/main.c:74 src/main.c:76
 #, c-format
 msgid "Copyright (c)"
 msgstr ""
 
-#: src/main.c:92
-#, c-format
-msgid "Syntax: obconf [options] [ARCHIVE.obt]\n"
-msgstr ""
-
-#: src/main.c:93
-#, c-format
-msgid ""
-"\n"
-"Options:\n"
-msgstr ""
-
-#: src/main.c:94
-#, c-format
-msgid "  --help                Display this help and exit\n"
-msgstr ""
-
-#: src/main.c:95
-#, c-format
-msgid "  --version             Display the version and exit\n"
-msgstr ""
-
-#: src/main.c:96
-#, c-format
-msgid "  --install ARCHIVE.obt Install the given theme archive and select it\n"
-msgstr ""
-
-#: src/main.c:97
-#, c-format
-msgid ""
-"  --archive THEME       Create a theme archive from the given theme "
-"directory\n"
-msgstr ""
-
-#: src/main.c:98
-#, c-format
-msgid "  --config-file FILE    Specify the path to the config file to use\n"
-msgstr ""
-
-#: src/main.c:99
-#, c-format
-msgid "  --tab NUMBER          Switch to tab number NUMBER on startup\n"
-msgstr ""
-
-#: src/main.c:100
-#, c-format
-msgid ""
-"\n"
-"Please report bugs at %s\n"
-"\n"
-msgstr ""
-
-#. no args left
-#: src/main.c:116
-#, c-format
-msgid "--install requires an argument\n"
-msgstr ""
-
-#. no args left
-#: src/main.c:122
-#, c-format
-msgid "--archive requires an argument\n"
-msgstr ""
-
-#. no args left
-#: src/main.c:128
-#, c-format
-msgid "--config-file requires an argument\n"
-msgstr ""
-
-#. no args left
-#: src/main.c:134
-#, c-format
-msgid "--tab requires an argument\n"
-msgstr ""
-
-#: src/main.c:230
+#: src/main.c:194
 msgid ""
 "Failed to load the obconf.ui interface file. You have probably failed to "
 "install ObConf properly."
 msgstr ""
 
-#: src/main.c:258
+#: src/main.c:218
 msgid ""
 "Failed to load an rc.xml. You have probably failed to install Openbox "
 "properly."
 msgstr ""
 
-#: src/main.c:271
+#: src/main.c:228
 #, c-format
 msgid ""
 "Error while parsing the Openbox configuration file.  Your configuration file "
@@ -666,26 +587,87 @@ msgid ""
 "Message: %s"
 msgstr ""
 
+#: src/main.c:338
+msgid "Display the version and exit"
+msgstr ""
+
+#: src/main.c:340
+msgid "Install the given theme archive and select it"
+msgstr ""
+
+#: src/main.c:340
+msgid "ARCHIVE.obt"
+msgstr ""
+
+#: src/main.c:342
+msgid "Create a theme archive from the given theme directory"
+msgstr ""
+
+#: src/main.c:342
+msgid "THEME"
+msgstr ""
+
+#: src/main.c:344
+msgid "Specify the path to the config file to use"
+msgstr ""
+
+#: src/main.c:344
+msgid "FILE"
+msgstr ""
+
+#: src/main.c:346
+msgid "Switch to tab number NUMBER on startup"
+msgstr ""
+
+#: src/main.c:346
+msgid "NUMBER"
+msgstr ""
+
+#: src/main.c:355
+msgid "[ARCHIVE.obt]"
+msgstr ""
+
+#: src/main.c:358
+msgid "Please report bugs at "
+msgstr ""
+
 #: src/desktops.c:134 src/desktops.c:165 src/desktops.c:181
 msgid "(Unnamed desktop)"
 msgstr ""
 
-#: src/theme.c:109 src/theme.c:141
+#: src/theme.c:117 src/theme.c:148
 msgid "Choose an Openbox theme"
 msgstr ""
 
-#: src/theme.c:118
+#: src/theme.c:120
+msgid "_Open"
+msgstr ""
+
+#: src/theme.c:121 src/theme.c:152
+msgid "_Cancel"
+msgstr ""
+
+#: src/theme.c:125
 msgid "Openbox theme archives"
 msgstr ""
 
-#: src/archive.c:40
+#: src/theme.c:151
+msgid "_Select"
+msgstr ""
+
+#: src/archive.c:53
 #, c-format
 msgid "\"%s\" was installed to %s"
 msgstr ""
 
-#: src/archive.c:65
+#: src/archive.c:69
 #, c-format
 msgid "\"%s\" was successfully created"
+msgstr ""
+
+#: src/archive.c:87 src/archive.c:94 src/archive.c:155 src/archive.c:162
+#, c-format
+msgid "Unable to run the \"tar\" command: %s"
 msgstr ""
 
 #: src/archive.c:101
@@ -696,27 +678,17 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/archive.c:106 src/archive.c:202
-#, c-format
-msgid "Unable to run the \"tar\" command: %s"
-msgstr ""
-
-#: src/archive.c:126
+#: src/archive.c:115
 #, c-format
 msgid "Unable to create directory \"%s\": %s"
 msgstr ""
 
-#: src/archive.c:148
+#: src/archive.c:129
 #, c-format
 msgid "\"%s\" does not appear to be a valid Openbox theme directory"
 msgstr ""
 
-#: src/archive.c:158
-#, c-format
-msgid "Unable to move to directory \"%s\": %s"
-msgstr ""
-
-#: src/archive.c:209
+#: src/archive.c:169
 #, c-format
 msgid ""
 "Unable to extract the file \"%s\".\n"
@@ -729,6 +701,15 @@ msgstr ""
 #: src/mouse.c:71
 msgid "Custom actions"
 msgstr ""
+
+#~ msgid "<span weight=\"bold\">Theme</span>"
+#~ msgstr "<span weight=\"bold\">テーマ</span>"
+
+#~ msgid "<span weight=\"bold\">Windows</span>"
+#~ msgstr "<span weight=\"bold\">ウインドウ</span>"
+
+#~ msgid "<span weight=\"bold\">Desktops</span>"
+#~ msgstr "<span weight=\"bold\">デスクトップ</span>"
 
 #~ msgid "About ObConf"
 #~ msgstr "ObConf について"

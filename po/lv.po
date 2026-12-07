@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: obconf 2.0.3\n"
 "Report-Msgid-Bugs-To: http://bugzilla.icculus.org\n"
-"POT-Creation-Date: 2025-09-09 10:15-0300\n"
+"POT-Creation-Date: 2026-12-05 00:28-0300\n"
 "PO-Revision-Date: 2009-03-31 21:44+0300\n"
 "Last-Translator:  <einars8@gmail.com>\n"
 "Language-Team: Latvian <lv@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
 
-#: data/obconf.desktop.in:3 data/obconf.ui:124
+#: data/obconf.desktop.in:3 data/obconf.ui:154
 msgid "Openbox Configuration Manager"
 msgstr "Openbox iestatījumu pārvaldnieks"
 
@@ -31,43 +31,49 @@ msgstr "Openbox iestatījumu pārvaldnieks"
 msgid "Tweak settings for Openbox"
 msgstr ""
 
-#: data/obconf.ui:171
-msgid "<span weight=\"bold\">Theme</span>"
-msgstr "<span weight=\"bold\">Tēma</span>"
+#: data/obconf-mime.xml.in:4
+#, fuzzy
+msgid "openbox theme archive"
+msgstr "Openbox tēmu arhīvi"
 
-#: data/obconf.ui:258
-msgid "_Install a new theme..."
-msgstr "_Instalēt jaunu tēmu..."
+#: data/x-openbox-theme.desktop.in:6
+#, fuzzy
+msgid "Openbox Theme Archive"
+msgstr "Openbox tēmu arhīvi"
 
-#: data/obconf.ui:316
-msgid "Create a theme _archive (.obt)..."
-msgstr "Izveidot tēmas arhīvu (.obt)..."
-
-#: data/obconf.ui:344
+#: data/obconf.ui:210 data/obconf.ui:387
 msgid "Theme"
 msgstr "Tēma"
 
-#: data/obconf.ui:365
-msgid "<span weight=\"bold\">Windows</span>"
-msgstr "<span weight=\"bold\">Logi</span>"
+#: data/obconf.ui:301
+msgid "_Install a new theme..."
+msgstr "_Instalēt jaunu tēmu..."
 
-#: data/obconf.ui:393
+#: data/obconf.ui:359
+msgid "Create a theme _archive (.obt)..."
+msgstr "Izveidot tēmas arhīvu (.obt)..."
+
+#: data/obconf.ui:410 data/obconf.ui:1252
+msgid "Windows"
+msgstr "Logi"
+
+#: data/obconf.ui:440
 msgid "_Windows retain a border when undecorated"
 msgstr "Ne_dekorēti logi saglabā apmali"
 
-#: data/obconf.ui:409
+#: data/obconf.ui:456
 msgid "A_nimate iconify and restore"
 msgstr "A_nimēt minimizēšanu un atjaunošanu"
 
-#: data/obconf.ui:461
-msgid "<span weight=\"bold\">Window Titles</span>"
-msgstr "<span weight=\"bold\">Logu nosaukumi</span>"
+#: data/obconf.ui:508
+msgid "Window Titles"
+msgstr "Logu nosaukumi"
 
-#: data/obconf.ui:487
+#: data/obconf.ui:536
 msgid "_Button order:"
 msgstr "Pogu kārtība:"
 
-#: data/obconf.ui:501
+#: data/obconf.ui:550
 msgid ""
 "N - The window's icon\n"
 "D - The all-desktops (sticky) button\n"
@@ -85,7 +91,7 @@ msgstr ""
 "M - Maksimizēšanas poga\n"
 "C - Aizvēršanas poga"
 
-#: data/obconf.ui:535
+#: data/obconf.ui:582
 msgid ""
 "N:\n"
 "L:\n"
@@ -97,7 +103,7 @@ msgstr ""
 "I:\n"
 "M:"
 
-#: data/obconf.ui:552
+#: data/obconf.ui:599
 msgid ""
 "Window icon\n"
 "Window label (Title)\n"
@@ -109,7 +115,7 @@ msgstr ""
 "Minimizēt\n"
 "Maksimizēt"
 
-#: data/obconf.ui:581
+#: data/obconf.ui:628
 msgid ""
 "C:\n"
 "S:\n"
@@ -119,7 +125,7 @@ msgstr ""
 "S:\n"
 "D:"
 
-#: data/obconf.ui:597
+#: data/obconf.ui:644
 msgid ""
 "Close\n"
 "Shade (Roll up)\n"
@@ -129,293 +135,290 @@ msgstr ""
 "Ēnot (saritināt)\n"
 "Uz visām darbvirsmām"
 
-#: data/obconf.ui:640
-msgid "<span weight=\"bold\">Fonts</span>"
-msgstr "<span weight=\"bold\">Fonti</span>"
+#: data/obconf.ui:687
+msgid "Fonts"
+msgstr "Fonti"
 
-#: data/obconf.ui:700
+#: data/obconf.ui:753
 msgid "_Active window title: "
 msgstr "_Aktīvā loga nosaukums: "
 
-#: data/obconf.ui:714
+#: data/obconf.ui:767
 msgid "_Inactive window title: "
 msgstr "_Neaktīvā loga nosaukums: "
 
-#: data/obconf.ui:728
+#: data/obconf.ui:781
 msgid "Menu _header: "
 msgstr "Izvēlnes _virsraksts: "
 
-#: data/obconf.ui:742
+#: data/obconf.ui:795
 msgid "_Menu Item: "
 msgstr "Izvēlnes punkts: "
 
-#: data/obconf.ui:756
+#: data/obconf.ui:809
 msgid "Active _On-screen display: "
 msgstr ""
 
-#: data/obconf.ui:782
+#: data/obconf.ui:836
 msgid "Inactive O_n-screen display: "
 msgstr ""
 
-#: data/obconf.ui:852
+#: data/obconf.ui:908
 msgid "Appearance"
 msgstr "Izskats"
 
-#: data/obconf.ui:873 data/obconf.ui:1843
-msgid "<span weight=\"bold\">Focusing Windows</span>"
-msgstr "<span weight=\"bold\">Logu fokusēšana</span>"
+#: data/obconf.ui:932 data/obconf.ui:1933
+msgid "Focusing Windows"
+msgstr "Logu fokusēšana"
 
-#: data/obconf.ui:892
+#: data/obconf.ui:953
 msgid "Focus _new windows when they appear"
 msgstr "Fokusēties uz jaunajiem logiem, kad tie parādās"
 
-#: data/obconf.ui:930
-msgid "<span weight=\"bold\">Placing Windows</span>"
-msgstr "<span weight=\"bold\">Logu novietošana</span>"
+#: data/obconf.ui:991
+msgid "Placing Windows"
+msgstr "Logu novietošana"
 
-#: data/obconf.ui:949
+#: data/obconf.ui:1012
 msgid "_Place new windows under the mouse pointer"
 msgstr "Novietot jaunos logus zem _peles kursora"
 
-#: data/obconf.ui:975
+#: data/obconf.ui:1038
 msgid "Prefer to place new windows _on:"
 msgstr "Dot priekšroku jauno l_ogu novietošanai uz:"
 
-#: data/obconf.ui:991
+#: data/obconf.ui:1054
 #, fuzzy
 msgid "The primary monitor"
 msgstr "Aktīvā monitora"
 
-#: data/obconf.ui:992
+#: data/obconf.ui:1055
 msgid "The active monitor"
 msgstr "Aktīvā monitora"
 
-#: data/obconf.ui:993
+#: data/obconf.ui:1056
 msgid "The monitor with the mouse"
 msgstr "Monitora ar peli"
 
-#: data/obconf.ui:994
+#: data/obconf.ui:1057
 msgid "All monitors"
 msgstr "Visiem monitoriem"
 
-#: data/obconf.ui:1035
-msgid "<span weight=\"bold\">Primary Monitor</span>"
+#: data/obconf.ui:1098
+msgid "Primary Monitor"
 msgstr ""
 
-#: data/obconf.ui:1060
+#: data/obconf.ui:1125
 msgid ""
 "The primary monitor is where Openbox will place dialogs, such as the one "
 "used for cycling windows."
 msgstr ""
 
-#: data/obconf.ui:1088
+#: data/obconf.ui:1153
 msgid "Primary _monitor:"
 msgstr ""
 
-#: data/obconf.ui:1104
+#: data/obconf.ui:1169
 msgid "Fixed Monitor"
 msgstr ""
 
-#: data/obconf.ui:1105
+#: data/obconf.ui:1170
 msgid "Active Monitor"
 msgstr ""
 
-#: data/obconf.ui:1106
+#: data/obconf.ui:1171
 msgid "Monitor With Mouse Pointer"
 msgstr ""
 
-#: data/obconf.ui:1133
+#: data/obconf.ui:1198
 msgid "_Fixed monitor:"
 msgstr ""
 
-#: data/obconf.ui:1184
-msgid "Windows"
-msgstr "Logi"
+#: data/obconf.ui:1213
+msgid "Monitor number (from 1) or RandR 1.5 monitor name (e.g. eDP-1, DP-1)"
+msgstr ""
 
-#: data/obconf.ui:1205
-msgid "<span weight=\"bold\">Moving and Resizing Windows</span>"
-msgstr "<span weight=\"bold\">Logu pārvietošana un izmēru mainīšana</span>"
+#: data/obconf.ui:1276
+msgid "Moving and Resizing Windows"
+msgstr "Logu pārvietošana un izmēru mainīšana"
 
-#: data/obconf.ui:1224
+#: data/obconf.ui:1297
 msgid "Update the window contents while _resizing"
 msgstr "Mainot izmē_rus, atjaunināt loga saturu"
 
-#: data/obconf.ui:1247
+#: data/obconf.ui:1322
 msgid "Drag _threshold distance:"
 msgstr "Pārnešanas aiz_tures attālums:"
 
-#: data/obconf.ui:1279 data/obconf.ui:1335 data/obconf.ui:1391
-#: data/obconf.ui:1684 data/obconf.ui:1769 data/obconf.ui:2517
-#: data/obconf.ui:2659 data/obconf.ui:2785 data/obconf.ui:2920
+#: data/obconf.ui:1350 data/obconf.ui:1389 data/obconf.ui:1428
+#: data/obconf.ui:1482 data/obconf.ui:1773 data/obconf.ui:1856
+#: data/obconf.ui:2590 data/obconf.ui:2730 data/obconf.ui:2854
+#: data/obconf.ui:2987
 msgid "px"
 msgstr "px"
 
-#: data/obconf.ui:1303
+#: data/obconf.ui:1361
 msgid "Amount of resistance against other _windows:"
 msgstr "Noturība pret citiem logiem:"
 
-#: data/obconf.ui:1359
+#: data/obconf.ui:1400
 msgid "Amount of resistance against screen _edges:"
 msgstr "Noturība pret _ekrāna malām:"
 
-#: data/obconf.ui:1408
+#: data/obconf.ui:1449
+msgid "Enable corner pointer _barriers between monitors:"
+msgstr ""
+
+#: data/obconf.ui:1499
 msgid "_Switch desktops when moving a window past the screen edge"
 msgstr "Pārslēgt darbvirsmas, pārvietojot logu aiz ekrāna malas"
 
-#: data/obconf.ui:1432
+#: data/obconf.ui:1523
 msgid "_Amount of time to wait before switching:"
 msgstr "Gaidīšanas laiks pirms pārslēgšanas:"
 
-#: data/obconf.ui:1464 data/obconf.ui:1971 data/obconf.ui:2118
-#: data/obconf.ui:2275 data/obconf.ui:3458 data/obconf.ui:3515
+#: data/obconf.ui:1553 data/obconf.ui:2061 data/obconf.ui:2208
+#: data/obconf.ui:2345 data/obconf.ui:3508 data/obconf.ui:3547
 msgid "ms"
 msgstr "ms"
 
-#: data/obconf.ui:1503
-msgid "<span weight=\"bold\">Information Dialog</span>"
-msgstr "<span weight=\"bold\">Informatīvais dialogs</span>"
+#: data/obconf.ui:1592
+msgid "Information Dialog"
+msgstr "Informatīvais dialogs"
 
-#: data/obconf.ui:1528
+#: data/obconf.ui:1619
 msgid "Show _information dialog:"
 msgstr "Rādīt _informatīvo dialogu:"
 
-#: data/obconf.ui:1544
+#: data/obconf.ui:1635
 msgid "When resizing terminal windows"
 msgstr "Mainot izmērus terminālu logiem"
 
-#: data/obconf.ui:1545
+#: data/obconf.ui:1636
 msgid "Always"
 msgstr "Vienmēr"
 
-#: data/obconf.ui:1546
+#: data/obconf.ui:1637
 msgid "Never"
 msgstr "Nekad"
 
-#: data/obconf.ui:1579
+#: data/obconf.ui:1670
 msgid "Information dialog's _position:"
 msgstr "Informatīvā dialoga _pozīcija:"
 
-#: data/obconf.ui:1595
+#: data/obconf.ui:1686
 msgid "Centered on the window"
 msgstr "Loga centrā"
 
-#: data/obconf.ui:1596
+#: data/obconf.ui:1687
 msgid "Above the window"
 msgstr "Virs loga"
 
-#: data/obconf.ui:1597
+#: data/obconf.ui:1688
 msgid "Fixed position on screen"
 msgstr "Fiksētā pozīcijā uz ekrāna"
 
-#: data/obconf.ui:1630
+#: data/obconf.ui:1721
 msgid "Fixed _x position:"
 msgstr "Fiksētā _x pozīcija:"
 
-#: data/obconf.ui:1646 data/obconf.ui:1731
+#: data/obconf.ui:1737 data/obconf.ui:1820
 msgid "Centered"
 msgstr "Centrēts"
 
-#: data/obconf.ui:1647
+#: data/obconf.ui:1738
 msgid "From left edge"
 msgstr "No kreisās malas"
 
-#: data/obconf.ui:1648
+#: data/obconf.ui:1739
 msgid "From right edge"
 msgstr "No labās malas"
 
-#: data/obconf.ui:1715
+#: data/obconf.ui:1804
 msgid "Fixed _y position:"
 msgstr "Fiksētā _y pozīcija:"
 
-#: data/obconf.ui:1732
+#: data/obconf.ui:1821
 msgid "From top edge"
 msgstr "No augšējās malas"
 
-#: data/obconf.ui:1733
+#: data/obconf.ui:1822
 msgid "From bottom edge"
 msgstr "No apakšējās malas"
 
-#: data/obconf.ui:1822
+#: data/obconf.ui:1909
 msgid "Move & Resize"
 msgstr "Pārvietot & mainīt izm."
 
-#: data/obconf.ui:1862
+#: data/obconf.ui:1954
 msgid "_Focus windows when the mouse pointer moves over them"
 msgstr "_Fokusēties uz logiem, kad tiem pāri pārvietojas peles kursors"
 
-#: data/obconf.ui:1885
+#: data/obconf.ui:1977
 msgid "Move focus under the mouse when _switching desktops"
 msgstr "Pārvietot foku_su zem peles, kad tiek pārslēgtas darbvirsmas"
 
-#: data/obconf.ui:1901
+#: data/obconf.ui:1993
 msgid "Move focus _under the mouse when the mouse is not moving"
 msgstr "Pārvietot fok_usu zem peles kursora, kad tas nekustas"
 
-#: data/obconf.ui:1917
+#: data/obconf.ui:2009
 msgid "_Raise windows when the mouse pointer moves over them"
 msgstr "Pacelt logus, kad tiem pāri pārvietojas peles kursors"
 
-#: data/obconf.ui:1940
+#: data/obconf.ui:2032
 msgid "_Delay before focusing and raising windows:"
 msgstr "Aizture pirms logu fokusēšanas un pacelšanas:"
 
-#: data/obconf.ui:2017
-msgid "<span weight=\"bold\">Titlebar</span>"
-msgstr "<span weight=\"bold\">Virsraksta josla</span>"
+#: data/obconf.ui:2107
+msgid "Titlebar"
+msgstr "Virsraksta josla"
 
-#: data/obconf.ui:2043
+#: data/obconf.ui:2135
 msgid "Double click on the _titlebar:"
 msgstr "Dubul_tklikšķis uz nosaukuma joslas:"
 
-#: data/obconf.ui:2059
+#: data/obconf.ui:2151
 msgid "Maximizes the window"
 msgstr "Maksimizē logu"
 
-#: data/obconf.ui:2060
+#: data/obconf.ui:2152
 msgid "Shades the window"
 msgstr "Ēno logu"
 
-#: data/obconf.ui:2086
+#: data/obconf.ui:2178
 msgid "Double click ti_me:"
 msgstr "Dubultklikšķa intervāls:"
 
-#: data/obconf.ui:2160
-msgid "    "
-msgstr ""
-
-#: data/obconf.ui:2185
+#: data/obconf.ui:2252
 msgid "Mouse"
 msgstr "Pele"
 
-#: data/obconf.ui:2200
-msgid "<span weight=\"bold\">Desktops</span>"
-msgstr "<span weight=\"bold\">Darbvirsmas</span>"
-
-#: data/obconf.ui:2219
-msgid "_Show a notification when switching desktops"
-msgstr "Rādīt paziņojumu pār_slēdzot darbvirsmas"
-
-#: data/obconf.ui:2243
-msgid "_Amount of time to show the notification for:"
-msgstr "P_aziņojuma uzkavēšanās laiks:"
-
-#: data/obconf.ui:2299
-msgid "_Number of desktops: "
-msgstr "Da_rbvirsmu skaits: "
-
-#: data/obconf.ui:2337
-msgid "_Desktop names:"
-msgstr "_Darbvirsmu nosaukumi:"
-
-#: data/obconf.ui:2381
+#: data/obconf.ui:2270 data/obconf.ui:2451
 msgid "Desktops"
 msgstr "Darbvirsmas"
 
-#: data/obconf.ui:2396
-msgid "<span weight=\"bold\">Desktop Margins</span>"
-msgstr "<span weight=\"bold\">Darbvirsmu apmales</span>"
+#: data/obconf.ui:2291
+msgid "_Show a notification when switching desktops"
+msgstr "Rādīt paziņojumu pār_slēdzot darbvirsmas"
 
-#: data/obconf.ui:2417
+#: data/obconf.ui:2315
+msgid "_Amount of time to show the notification for:"
+msgstr "P_aziņojuma uzkavēšanās laiks:"
+
+#: data/obconf.ui:2369
+msgid "_Number of desktops: "
+msgstr "Da_rbvirsmu skaits: "
+
+#: data/obconf.ui:2405
+msgid "_Desktop names:"
+msgstr "_Darbvirsmu nosaukumi:"
+
+#: data/obconf.ui:2469
+msgid "Desktop Margins"
+msgstr "Darbvirsmu apmales"
+
+#: data/obconf.ui:2492
 msgid ""
 "Desktop margins are reserved areas on the edge of your screen.  New windows "
 "will not be placed within a margin, and maximized windows will not cover "
@@ -424,31 +427,31 @@ msgstr ""
 "Darvirsmu apmales ir rezervēti apgabali pie jūsu ekrāna malām. Jauni logi "
 "netiks novietoti uz apmalēm, un maksimizēti logi tās nepārsegs."
 
-#: data/obconf.ui:2468
+#: data/obconf.ui:2545
 msgid "_Top"
 msgstr "_Augša"
 
-#: data/obconf.ui:2610
+#: data/obconf.ui:2685
 msgid "_Left"
 msgstr "_Kreisā mala"
 
-#: data/obconf.ui:2736
+#: data/obconf.ui:2809
 msgid "_Right"
 msgstr "_Labā mala"
 
-#: data/obconf.ui:2871
+#: data/obconf.ui:2942
 msgid "_Bottom"
 msgstr "A_pakša"
 
-#: data/obconf.ui:3003
+#: data/obconf.ui:3070
 msgid "Margins"
 msgstr "Apmales"
 
-#: data/obconf.ui:3024
-msgid "<span weight=\"bold\">Dock</span>"
-msgstr "<span weight=\"bold\">Doks</span>"
+#: data/obconf.ui:3094 data/obconf.ui:3571
+msgid "Dock"
+msgstr "Doks"
 
-#: data/obconf.ui:3040
+#: data/obconf.ui:3111
 msgid ""
 "The dock is a special container for \"dockapps\", or dock applications.  It "
 "is not visible on screen until a dockapp is run.  Dockapps can be used to "
@@ -458,214 +461,128 @@ msgstr ""
 "dokaplikācija tiek palaista. Dokaplikācijas var tikt izmantotas, lai, "
 "piemēram, rādītu pulksteni vai arī nodrošinātu ar sistēmjoslu."
 
-#: data/obconf.ui:3068
-msgid "<span weight=\"bold\">Position</span>"
-msgstr "<span weight=\"bold\">Pozīcija</span>"
+#: data/obconf.ui:3140
+msgid "Position"
+msgstr "Pozīcija"
 
-#: data/obconf.ui:3094
+#: data/obconf.ui:3164
 msgid "_Position:"
 msgstr "_Pozīcija:"
 
-#: data/obconf.ui:3110
+#: data/obconf.ui:3179
 msgid "Top Left"
 msgstr "Augšā pa kreisi"
 
-#: data/obconf.ui:3111
+#: data/obconf.ui:3180
 msgid "Top"
 msgstr "Augšā"
 
-#: data/obconf.ui:3112
+#: data/obconf.ui:3181
 msgid "Top Right"
 msgstr "Augšā pa labi"
 
-#: data/obconf.ui:3113
+#: data/obconf.ui:3182
 msgid "Left"
 msgstr "Pa kreisi"
 
-#: data/obconf.ui:3114
+#: data/obconf.ui:3183
 msgid "Right"
 msgstr "Pa labi"
 
-#: data/obconf.ui:3115
+#: data/obconf.ui:3184
 msgid "Bottom Left"
 msgstr "Apakšā pa kreisi"
 
-#: data/obconf.ui:3116
+#: data/obconf.ui:3185
 msgid "Bottom"
 msgstr "Apakšā"
 
-#: data/obconf.ui:3117
+#: data/obconf.ui:3186
 msgid "Bottom Right"
 msgstr "Apakšā pa labi"
 
-#: data/obconf.ui:3118
+#: data/obconf.ui:3187
 msgid "Floating"
 msgstr "Brīvi novietots"
 
-#: data/obconf.ui:3145
+#: data/obconf.ui:3206
 msgid "_Floating position:"
 msgstr "_Novietošanas pozīcija:"
 
-#: data/obconf.ui:3176
+#: data/obconf.ui:3235
 msgid "x"
 msgstr "x"
 
-#: data/obconf.ui:3210
+#: data/obconf.ui:3267
 msgid "Allow _windows to be placed within the dock's area"
 msgstr "A_tļaut logiem tikt novietotiem doka apgabalā"
 
-#: data/obconf.ui:3234
+#: data/obconf.ui:3286
 msgid "_Orientation: "
 msgstr "_Orientācija: "
 
-#: data/obconf.ui:3250
+#: data/obconf.ui:3301
 msgid "Vertical"
 msgstr "Vertikāli"
 
-#: data/obconf.ui:3251
+#: data/obconf.ui:3302
 msgid "Horizontal"
 msgstr "Horizontāli"
 
-#: data/obconf.ui:3292
-msgid "<span weight=\"bold\">Stacking</span>"
-msgstr "<span weight=\"bold\">Novietošana</span>"
+#: data/obconf.ui:3347
+msgid "Stacking"
+msgstr "Novietošana"
 
-#: data/obconf.ui:3311
+#: data/obconf.ui:3368
 msgid "Keep dock _above other windows"
 msgstr "Pa_turēt doku virs citiem logiem"
 
-#: data/obconf.ui:3327
+#: data/obconf.ui:3384
 msgid "A_llow dock to be both above and below windows"
 msgstr "Atļaut doka novietošanu gan virs, gan zem _logiem"
 
-#: data/obconf.ui:3344
+#: data/obconf.ui:3401
 msgid "Keep dock _below other windows"
 msgstr "Paturēt doku zem citiem lo_giem"
 
-#: data/obconf.ui:3383
-msgid "<span weight=\"bold\">Hiding</span>"
-msgstr "<span weight=\"bold\">Slēpšana</span>"
+#: data/obconf.ui:3440
+msgid "Hiding"
+msgstr "Slēpšana"
 
-#: data/obconf.ui:3402
+#: data/obconf.ui:3462
 msgid "_Hide off screen"
 msgstr "Paslēpt"
 
-#: data/obconf.ui:3426
+#: data/obconf.ui:3480
 msgid "_Delay before hiding:"
 msgstr "Aizture pirms paslēpšanas:"
 
-#: data/obconf.ui:3483
+#: data/obconf.ui:3519
 msgid "Delay before _showing:"
 msgstr "Aizture pirms rādīšana_s:"
 
-#: data/obconf.ui:3547
-msgid "Dock"
-msgstr "Doks"
-
-#: data/obconf.ui:3576
+#: data/obconf.ui:3596
 msgid "Abo_ut"
 msgstr "Par"
 
-#: data/obconf.ui:3604
+#: data/obconf.ui:3614
 msgid "_Close"
 msgstr ""
 
-#: data/obconf.ui:3642
+#: data/obconf.ui:3646
 msgid "A preferences manager for Openbox"
 msgstr "Openbox iestatījumu pārvaldnieks"
 
-#: src/main.c:63
+#: src/main.c:62
 msgid "ObConf Error"
 msgstr ""
 
-#: src/main.c:77 src/main.c:79 src/main.c:81
+#: src/main.c:72 src/main.c:74 src/main.c:76
 #, c-format
 msgid "Copyright (c)"
 msgstr ""
 
-#: src/main.c:92
-#, c-format
-msgid "Syntax: obconf [options] [ARCHIVE.obt]\n"
-msgstr "Sintakse: obconf [iespējas] [ARHĪVS.obt]\n"
-
-#: src/main.c:93
-#, c-format
-msgid ""
-"\n"
-"Options:\n"
-msgstr ""
-"\n"
-"Iespējas:\n"
-
-#: src/main.c:94
-#, c-format
-msgid "  --help                Display this help and exit\n"
-msgstr "  --help              Parāda šo palīdzības tekstu un iziet\n"
-
-#: src/main.c:95
-#, c-format
-msgid "  --version             Display the version and exit\n"
-msgstr "  --version           Parāda versiju un iziet\n"
-
-#: src/main.c:96
-#, c-format
-msgid "  --install ARCHIVE.obt Install the given theme archive and select it\n"
-msgstr "  --install ARHĪVS.obt Instalē doto tēmas arhīvu un pārslēdzas uz to\n"
-
-#: src/main.c:97
-#, c-format
-msgid ""
-"  --archive THEME       Create a theme archive from the given theme "
-"directory\n"
-msgstr "  --archive TĒMA        Izveido tēmas arhīvu no dotās tēmu mapes\n"
-
-#: src/main.c:98
-#, c-format
-msgid "  --config-file FILE    Specify the path to the config file to use\n"
-msgstr ""
-"  --config-file FAILS  Norāda ceļu uz izmantojamo konfigurācijas failu\n"
-
-#: src/main.c:99
-#, c-format
-msgid "  --tab NUMBER          Switch to tab number NUMBER on startup\n"
-msgstr ""
-
-#: src/main.c:100
-#, c-format
-msgid ""
-"\n"
-"Please report bugs at %s\n"
-"\n"
-msgstr ""
-"\n"
-"Lūdzu, ziņojiet kļūdas %s\n"
-"\n"
-
-#. no args left
-#: src/main.c:116
-#, c-format
-msgid "--install requires an argument\n"
-msgstr "--install vajadzīgs arguments\n"
-
-#. no args left
-#: src/main.c:122
-#, c-format
-msgid "--archive requires an argument\n"
-msgstr "--archive vajadzīgs arguments\n"
-
-#. no args left
-#: src/main.c:128
-#, c-format
-msgid "--config-file requires an argument\n"
-msgstr "--config-file vajadzīgs arguments\n"
-
-#. no args left
-#: src/main.c:134
-#, c-format
-msgid "--tab requires an argument\n"
-msgstr ""
-
-#: src/main.c:230
+#: src/main.c:194
 #, fuzzy
 msgid ""
 "Failed to load the obconf.ui interface file. You have probably failed to "
@@ -674,7 +591,7 @@ msgstr ""
 "Nevarēja ielādēt obconf.glade saskarnes failu. Iespējams, ObConf jums ir "
 "nepareizi instalēts."
 
-#: src/main.c:258
+#: src/main.c:218
 msgid ""
 "Failed to load an rc.xml. You have probably failed to install Openbox "
 "properly."
@@ -682,7 +599,7 @@ msgstr ""
 "Nevarēja ielādēt rc.xml. Iespējams, Iespējams, Openbox jums ir nepareizi "
 "instalēts."
 
-#: src/main.c:271
+#: src/main.c:228
 #, c-format
 msgid ""
 "Error while parsing the Openbox configuration file.  Your configuration file "
@@ -695,27 +612,97 @@ msgstr ""
 "\n"
 "Ziņojums: %s"
 
+#: src/main.c:338
+#, fuzzy
+msgid "Display the version and exit"
+msgstr "  --version           Parāda versiju un iziet\n"
+
+#: src/main.c:340
+#, fuzzy
+msgid "Install the given theme archive and select it"
+msgstr "  --install ARHĪVS.obt Instalē doto tēmas arhīvu un pārslēdzas uz to\n"
+
+#: src/main.c:340
+msgid "ARCHIVE.obt"
+msgstr ""
+
+#: src/main.c:342
+#, fuzzy
+msgid "Create a theme archive from the given theme directory"
+msgstr "  --archive TĒMA        Izveido tēmas arhīvu no dotās tēmu mapes\n"
+
+#: src/main.c:342
+msgid "THEME"
+msgstr ""
+
+#: src/main.c:344
+#, fuzzy
+msgid "Specify the path to the config file to use"
+msgstr ""
+"  --config-file FAILS  Norāda ceļu uz izmantojamo konfigurācijas failu\n"
+
+#: src/main.c:344
+msgid "FILE"
+msgstr ""
+
+#: src/main.c:346
+msgid "Switch to tab number NUMBER on startup"
+msgstr ""
+
+#: src/main.c:346
+msgid "NUMBER"
+msgstr ""
+
+#: src/main.c:355
+msgid "[ARCHIVE.obt]"
+msgstr ""
+
+#: src/main.c:358
+#, fuzzy
+msgid "Please report bugs at "
+msgstr ""
+"\n"
+"Lūdzu, ziņojiet kļūdas %s\n"
+"\n"
+
 #: src/desktops.c:134 src/desktops.c:165 src/desktops.c:181
 msgid "(Unnamed desktop)"
 msgstr "(Darbvirsma bez nosaukuma)"
 
-#: src/theme.c:109 src/theme.c:141
+#: src/theme.c:117 src/theme.c:148
 msgid "Choose an Openbox theme"
 msgstr "Izvēlieties Openbox tēmu"
 
-#: src/theme.c:118
+#: src/theme.c:120
+msgid "_Open"
+msgstr ""
+
+#: src/theme.c:121 src/theme.c:152
+msgid "_Cancel"
+msgstr ""
+
+#: src/theme.c:125
 msgid "Openbox theme archives"
 msgstr "Openbox tēmu arhīvi"
 
-#: src/archive.c:40
+#: src/theme.c:151
+msgid "_Select"
+msgstr ""
+
+#: src/archive.c:53
 #, c-format
 msgid "\"%s\" was installed to %s"
 msgstr "\"%s\" tika instalēts %s"
 
-#: src/archive.c:65
+#: src/archive.c:69
 #, c-format
 msgid "\"%s\" was successfully created"
 msgstr "\"%s\" tika veiksmīgi izveidots"
+
+#: src/archive.c:87 src/archive.c:94 src/archive.c:155 src/archive.c:162
+#, c-format
+msgid "Unable to run the \"tar\" command: %s"
+msgstr "Nespēja palaist \"tar\" komandu: %s"
 
 #: src/archive.c:101
 #, c-format
@@ -728,27 +715,17 @@ msgstr ""
 "Tika ziņotas šādas kļūdas:\n"
 "%s"
 
-#: src/archive.c:106 src/archive.c:202
-#, c-format
-msgid "Unable to run the \"tar\" command: %s"
-msgstr "Nespēja palaist \"tar\" komandu: %s"
-
-#: src/archive.c:126
+#: src/archive.c:115
 #, c-format
 msgid "Unable to create directory \"%s\": %s"
 msgstr "Nespēja izveidot mapi \"%s\": %s"
 
-#: src/archive.c:148
+#: src/archive.c:129
 #, c-format
 msgid "\"%s\" does not appear to be a valid Openbox theme directory"
 msgstr "\"%s\" nav derīga Openbox tēmas mape"
 
-#: src/archive.c:158
-#, c-format
-msgid "Unable to move to directory \"%s\": %s"
-msgstr "Nespēja pārvietot uz mapi \"%s\": %s"
-
-#: src/archive.c:209
+#: src/archive.c:169
 #, c-format
 msgid ""
 "Unable to extract the file \"%s\".\n"
@@ -766,6 +743,50 @@ msgstr ""
 #: src/mouse.c:71
 msgid "Custom actions"
 msgstr "Lietotāja darbības"
+
+#, c-format
+#~ msgid "Syntax: obconf [options] [ARCHIVE.obt]\n"
+#~ msgstr "Sintakse: obconf [iespējas] [ARHĪVS.obt]\n"
+
+#, c-format
+#~ msgid ""
+#~ "\n"
+#~ "Options:\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Iespējas:\n"
+
+#, c-format
+#~ msgid "  --help                Display this help and exit\n"
+#~ msgstr "  --help              Parāda šo palīdzības tekstu un iziet\n"
+
+#, c-format
+#~ msgid "--install requires an argument\n"
+#~ msgstr "--install vajadzīgs arguments\n"
+
+#, c-format
+#~ msgid "--archive requires an argument\n"
+#~ msgstr "--archive vajadzīgs arguments\n"
+
+#, c-format
+#~ msgid "--config-file requires an argument\n"
+#~ msgstr "--config-file vajadzīgs arguments\n"
+
+#~ msgid "<span weight=\"bold\">Theme</span>"
+#~ msgstr "<span weight=\"bold\">Tēma</span>"
+
+#~ msgid "<span weight=\"bold\">Windows</span>"
+#~ msgstr "<span weight=\"bold\">Logi</span>"
+
+#~ msgid "<span weight=\"bold\">Desktops</span>"
+#~ msgstr "<span weight=\"bold\">Darbvirsmas</span>"
+
+#~ msgid "<span weight=\"bold\">Dock</span>"
+#~ msgstr "<span weight=\"bold\">Doks</span>"
+
+#, c-format
+#~ msgid "Unable to move to directory \"%s\": %s"
+#~ msgstr "Nespēja pārvietot uz mapi \"%s\": %s"
 
 #~ msgid "About ObConf"
 #~ msgstr "Par ObConf"

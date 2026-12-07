@@ -7,17 +7,34 @@
 #include <errno.h>
 #include <string.h>
 
-#define gtk_msg(type, ...)                                                  \
-    do {                                                                    \
-        GtkWidget *msgw = gtk_message_dialog_new(                           \
-            GTK_WINDOW(mainwin),                                            \
-            GTK_DIALOG_DESTROY_WITH_PARENT | GTK_DIALOG_MODAL,              \
-            (type),                                                         \
-            GTK_BUTTONS_OK,                                                 \
-            __VA_ARGS__);                                                   \
-        gtk_dialog_run(GTK_DIALOG(msgw));                                   \
-        gtk_widget_destroy(msgw);                                           \
-    } while (false)
+static void show_msg(GtkMessageType type, const gchar *fmt, ...) G_GNUC_PRINTF(2, 3);
+
+static void show_msg(GtkMessageType type, const gchar *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    g_autofree gchar *msg = g_strdup_vprintf(fmt, ap);
+    va_end(ap);
+
+    if (!mainwin) {
+        if (type == GTK_MESSAGE_ERROR)
+            g_printerr("%s\n", msg);
+        else
+            g_print("%s\n", msg);
+        return;
+    }
+
+    GtkWidget *msgw = gtk_message_dialog_new(
+        GTK_WINDOW(mainwin),
+        GTK_DIALOG_DESTROY_WITH_PARENT | GTK_DIALOG_MODAL,
+        type,
+        GTK_BUTTONS_OK,
+        "%s", msg);
+    g_signal_connect(msgw, "response", G_CALLBACK(gtk_widget_destroy), nullptr);
+    gtk_widget_show(msgw);
+}
+
+#define gtk_msg(type, ...) show_msg((type), __VA_ARGS__)
 
 static gchar *get_theme_dir(void);
 static gchar *name_from_dir(const gchar *dir);

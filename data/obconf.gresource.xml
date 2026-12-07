@@ -3,6 +3,8 @@
   <gresource prefix="/org/openbox/obconf">
     <file preprocess="xml-stripblanks">obconf.ui</file>
     <file preprocess="xml-stripblanks">obconf.svg</file>
-    <file preprocess="xml-stripblanks">video-display.svg</file>
+  </gresource>
+  <gresource prefix="/org/openbox/obconf/icons/scalable/devices">
+    <file alias="obconf-video-display.svg" preprocess="xml-stripblanks">video-display.svg</file>
   </gresource>
 </gresources>

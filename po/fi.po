@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 2.0.3\n"
 "Report-Msgid-Bugs-To: http://bugzilla.icculus.org\n"
-"POT-Creation-Date: 2025-09-09 10:15-0300\n"
+"POT-Creation-Date: 2026-12-05 00:28-0300\n"
 "PO-Revision-Date: 2009-02-28 18:06+0200\n"
 "Last-Translator: riku <lamriku@hotmail.com>\n"
 "Language-Team: Finnish <fi@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: data/obconf.desktop.in:3 data/obconf.ui:124
+#: data/obconf.desktop.in:3 data/obconf.ui:154
 msgid "Openbox Configuration Manager"
 msgstr "Openbox Kokoonpanoasetukset"
 
@@ -30,43 +30,49 @@ msgstr "Openbox Kokoonpanoasetukset"
 msgid "Tweak settings for Openbox"
 msgstr ""
 
-#: data/obconf.ui:171
-msgid "<span weight=\"bold\">Theme</span>"
-msgstr "<span weight=\"bold\">Teema</span>"
+#: data/obconf-mime.xml.in:4
+#, fuzzy
+msgid "openbox theme archive"
+msgstr "Openbox teema-arkistot"
 
-#: data/obconf.ui:258
-msgid "_Install a new theme..."
-msgstr "_Asenna uusi teema..."
+#: data/x-openbox-theme.desktop.in:6
+#, fuzzy
+msgid "Openbox Theme Archive"
+msgstr "Openbox teema-arkistot"
 
-#: data/obconf.ui:316
-msgid "Create a theme _archive (.obt)..."
-msgstr "Luo uusi teema-arkisto (.obt)..."
-
-#: data/obconf.ui:344
+#: data/obconf.ui:210 data/obconf.ui:387
 msgid "Theme"
 msgstr "Teema"
 
-#: data/obconf.ui:365
-msgid "<span weight=\"bold\">Windows</span>"
-msgstr "<span weight=\"bold\">Ikkunat</span>"
+#: data/obconf.ui:301
+msgid "_Install a new theme..."
+msgstr "_Asenna uusi teema..."
 
-#: data/obconf.ui:393
+#: data/obconf.ui:359
+msgid "Create a theme _archive (.obt)..."
+msgstr "Luo uusi teema-arkisto (.obt)..."
+
+#: data/obconf.ui:410 data/obconf.ui:1252
+msgid "Windows"
+msgstr "Ikkunat"
+
+#: data/obconf.ui:440
 msgid "_Windows retain a border when undecorated"
 msgstr "_Ikkunat säilyttävät reunustukset epäreunustettuina"
 
-#: data/obconf.ui:409
+#: data/obconf.ui:456
 msgid "A_nimate iconify and restore"
 msgstr "A_nimoi ikkunoiden pienentäminen ja suurentaminen"
 
-#: data/obconf.ui:461
-msgid "<span weight=\"bold\">Window Titles</span>"
-msgstr "<span weight=\"bold\">Ikkunoiden otsikot</span>"
+#: data/obconf.ui:508
+msgid "Window Titles"
+msgstr "Ikkunoiden otsikot"
 
-#: data/obconf.ui:487
+#: data/obconf.ui:536
 msgid "_Button order:"
 msgstr "_Painikkeiden järjestys:"
 
-#: data/obconf.ui:501
+#: data/obconf.ui:550
 msgid ""
 "N - The window's icon\n"
 "D - The all-desktops (sticky) button\n"
@@ -84,7 +90,7 @@ msgstr ""
 "M - Suurenna\n"
 "C - Sulje"
 
-#: data/obconf.ui:535
+#: data/obconf.ui:582
 msgid ""
 "N:\n"
 "L:\n"
@@ -96,7 +102,7 @@ msgstr ""
 "I:\n"
 "M:"
 
-#: data/obconf.ui:552
+#: data/obconf.ui:599
 msgid ""
 "Window icon\n"
 "Window label (Title)\n"
@@ -108,7 +114,7 @@ msgstr ""
 "Pienennä\n"
 "Suurenna"
 
-#: data/obconf.ui:581
+#: data/obconf.ui:628
 msgid ""
 "C:\n"
 "S:\n"
@@ -118,7 +124,7 @@ msgstr ""
 "S:\n"
 "D:"
 
-#: data/obconf.ui:597
+#: data/obconf.ui:644
 msgid ""
 "Close\n"
 "Shade (Roll up)\n"
@@ -128,294 +134,291 @@ msgstr ""
 "Rullaa (ylös/alas)\n"
 "Kaikkiin työtiloihin"
 
-#: data/obconf.ui:640
-msgid "<span weight=\"bold\">Fonts</span>"
-msgstr "<span weight=\"bold\">Fontit</span>"
+#: data/obconf.ui:687
+msgid "Fonts"
+msgstr "Fontit"
 
-#: data/obconf.ui:700
+#: data/obconf.ui:753
 msgid "_Active window title: "
 msgstr "_Aktiivisen ikkunan otsikko: "
 
-#: data/obconf.ui:714
+#: data/obconf.ui:767
 msgid "_Inactive window title: "
 msgstr "_Epäaktiivisen ikkunan otsikko: "
 
-#: data/obconf.ui:728
+#: data/obconf.ui:781
 msgid "Menu _header: "
 msgstr "Valikon otsikko: "
 
-#: data/obconf.ui:742
+#: data/obconf.ui:795
 msgid "_Menu Item: "
 msgstr "_Valikon osio: "
 
-#: data/obconf.ui:756
+#: data/obconf.ui:809
 msgid "Active _On-screen display: "
 msgstr ""
 
-#: data/obconf.ui:782
+#: data/obconf.ui:836
 msgid "Inactive O_n-screen display: "
 msgstr ""
 
-#: data/obconf.ui:852
+#: data/obconf.ui:908
 msgid "Appearance"
 msgstr "Ulkonäkö"
 
-#: data/obconf.ui:873 data/obconf.ui:1843
-msgid "<span weight=\"bold\">Focusing Windows</span>"
-msgstr "<span weight=\"bold\">Ikkunoiden valitseminen</span>"
+#: data/obconf.ui:932 data/obconf.ui:1933
+msgid "Focusing Windows"
+msgstr "Ikkunoiden valitseminen"
 
-#: data/obconf.ui:892
+#: data/obconf.ui:953
 msgid "Focus _new windows when they appear"
 msgstr "Valitse _uusi ikkuna ilmestyessä"
 
-#: data/obconf.ui:930
-msgid "<span weight=\"bold\">Placing Windows</span>"
-msgstr "<span weight=\"bold\">Ikkunoiden sijoittaminen</span>"
+#: data/obconf.ui:991
+msgid "Placing Windows"
+msgstr "Ikkunoiden sijoittaminen"
 
-#: data/obconf.ui:949
+#: data/obconf.ui:1012
 msgid "_Place new windows under the mouse pointer"
 msgstr "_Sijoita uudet ikkunat hiiren osoittimen alapuolelle"
 
-#: data/obconf.ui:975
+#: data/obconf.ui:1038
 msgid "Prefer to place new windows _on:"
 msgstr "Sijoita uudet ikkunat mieluiten:"
 
-#: data/obconf.ui:991
+#: data/obconf.ui:1054
 #, fuzzy
 msgid "The primary monitor"
 msgstr "Aktiiviselle monitorille"
 
-#: data/obconf.ui:992
+#: data/obconf.ui:1055
 msgid "The active monitor"
 msgstr "Aktiiviselle monitorille"
 
-#: data/obconf.ui:993
+#: data/obconf.ui:1056
 msgid "The monitor with the mouse"
 msgstr "Moniterille, jossa on hiiri"
 
-#: data/obconf.ui:994
+#: data/obconf.ui:1057
 msgid "All monitors"
 msgstr "Kaikille moniteroille"
 
-#: data/obconf.ui:1035
-msgid "<span weight=\"bold\">Primary Monitor</span>"
+#: data/obconf.ui:1098
+msgid "Primary Monitor"
 msgstr ""
 
-#: data/obconf.ui:1060
+#: data/obconf.ui:1125
 msgid ""
 "The primary monitor is where Openbox will place dialogs, such as the one "
 "used for cycling windows."
 msgstr ""
 
-#: data/obconf.ui:1088
+#: data/obconf.ui:1153
 msgid "Primary _monitor:"
 msgstr ""
 
-#: data/obconf.ui:1104
+#: data/obconf.ui:1169
 msgid "Fixed Monitor"
 msgstr ""
 
-#: data/obconf.ui:1105
+#: data/obconf.ui:1170
 msgid "Active Monitor"
 msgstr ""
 
-#: data/obconf.ui:1106
+#: data/obconf.ui:1171
 msgid "Monitor With Mouse Pointer"
 msgstr ""
 
-#: data/obconf.ui:1133
+#: data/obconf.ui:1198
 msgid "_Fixed monitor:"
 msgstr ""
 
-#: data/obconf.ui:1184
-msgid "Windows"
-msgstr "Ikkunat"
+#: data/obconf.ui:1213
+msgid "Monitor number (from 1) or RandR 1.5 monitor name (e.g. eDP-1, DP-1)"
+msgstr ""
 
-#: data/obconf.ui:1205
-msgid "<span weight=\"bold\">Moving and Resizing Windows</span>"
+#: data/obconf.ui:1276
+msgid "Moving and Resizing Windows"
 msgstr ""
 "<span weight=\"bold\">Ikkunoiden liikuttaminen ja koon muuttaminen</span>"
 
-#: data/obconf.ui:1224
+#: data/obconf.ui:1297
 msgid "Update the window contents while _resizing"
 msgstr "Päivitä ikkunoiden sisältöä siirrettäessä"
 
-#: data/obconf.ui:1247
+#: data/obconf.ui:1322
 msgid "Drag _threshold distance:"
 msgstr "Siirtämisen kynnyksen etäisyys:"
 
-#: data/obconf.ui:1279 data/obconf.ui:1335 data/obconf.ui:1391
-#: data/obconf.ui:1684 data/obconf.ui:1769 data/obconf.ui:2517
-#: data/obconf.ui:2659 data/obconf.ui:2785 data/obconf.ui:2920
+#: data/obconf.ui:1350 data/obconf.ui:1389 data/obconf.ui:1428
+#: data/obconf.ui:1482 data/obconf.ui:1773 data/obconf.ui:1856
+#: data/obconf.ui:2590 data/obconf.ui:2730 data/obconf.ui:2854
+#: data/obconf.ui:2987
 msgid "px"
 msgstr "px"
 
-#: data/obconf.ui:1303
+#: data/obconf.ui:1361
 msgid "Amount of resistance against other _windows:"
 msgstr "Vastustuksen määrä toisiin ikkunoihin:"
 
-#: data/obconf.ui:1359
+#: data/obconf.ui:1400
 msgid "Amount of resistance against screen _edges:"
 msgstr "Vastustuksen määrä työpöydän reunoihin:"
 
-#: data/obconf.ui:1408
+#: data/obconf.ui:1449
+msgid "Enable corner pointer _barriers between monitors:"
+msgstr ""
+
+#: data/obconf.ui:1499
 msgid "_Switch desktops when moving a window past the screen edge"
 msgstr "_Vaihda työpöytää, kun ikkunaa siirretään työpöydän reunan yli"
 
-#: data/obconf.ui:1432
+#: data/obconf.ui:1523
 msgid "_Amount of time to wait before switching:"
 msgstr "_Ajan pituus ennen vaihtamista:"
 
-#: data/obconf.ui:1464 data/obconf.ui:1971 data/obconf.ui:2118
-#: data/obconf.ui:2275 data/obconf.ui:3458 data/obconf.ui:3515
+#: data/obconf.ui:1553 data/obconf.ui:2061 data/obconf.ui:2208
+#: data/obconf.ui:2345 data/obconf.ui:3508 data/obconf.ui:3547
 msgid "ms"
 msgstr "ms"
 
-#: data/obconf.ui:1503
-msgid "<span weight=\"bold\">Information Dialog</span>"
-msgstr "<span weight=\"bold\">Informaatiodialogi</span>"
+#: data/obconf.ui:1592
+msgid "Information Dialog"
+msgstr "Informaatiodialogi"
 
-#: data/obconf.ui:1528
+#: data/obconf.ui:1619
 msgid "Show _information dialog:"
 msgstr "Näytä informaatiodialogi:"
 
-#: data/obconf.ui:1544
+#: data/obconf.ui:1635
 msgid "When resizing terminal windows"
 msgstr "Kun pääteikkunoiden kokoa muutetaan"
 
-#: data/obconf.ui:1545
+#: data/obconf.ui:1636
 msgid "Always"
 msgstr "Aina"
 
-#: data/obconf.ui:1546
+#: data/obconf.ui:1637
 msgid "Never"
 msgstr "Ei koskaan"
 
-#: data/obconf.ui:1579
+#: data/obconf.ui:1670
 msgid "Information dialog's _position:"
 msgstr "Informaatiodialogin sijainti:"
 
-#: data/obconf.ui:1595
+#: data/obconf.ui:1686
 msgid "Centered on the window"
 msgstr "Ikkunan keskellä"
 
-#: data/obconf.ui:1596
+#: data/obconf.ui:1687
 msgid "Above the window"
 msgstr "Ikkunan yläpuolella"
 
-#: data/obconf.ui:1597
+#: data/obconf.ui:1688
 msgid "Fixed position on screen"
 msgstr "Korjattu sijainti näytöllä"
 
-#: data/obconf.ui:1630
+#: data/obconf.ui:1721
 msgid "Fixed _x position:"
 msgstr "Korjattu x-sijainti:"
 
-#: data/obconf.ui:1646 data/obconf.ui:1731
+#: data/obconf.ui:1737 data/obconf.ui:1820
 msgid "Centered"
 msgstr "Keskitetty"
 
-#: data/obconf.ui:1647
+#: data/obconf.ui:1738
 msgid "From left edge"
 msgstr "Vasemmassa reunassa"
 
-#: data/obconf.ui:1648
+#: data/obconf.ui:1739
 msgid "From right edge"
 msgstr "Oikeassa reunassa"
 
-#: data/obconf.ui:1715
+#: data/obconf.ui:1804
 msgid "Fixed _y position:"
 msgstr "Korjattu y-sijainti:"
 
-#: data/obconf.ui:1732
+#: data/obconf.ui:1821
 msgid "From top edge"
 msgstr "Yläreunassa"
 
-#: data/obconf.ui:1733
+#: data/obconf.ui:1822
 msgid "From bottom edge"
 msgstr "Alareunassa"
 
-#: data/obconf.ui:1822
+#: data/obconf.ui:1909
 msgid "Move & Resize"
 msgstr "Siirtäminen & Koon muuttaminen"
 
-#: data/obconf.ui:1862
+#: data/obconf.ui:1954
 msgid "_Focus windows when the mouse pointer moves over them"
 msgstr "_Valitse ikkuna, kun hiiren osoitin liikkuu niiden yläpuolella"
 
-#: data/obconf.ui:1885
+#: data/obconf.ui:1977
 msgid "Move focus under the mouse when _switching desktops"
 msgstr "Siirrä valinta osoittimen alapuolelle, kun työpöytää vaihdetaan"
 
-#: data/obconf.ui:1901
+#: data/obconf.ui:1993
 msgid "Move focus _under the mouse when the mouse is not moving"
 msgstr "Siirrä valinta osoittimen alapuolelle, kun osoitin ei liiku"
 
-#: data/obconf.ui:1917
+#: data/obconf.ui:2009
 msgid "_Raise windows when the mouse pointer moves over them"
 msgstr "_Nosta ikkuna, kun osoitin liikkuu niiden yläpuolella"
 
-#: data/obconf.ui:1940
+#: data/obconf.ui:2032
 msgid "_Delay before focusing and raising windows:"
 msgstr "_Viive ennen ikkunoiden valitsemista ja nostamista:"
 
-#: data/obconf.ui:2017
-msgid "<span weight=\"bold\">Titlebar</span>"
-msgstr "<span weight=\"bold\">Otsikkopaneeli</span>"
+#: data/obconf.ui:2107
+msgid "Titlebar"
+msgstr "Otsikkopaneeli"
 
-#: data/obconf.ui:2043
+#: data/obconf.ui:2135
 msgid "Double click on the _titlebar:"
 msgstr "Tuplaklikkaus otsikkopaneelin päällä:"
 
-#: data/obconf.ui:2059
+#: data/obconf.ui:2151
 msgid "Maximizes the window"
 msgstr "Suurentaa ikkunan"
 
-#: data/obconf.ui:2060
+#: data/obconf.ui:2152
 msgid "Shades the window"
 msgstr "Rullaa ikkunan"
 
-#: data/obconf.ui:2086
+#: data/obconf.ui:2178
 msgid "Double click ti_me:"
 msgstr "Tuplaklikkauksen aika:"
 
-#: data/obconf.ui:2160
-msgid "    "
-msgstr "...."
-
-#: data/obconf.ui:2185
+#: data/obconf.ui:2252
 msgid "Mouse"
 msgstr "Hiiri"
 
-#: data/obconf.ui:2200
-msgid "<span weight=\"bold\">Desktops</span>"
-msgstr "<span weight=\"bold\">Työpöydät</span>"
-
-#: data/obconf.ui:2219
-msgid "_Show a notification when switching desktops"
-msgstr "_Näytä ilmoitus, kun työpöytää vaihdetaan"
-
-#: data/obconf.ui:2243
-msgid "_Amount of time to show the notification for:"
-msgstr "_Ajan pituus, jolloin ilmoitus näytetään:"
-
-#: data/obconf.ui:2299
-msgid "_Number of desktops: "
-msgstr "_Työpöytien määrä: "
-
-#: data/obconf.ui:2337
-msgid "_Desktop names:"
-msgstr "_Työpöytien nimet:"
-
-#: data/obconf.ui:2381
+#: data/obconf.ui:2270 data/obconf.ui:2451
 msgid "Desktops"
 msgstr "Työpöydät"
 
-#: data/obconf.ui:2396
-msgid "<span weight=\"bold\">Desktop Margins</span>"
-msgstr "<span weight=\"bold\">Työpöydän reunukset</span>"
+#: data/obconf.ui:2291
+msgid "_Show a notification when switching desktops"
+msgstr "_Näytä ilmoitus, kun työpöytää vaihdetaan"
 
-#: data/obconf.ui:2417
+#: data/obconf.ui:2315
+msgid "_Amount of time to show the notification for:"
+msgstr "_Ajan pituus, jolloin ilmoitus näytetään:"
+
+#: data/obconf.ui:2369
+msgid "_Number of desktops: "
+msgstr "_Työpöytien määrä: "
+
+#: data/obconf.ui:2405
+msgid "_Desktop names:"
+msgstr "_Työpöytien nimet:"
+
+#: data/obconf.ui:2469
+msgid "Desktop Margins"
+msgstr "Työpöydän reunukset"
+
+#: data/obconf.ui:2492
 msgid ""
 "Desktop margins are reserved areas on the edge of your screen.  New windows "
 "will not be placed within a margin, and maximized windows will not cover "
@@ -425,31 +428,31 @@ msgstr ""
 "ikkunoita ei sijoiteta niiden alueella. Myöskään suurennetut ikkunat eivät "
 "peitä niitä."
 
-#: data/obconf.ui:2468
+#: data/obconf.ui:2545
 msgid "_Top"
 msgstr "_Yläreuna"
 
-#: data/obconf.ui:2610
+#: data/obconf.ui:2685
 msgid "_Left"
 msgstr "_Vasen reuna"
 
-#: data/obconf.ui:2736
+#: data/obconf.ui:2809
 msgid "_Right"
 msgstr "_Oikea reuna"
 
-#: data/obconf.ui:2871
+#: data/obconf.ui:2942
 msgid "_Bottom"
 msgstr "_Alareuna"
 
-#: data/obconf.ui:3003
+#: data/obconf.ui:3070
 msgid "Margins"
 msgstr "Reunukset"
 
-#: data/obconf.ui:3024
-msgid "<span weight=\"bold\">Dock</span>"
-msgstr "<span weight=\"bold\">Telakka</span>"
+#: data/obconf.ui:3094 data/obconf.ui:3571
+msgid "Dock"
+msgstr "Telakka"
 
-#: data/obconf.ui:3040
+#: data/obconf.ui:3111
 msgid ""
 "The dock is a special container for \"dockapps\", or dock applications.  It "
 "is not visible on screen until a dockapp is run.  Dockapps can be used to "
@@ -460,215 +463,128 @@ msgstr ""
 "voidaan käyttää esimerkiksi kellon näyttämiseen tai ilmoitusalueen "
 "tarjoamiseen."
 
-#: data/obconf.ui:3068
-msgid "<span weight=\"bold\">Position</span>"
-msgstr "<span weight=\"bold\">Sijainti</span>"
+#: data/obconf.ui:3140
+msgid "Position"
+msgstr "Sijainti"
 
-#: data/obconf.ui:3094
+#: data/obconf.ui:3164
 msgid "_Position:"
 msgstr "_Sijainti:"
 
-#: data/obconf.ui:3110
+#: data/obconf.ui:3179
 msgid "Top Left"
 msgstr "Vasemmassa yläkulmassa"
 
-#: data/obconf.ui:3111
+#: data/obconf.ui:3180
 msgid "Top"
 msgstr "Yläreunassa"
 
-#: data/obconf.ui:3112
+#: data/obconf.ui:3181
 msgid "Top Right"
 msgstr "Oikeassa yläkulmassa"
 
-#: data/obconf.ui:3113
+#: data/obconf.ui:3182
 msgid "Left"
 msgstr "Vasemmalla"
 
-#: data/obconf.ui:3114
+#: data/obconf.ui:3183
 msgid "Right"
 msgstr "Oikealla"
 
-#: data/obconf.ui:3115
+#: data/obconf.ui:3184
 msgid "Bottom Left"
 msgstr "Vasemmassa alakulmassa"
 
-#: data/obconf.ui:3116
+#: data/obconf.ui:3185
 msgid "Bottom"
 msgstr "Alareunassa"
 
-#: data/obconf.ui:3117
+#: data/obconf.ui:3186
 msgid "Bottom Right"
 msgstr "Oikeassa alakulmassa"
 
-#: data/obconf.ui:3118
+#: data/obconf.ui:3187
 msgid "Floating"
 msgstr "Kelluva"
 
-#: data/obconf.ui:3145
+#: data/obconf.ui:3206
 msgid "_Floating position:"
 msgstr "_Kellumissijainti"
 
-#: data/obconf.ui:3176
+#: data/obconf.ui:3235
 msgid "x"
 msgstr "x"
 
-#: data/obconf.ui:3210
+#: data/obconf.ui:3267
 msgid "Allow _windows to be placed within the dock's area"
 msgstr "Salli ikkunoiden sijoittaminen telakan alueelle"
 
-#: data/obconf.ui:3234
+#: data/obconf.ui:3286
 msgid "_Orientation: "
 msgstr "_Suunta: "
 
-#: data/obconf.ui:3250
+#: data/obconf.ui:3301
 msgid "Vertical"
 msgstr "Pystysuora"
 
-#: data/obconf.ui:3251
+#: data/obconf.ui:3302
 msgid "Horizontal"
 msgstr "Vaakasuora"
 
-#: data/obconf.ui:3292
-msgid "<span weight=\"bold\">Stacking</span>"
-msgstr "<span weight=\"bold\">Pinoaminen</span>"
+#: data/obconf.ui:3347
+msgid "Stacking"
+msgstr "Pinoaminen"
 
-#: data/obconf.ui:3311
+#: data/obconf.ui:3368
 msgid "Keep dock _above other windows"
 msgstr "Pydä telakka muiden ikkunoiden yläpuolella"
 
-#: data/obconf.ui:3327
+#: data/obconf.ui:3384
 msgid "A_llow dock to be both above and below windows"
 msgstr "Salli telakan olla ikkunoiden ylä- ja alapuolella"
 
-#: data/obconf.ui:3344
+#: data/obconf.ui:3401
 msgid "Keep dock _below other windows"
 msgstr "Pidä telakka ikkunoiden alapuolella"
 
-#: data/obconf.ui:3383
-msgid "<span weight=\"bold\">Hiding</span>"
-msgstr "<span weight=\"bold\">Piilottaminen</span>"
+#: data/obconf.ui:3440
+msgid "Hiding"
+msgstr "Piilottaminen"
 
-#: data/obconf.ui:3402
+#: data/obconf.ui:3462
 msgid "_Hide off screen"
 msgstr "_Piilota näytöltä"
 
-#: data/obconf.ui:3426
+#: data/obconf.ui:3480
 msgid "_Delay before hiding:"
 msgstr "_Viive ennen piilottamista:"
 
-#: data/obconf.ui:3483
+#: data/obconf.ui:3519
 msgid "Delay before _showing:"
 msgstr "Viive ennen näyttämistä:"
 
-#: data/obconf.ui:3547
-msgid "Dock"
-msgstr "Telakka"
-
-#: data/obconf.ui:3576
+#: data/obconf.ui:3596
 msgid "Abo_ut"
 msgstr "Tietoa"
 
-#: data/obconf.ui:3604
+#: data/obconf.ui:3614
 msgid "_Close"
 msgstr ""
 
-#: data/obconf.ui:3642
+#: data/obconf.ui:3646
 msgid "A preferences manager for Openbox"
 msgstr "Asetusmanageri Openbox:lle"
 
-#: src/main.c:63
+#: src/main.c:62
 msgid "ObConf Error"
 msgstr ""
 
-#: src/main.c:77 src/main.c:79 src/main.c:81
+#: src/main.c:72 src/main.c:74 src/main.c:76
 #, c-format
 msgid "Copyright (c)"
 msgstr "Tekijänoikeudet (c)"
 
-#: src/main.c:92
-#, c-format
-msgid "Syntax: obconf [options] [ARCHIVE.obt]\n"
-msgstr "Syntaksi: obconf [valinnat] [ARKISTO.obt]\n"
-
-#: src/main.c:93
-#, c-format
-msgid ""
-"\n"
-"Options:\n"
-msgstr ""
-"\n"
-"Valinnat:\n"
-
-#: src/main.c:94
-#, c-format
-msgid "  --help                Display this help and exit\n"
-msgstr "  --help                Näyttää tämän ohjeen ja poistuu\n"
-
-#: src/main.c:95
-#, c-format
-msgid "  --version             Display the version and exit\n"
-msgstr "  --version             Näyttää version ja poistuu\n"
-
-#: src/main.c:96
-#, c-format
-msgid "  --install ARCHIVE.obt Install the given theme archive and select it\n"
-msgstr ""
-"  --install ARKISTO.obt Asentaa annetun teema-arkiston ja valitsee sen\n"
-
-#: src/main.c:97
-#, c-format
-msgid ""
-"  --archive THEME       Create a theme archive from the given theme "
-"directory\n"
-msgstr "  --archive TEEMA       Luo teema-arkiston annetusta teemakansiosta\n"
-
-#: src/main.c:98
-#, c-format
-msgid "  --config-file FILE    Specify the path to the config file to use\n"
-msgstr ""
-"  --config-file TIEDOSTO    Määrittää polun käytettävään asetustiedostoon\n"
-
-#: src/main.c:99
-#, c-format
-msgid "  --tab NUMBER          Switch to tab number NUMBER on startup\n"
-msgstr ""
-
-#: src/main.c:100
-#, c-format
-msgid ""
-"\n"
-"Please report bugs at %s\n"
-"\n"
-msgstr ""
-"\n"
-"voisitko ilmoittaa virheistä %s\n"
-"\n"
-
-#. no args left
-#: src/main.c:116
-#, c-format
-msgid "--install requires an argument\n"
-msgstr "--install tarvitsee argumentin\n"
-
-#. no args left
-#: src/main.c:122
-#, c-format
-msgid "--archive requires an argument\n"
-msgstr "--archive tarvitsee argumentin\n"
-
-#. no args left
-#: src/main.c:128
-#, c-format
-msgid "--config-file requires an argument\n"
-msgstr "--config-file tarvitsee argumentin\n"
-
-#. no args left
-#: src/main.c:134
-#, c-format
-msgid "--tab requires an argument\n"
-msgstr ""
-
-#: src/main.c:230
+#: src/main.c:194
 #, fuzzy
 msgid ""
 "Failed to load the obconf.ui interface file. You have probably failed to "
@@ -677,13 +593,13 @@ msgstr ""
 "Virhe avatessa obconf glade interface -tiedostoa. ObConf:in asennuksessa "
 "saattaa olla virheitä."
 
-#: src/main.c:258
+#: src/main.c:218
 msgid ""
 "Failed to load an rc.xml. You have probably failed to install Openbox "
 "properly."
 msgstr "Virhe ladatessa rc.xml. Openbox:in asennuksessa saattaa olla virheitä."
 
-#: src/main.c:271
+#: src/main.c:228
 #, c-format
 msgid ""
 "Error while parsing the Openbox configuration file.  Your configuration file "
@@ -696,27 +612,98 @@ msgstr ""
 "\n"
 "Viesti: %s"
 
+#: src/main.c:338
+#, fuzzy
+msgid "Display the version and exit"
+msgstr "  --version             Näyttää version ja poistuu\n"
+
+#: src/main.c:340
+#, fuzzy
+msgid "Install the given theme archive and select it"
+msgstr ""
+"  --install ARKISTO.obt Asentaa annetun teema-arkiston ja valitsee sen\n"
+
+#: src/main.c:340
+msgid "ARCHIVE.obt"
+msgstr ""
+
+#: src/main.c:342
+#, fuzzy
+msgid "Create a theme archive from the given theme directory"
+msgstr "  --archive TEEMA       Luo teema-arkiston annetusta teemakansiosta\n"
+
+#: src/main.c:342
+msgid "THEME"
+msgstr ""
+
+#: src/main.c:344
+#, fuzzy
+msgid "Specify the path to the config file to use"
+msgstr ""
+"  --config-file TIEDOSTO    Määrittää polun käytettävään asetustiedostoon\n"
+
+#: src/main.c:344
+msgid "FILE"
+msgstr ""
+
+#: src/main.c:346
+msgid "Switch to tab number NUMBER on startup"
+msgstr ""
+
+#: src/main.c:346
+msgid "NUMBER"
+msgstr ""
+
+#: src/main.c:355
+msgid "[ARCHIVE.obt]"
+msgstr ""
+
+#: src/main.c:358
+#, fuzzy
+msgid "Please report bugs at "
+msgstr ""
+"\n"
+"voisitko ilmoittaa virheistä %s\n"
+"\n"
+
 #: src/desktops.c:134 src/desktops.c:165 src/desktops.c:181
 msgid "(Unnamed desktop)"
 msgstr "(Nimeämätön työpöytä)"
 
-#: src/theme.c:109 src/theme.c:141
+#: src/theme.c:117 src/theme.c:148
 msgid "Choose an Openbox theme"
 msgstr "Valitse Openbox-teema"
 
-#: src/theme.c:118
+#: src/theme.c:120
+msgid "_Open"
+msgstr ""
+
+#: src/theme.c:121 src/theme.c:152
+msgid "_Cancel"
+msgstr ""
+
+#: src/theme.c:125
 msgid "Openbox theme archives"
 msgstr "Openbox teema-arkistot"
 
-#: src/archive.c:40
+#: src/theme.c:151
+msgid "_Select"
+msgstr ""
+
+#: src/archive.c:53
 #, c-format
 msgid "\"%s\" was installed to %s"
 msgstr "\"%s\" asennettiin %s"
 
-#: src/archive.c:65
+#: src/archive.c:69
 #, c-format
 msgid "\"%s\" was successfully created"
 msgstr "\"%s\" Luotiin onnistuneesti"
+
+#: src/archive.c:87 src/archive.c:94 src/archive.c:155 src/archive.c:162
+#, c-format
+msgid "Unable to run the \"tar\" command: %s"
+msgstr "Seuraavan \"tar\" komennon suorittaminen epäonnistui: %s"
 
 #: src/archive.c:101
 #, c-format
@@ -729,27 +716,17 @@ msgstr ""
 "Seuraavat virheet reportoitiin:\n"
 "%s"
 
-#: src/archive.c:106 src/archive.c:202
-#, c-format
-msgid "Unable to run the \"tar\" command: %s"
-msgstr "Seuraavan \"tar\" komennon suorittaminen epäonnistui: %s"
-
-#: src/archive.c:126
+#: src/archive.c:115
 #, c-format
 msgid "Unable to create directory \"%s\": %s"
 msgstr "Kansion \"%s\" luominen epäonnistui: %s"
 
-#: src/archive.c:148
+#: src/archive.c:129
 #, c-format
 msgid "\"%s\" does not appear to be a valid Openbox theme directory"
 msgstr "\"%s\" ei ole pätevä Openbox teemahakemisto"
 
-#: src/archive.c:158
-#, c-format
-msgid "Unable to move to directory \"%s\": %s"
-msgstr "Kansion \"%s\" siirtäminen epäonnistui: %s"
-
-#: src/archive.c:209
+#: src/archive.c:169
 #, c-format
 msgid ""
 "Unable to extract the file \"%s\".\n"
@@ -767,6 +744,53 @@ msgstr ""
 #: src/mouse.c:71
 msgid "Custom actions"
 msgstr "Mukautettu toiminta"
+
+#, c-format
+#~ msgid "Syntax: obconf [options] [ARCHIVE.obt]\n"
+#~ msgstr "Syntaksi: obconf [valinnat] [ARKISTO.obt]\n"
+
+#, c-format
+#~ msgid ""
+#~ "\n"
+#~ "Options:\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Valinnat:\n"
+
+#, c-format
+#~ msgid "  --help                Display this help and exit\n"
+#~ msgstr "  --help                Näyttää tämän ohjeen ja poistuu\n"
+
+#, c-format
+#~ msgid "--install requires an argument\n"
+#~ msgstr "--install tarvitsee argumentin\n"
+
+#, c-format
+#~ msgid "--archive requires an argument\n"
+#~ msgstr "--archive tarvitsee argumentin\n"
+
+#, c-format
+#~ msgid "--config-file requires an argument\n"
+#~ msgstr "--config-file tarvitsee argumentin\n"
+
+#~ msgid "<span weight=\"bold\">Theme</span>"
+#~ msgstr "<span weight=\"bold\">Teema</span>"
+
+#~ msgid "<span weight=\"bold\">Windows</span>"
+#~ msgstr "<span weight=\"bold\">Ikkunat</span>"
+
+#~ msgid "    "
+#~ msgstr "...."
+
+#~ msgid "<span weight=\"bold\">Desktops</span>"
+#~ msgstr "<span weight=\"bold\">Työpöydät</span>"
+
+#~ msgid "<span weight=\"bold\">Dock</span>"
+#~ msgstr "<span weight=\"bold\">Telakka</span>"
+
+#, c-format
+#~ msgid "Unable to move to directory \"%s\": %s"
+#~ msgstr "Kansion \"%s\" siirtäminen epäonnistui: %s"
 
 #~ msgid "About ObConf"
 #~ msgstr "Tietoa ObConf:sta"

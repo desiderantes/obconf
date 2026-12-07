@@ -99,62 +99,62 @@ static void on_theme_names_selection_changed(GtkTreeSelection *sel,
       tree_set_string("theme/name", name);
 }
 
+static void on_install_theme_response(GtkNativeDialog *dialog,
+                                      gint response_id,
+                                      gpointer data)
+{
+    if (response_id == GTK_RESPONSE_ACCEPT) {
+        g_autofree gchar *path = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dialog));
+        if (path)
+            theme_install(path);
+    }
+    g_object_unref(dialog);
+}
+
 void on_install_theme_clicked(GtkButton *w, gpointer data)
 {
-    GtkWidget *d;
-    gint r;
-    gchar *path = nullptr;
-    GtkFileFilter *filter;
-
-    d = gtk_file_chooser_dialog_new(_("Choose an Openbox theme"),
-                                    GTK_WINDOW(mainwin),
-                                    GTK_FILE_CHOOSER_ACTION_OPEN,
-                                    _("_Cancel"), GTK_RESPONSE_CANCEL,
-                                    _("_Open"), GTK_RESPONSE_OK,
-                                    nullptr);
+    GtkFileChooserNative *d = gtk_file_chooser_native_new(
+        _("Choose an Openbox theme"),
+        GTK_WINDOW(mainwin),
+        GTK_FILE_CHOOSER_ACTION_OPEN,
+        _("_Open"),
+        _("_Cancel"));
 
     gtk_file_chooser_set_show_hidden(GTK_FILE_CHOOSER(d), FALSE);
-    filter = gtk_file_filter_new();
+    GtkFileFilter *filter = gtk_file_filter_new();
     gtk_file_filter_set_name(filter, _("Openbox theme archives"));
     gtk_file_filter_add_pattern(filter, "*.obt");
-    //gtk_file_filter_add_pattern(filter, "*.tgz");
-    //gtk_file_filter_add_pattern(filter, "*.tar.gz");
     gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(d), filter);
 
-    r = gtk_dialog_run(GTK_DIALOG(d));
-    if (r == GTK_RESPONSE_OK)
-        path = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(d));
-    gtk_widget_destroy(d);
+    g_signal_connect(d, "response", G_CALLBACK(on_install_theme_response), nullptr);
+    gtk_native_dialog_show(GTK_NATIVE_DIALOG(d));
+}
 
-    if (path != nullptr) {
-        theme_install(path);
-        g_free(path);
+static void on_theme_archive_response(GtkNativeDialog *dialog,
+                                      gint response_id,
+                                      gpointer data)
+{
+    if (response_id == GTK_RESPONSE_ACCEPT) {
+        g_autofree gchar *path = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dialog));
+        if (path)
+            archive_create(path);
     }
+    g_object_unref(dialog);
 }
 
 void on_theme_archive_clicked(GtkButton *w, gpointer data)
 {
-    GtkWidget *d;
-    gint r;
-    gchar *path = nullptr;
-
-    d = gtk_file_chooser_dialog_new(_("Choose an Openbox theme"),
-                                    GTK_WINDOW(mainwin),
-                                    GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
-                                    _("_Cancel"), GTK_RESPONSE_CANCEL,
-                                    _("_Select"), GTK_RESPONSE_OK,
-                                    nullptr);
+    GtkFileChooserNative *d = gtk_file_chooser_native_new(
+        _("Choose an Openbox theme"),
+        GTK_WINDOW(mainwin),
+        GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER,
+        _("_Select"),
+        _("_Cancel"));
 
     gtk_file_chooser_set_show_hidden(GTK_FILE_CHOOSER(d), TRUE);
-    r = gtk_dialog_run(GTK_DIALOG(d));
-    if (r == GTK_RESPONSE_OK)
-        path = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(d));
-    gtk_widget_destroy(d);
 
-    if (path != nullptr) {
-        archive_create(path);
-        g_free(path);
-    }
+    g_signal_connect(d, "response", G_CALLBACK(on_theme_archive_response), nullptr);
+    gtk_native_dialog_show(GTK_NATIVE_DIALOG(d));
 }
 
 void theme_install(const gchar *path)
@@ -201,7 +201,7 @@ void theme_load_all()
 
     add_theme_dir(THEMEDIR);
 
-    themes = g_list_sort(themes, (GCompareFunc) strcasecmp);
+    themes = g_list_sort(themes, (GCompareFunc) g_ascii_strcasecmp);
 
     gtk_list_store_clear(theme_store);
 

@@ -1,4 +1,6 @@
 data/obconf.desktop.in
+data/obconf-mime.xml.in
+data/x-openbox-theme.desktop.in
 data/obconf.ui
 src/main.c
 src/desktops.c

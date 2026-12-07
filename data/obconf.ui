@@ -1,12 +1,43 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated with glade 3.40.0 
+
+ObConf - A preferences manager for Openbox
+Copyright (C) 2003-2026 Dana Jansens, Tim Riley, Javeed Shaikh, Mario Daniel Ruiz Saavedra
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+Authors:
+Dana Jansens <danakj@orodu.net>
+Tim Riley <tr@slackzone.org>
+Javeed Shaikh <syscrash2k@gmail.com>
+Mario Daniel Ruiz Saavedra <desiderantes93@gmail.com>
+
+-->
 <interface domain="obconf">
-  <requires lib="gtk+" version="3.24" />
-  <object class="GtkAdjustment" id="adjustment1">
+  <requires lib="gtk+" version="3.24"/>
+  <!-- interface-license-type gplv2 -->
+  <!-- interface-name ObConf -->
+  <!-- interface-description A preferences manager for Openbox -->
+  <!-- interface-copyright 2003-2026 Dana Jansens, Tim Riley, Javeed Shaikh, Mario Daniel Ruiz Saavedra -->
+  <!-- interface-authors Dana Jansens <danakj@orodu.net>\nTim Riley <tr@slackzone.org>\nJaveed Shaikh <syscrash2k@gmail.com>\nMario Daniel Ruiz Saavedra <desiderantes93@gmail.com> -->
+  <object class="GtkAdjustment" id="adj_pointer_barriers">
     <property name="lower">1</property>
-    <property name="upper">100</property>
-    <property name="value">1</property>
-    <property name="step-increment">1</property>
-    <property name="page-increment">10</property>
+    <property name="upper">500</property>
+    <property name="value">48</property>
+    <property name="step-increment">4</property>
+    <property name="page-increment">16</property>
   </object>
   <object class="GtkAdjustment" id="adjustment10">
     <property name="lower">1</property>
@@ -120,14 +151,17 @@
   </object>
   <object class="GtkWindow" id="main_window">
     <property name="can-focus">False</property>
-    <property name="border-width">12</property>
     <property name="title" translatable="yes">Openbox Configuration Manager</property>
     <property name="icon-name">obconf</property>
-    <signal name="delete-event" handler="on_main_window_delete_event" swapped="no" />
+    <signal name="delete-event" handler="on_main_window_delete_event" swapped="no"/>
     <child>
       <object class="GtkBox" id="vbox8">
         <property name="visible">True</property>
         <property name="can-focus">False</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
         <property name="orientation">vertical</property>
         <property name="spacing">12</property>
         <child>
@@ -150,12 +184,17 @@
               <object class="GtkStack" id="tabstrip">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
+                <property name="hexpand">True</property>
+                <property name="vexpand">True</property>
                 <property name="transition-type">crossfade</property>
                 <child>
                   <object class="GtkBox" id="vbox20">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">12</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">6</property>
                     <child>
@@ -168,9 +207,11 @@
                           <object class="GtkLabel" id="label59">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Theme&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Theme</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -189,6 +230,8 @@
                               <object class="GtkScrolledWindow" id="scrolledwindow3">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
+                                <property name="hexpand">True</property>
+                                <property name="vexpand">True</property>
                                 <property name="hscrollbar-policy">never</property>
                                 <property name="shadow-type">in</property>
                                 <child>
@@ -197,7 +240,7 @@
                                     <property name="can-focus">True</property>
                                     <property name="headers-visible">False</property>
                                     <child internal-child="selection">
-                                      <object class="GtkTreeSelection" />
+                                      <object class="GtkTreeSelection"/>
                                     </child>
                                   </object>
                                 </child>
@@ -232,7 +275,7 @@
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
                             <property name="receives-default">False</property>
-                            <signal name="clicked" handler="on_install_theme_clicked" swapped="no" />
+                            <signal name="clicked" handler="on_install_theme_clicked" swapped="no"/>
                             <child>
                               <object class="GtkBox" id="hbox53">
                                 <property name="visible">True</property>
@@ -290,7 +333,7 @@
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
                             <property name="receives-default">False</property>
-                            <signal name="clicked" handler="on_theme_archive_clicked" swapped="no" />
+                            <signal name="clicked" handler="on_theme_archive_clicked" swapped="no"/>
                             <child>
                               <object class="GtkBox" id="hbox55">
                                 <property name="visible">True</property>
@@ -342,14 +385,16 @@
                   <packing>
                     <property name="name">theme</property>
                     <property name="title" translatable="yes">Theme</property>
-                    <property name="position">0</property>
                   </packing>
                 </child>
                 <child>
                   <object class="GtkBox" id="vbox36">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">12</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">18</property>
                     <child>
@@ -362,9 +407,11 @@
                           <object class="GtkLabel" id="label99">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Windows&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Windows</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -395,8 +442,8 @@
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">False</property>
                                         <property name="use-underline">True</property>
-                                        <property name="draw-indicator">True</property>
-                                        <signal name="toggled" handler="on_window_border_toggled" after="yes" swapped="no" />
+                                        <property name="draw-indicator">False</property>
+                                        <signal name="toggled" handler="on_window_border_toggled" after="yes" swapped="no"/>
                                       </object>
                                       <packing>
                                         <property name="expand">False</property>
@@ -411,8 +458,8 @@
                                         <property name="can-focus">True</property>
                                         <property name="receives-default">False</property>
                                         <property name="use-underline">True</property>
-                                        <property name="draw-indicator">True</property>
-                                        <signal name="toggled" handler="on_animate_iconify_toggled" after="yes" swapped="no" />
+                                        <property name="draw-indicator">False</property>
+                                        <signal name="toggled" handler="on_animate_iconify_toggled" after="yes" swapped="no"/>
                                       </object>
                                       <packing>
                                         <property name="expand">False</property>
@@ -458,9 +505,11 @@
                           <object class="GtkLabel" id="label88">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Window Titles&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Window Titles</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -505,9 +554,7 @@ L - The label (window title)
 I - The iconify (minimize) button
 M - The maximize button
 C - The close button</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
-                                    <signal name="changed" handler="on_title_layout_changed" after="yes" swapped="no" />
+                                    <signal name="changed" handler="on_title_layout_changed" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -637,9 +684,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label91">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Fonts&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Fonts</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -648,6 +697,7 @@ Omnipresent (On all desktops)</property>
                           </packing>
                         </child>
                         <child>
+                          <!-- n-columns=3 n-rows=6 -->
                           <object class="GtkGrid" id="table1">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
@@ -659,8 +709,9 @@ Omnipresent (On all desktops)</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
+                                <property name="font">Sans 12</property>
                                 <property name="use-font">True</property>
-                                <signal name="font-set" handler="on_font_inactive_font_set" swapped="no" />
+                                <signal name="font-set" handler="on_font_inactive_font_set" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="left-attach">1</property>
@@ -672,8 +723,9 @@ Omnipresent (On all desktops)</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
+                                <property name="font">Sans 12</property>
                                 <property name="use-font">True</property>
-                                <signal name="font-set" handler="on_font_menu_header_font_set" swapped="no" />
+                                <signal name="font-set" handler="on_font_menu_header_font_set" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="left-attach">1</property>
@@ -685,8 +737,9 @@ Omnipresent (On all desktops)</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
+                                <property name="font">Sans 12</property>
                                 <property name="use-font">True</property>
-                                <signal name="font-set" handler="on_font_menu_item_font_set" swapped="no" />
+                                <signal name="font-set" handler="on_font_menu_item_font_set" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="left-attach">1</property>
@@ -767,8 +820,9 @@ Omnipresent (On all desktops)</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
+                                <property name="font">Sans 12</property>
                                 <property name="use-font">True</property>
-                                <signal name="font-set" handler="on_font_active_font_set" swapped="no" />
+                                <signal name="font-set" handler="on_font_active_font_set" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="left-attach">1</property>
@@ -793,8 +847,9 @@ Omnipresent (On all desktops)</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
+                                <property name="font">Sans 12</property>
                                 <property name="use-font">True</property>
-                                <signal name="font-set" handler="on_font_active_display_font_set" swapped="no" />
+                                <signal name="font-set" handler="on_font_active_display_font_set" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="left-attach">1</property>
@@ -806,8 +861,9 @@ Omnipresent (On all desktops)</property>
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
+                                <property name="font">Sans 12</property>
                                 <property name="use-font">True</property>
-                                <signal name="font-set" handler="on_font_inactive_display_font_set" swapped="no" />
+                                <signal name="font-set" handler="on_font_inactive_display_font_set" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="left-attach">1</property>
@@ -815,22 +871,22 @@ Omnipresent (On all desktops)</property>
                               </packing>
                             </child>
                             <child>
-                              <placeholder />
+                              <placeholder/>
                             </child>
                             <child>
-                              <placeholder />
+                              <placeholder/>
                             </child>
                             <child>
-                              <placeholder />
+                              <placeholder/>
                             </child>
                             <child>
-                              <placeholder />
+                              <placeholder/>
                             </child>
                             <child>
-                              <placeholder />
+                              <placeholder/>
                             </child>
                             <child>
-                              <placeholder />
+                              <placeholder/>
                             </child>
                           </object>
                           <packing>
@@ -857,7 +913,10 @@ Omnipresent (On all desktops)</property>
                   <object class="GtkBox" id="vbox12">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">12</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">18</property>
                     <child>
@@ -870,9 +929,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label164">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Focusing Windows&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Focusing Windows</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -894,8 +955,8 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="toggled" handler="on_focus_new_toggled" after="yes" swapped="no" />
+                                <property name="draw-indicator">False</property>
+                                <signal name="toggled" handler="on_focus_new_toggled" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -927,9 +988,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label82">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Placing Windows&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Placing Windows</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -951,8 +1014,8 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="toggled" handler="on_place_mouse_toggled" after="yes" swapped="no" />
+                                <property name="draw-indicator">False</property>
+                                <signal name="toggled" handler="on_place_mouse_toggled" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -961,7 +1024,7 @@ Omnipresent (On all desktops)</property>
                               </packing>
                             </child>
                             <child>
-                              <placeholder />
+                              <placeholder/>
                             </child>
                             <child>
                               <object class="GtkBox" id="hbox107">
@@ -993,7 +1056,7 @@ Omnipresent (On all desktops)</property>
                                       <item translatable="yes">The monitor with the mouse</item>
                                       <item translatable="yes">All monitors</item>
                                     </items>
-                                    <signal name="changed" handler="on_place_active_popup_changed" swapped="no" />
+                                    <signal name="changed" handler="on_place_active_popup_changed" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -1032,9 +1095,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label243">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Primary Monitor&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Primary Monitor</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -1105,7 +1170,7 @@ Omnipresent (On all desktops)</property>
                                       <item translatable="yes">Active Monitor</item>
                                       <item translatable="yes">Monitor With Mouse Pointer</item>
                                     </items>
-                                    <signal name="changed" handler="on_primary_monitor_changed" swapped="no" />
+                                    <signal name="changed" handler="on_primary_monitor_changed" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -1142,14 +1207,17 @@ Omnipresent (On all desktops)</property>
                                   </packing>
                                 </child>
                                 <child>
-                                  <object class="GtkSpinButton" id="fixed_monitor">
+                                  <object class="GtkComboBoxText" id="fixed_monitor">
                                     <property name="visible">True</property>
-                                    <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
-                                    <property name="adjustment">adjustment1</property>
-                                    <property name="climb-rate">1</property>
-                                    <signal name="value-changed" handler="on_fixed_monitor_value_changed" swapped="no" />
+                                    <property name="can-focus">False</property>
+                                    <property name="tooltip-text" translatable="yes">Monitor number (from 1) or RandR 1.5 monitor name (e.g. eDP-1, DP-1)</property>
+                                    <property name="has-entry">True</property>
+                                    <signal name="changed" handler="on_fixed_monitor_changed" swapped="no"/>
+                                    <child internal-child="entry">
+                                      <object class="GtkEntry">
+                                        <property name="can-focus">False</property>
+                                      </object>
+                                    </child>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -1189,7 +1257,10 @@ Omnipresent (On all desktops)</property>
                   <object class="GtkBox" id="vbox78">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">12</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">18</property>
                     <child>
@@ -1202,9 +1273,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label34">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Moving and Resizing Windows&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Moving and Resizing Windows</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -1226,8 +1299,8 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="toggled" handler="on_resize_contents_toggled" after="yes" swapped="no" />
+                                <property name="draw-indicator">False</property>
+                                <signal name="toggled" handler="on_resize_contents_toggled" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -1236,10 +1309,12 @@ Omnipresent (On all desktops)</property>
                               </packing>
                             </child>
                             <child>
-                              <object class="GtkBox" id="hbox86">
+                              <!-- n-columns=3 n-rows=3 -->
+                              <object class="GtkGrid" id="grid_resistance">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="spacing">6</property>
+                                <property name="row-spacing">6</property>
+                                <property name="column-spacing">6</property>
                                 <child>
                                   <object class="GtkLabel" id="drag_threshold_label">
                                     <property name="visible">True</property>
@@ -1250,26 +1325,22 @@ Omnipresent (On all desktops)</property>
                                     <property name="xalign">0</property>
                                   </object>
                                   <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
+                                    <property name="left-attach">0</property>
+                                    <property name="top-attach">0</property>
                                   </packing>
                                 </child>
                                 <child>
                                   <object class="GtkSpinButton" id="drag_threshold">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
                                     <property name="adjustment">adjustment2</property>
                                     <property name="climb-rate">1</property>
                                     <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_drag_threshold_value_changed" after="yes" swapped="no" />
+                                    <signal name="value-changed" handler="on_drag_threshold_value_changed" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">1</property>
+                                    <property name="left-attach">1</property>
+                                    <property name="top-attach">0</property>
                                   </packing>
                                 </child>
                                 <child>
@@ -1279,23 +1350,10 @@ Omnipresent (On all desktops)</property>
                                     <property name="label" translatable="yes">px</property>
                                   </object>
                                   <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">2</property>
+                                    <property name="left-attach">2</property>
+                                    <property name="top-attach">0</property>
                                   </packing>
                                 </child>
-                              </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkBox" id="hbox17">
-                                <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="spacing">6</property>
                                 <child>
                                   <object class="GtkLabel" id="resist_window_label">
                                     <property name="visible">True</property>
@@ -1306,26 +1364,22 @@ Omnipresent (On all desktops)</property>
                                     <property name="xalign">0</property>
                                   </object>
                                   <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
+                                    <property name="left-attach">0</property>
+                                    <property name="top-attach">1</property>
                                   </packing>
                                 </child>
                                 <child>
                                   <object class="GtkSpinButton" id="resist_window">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
                                     <property name="adjustment">adjustment3</property>
                                     <property name="climb-rate">1</property>
                                     <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_resist_window_value_changed" after="yes" swapped="no" />
+                                    <signal name="value-changed" handler="on_resist_window_value_changed" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">1</property>
+                                    <property name="left-attach">1</property>
+                                    <property name="top-attach">1</property>
                                   </packing>
                                 </child>
                                 <child>
@@ -1335,23 +1389,10 @@ Omnipresent (On all desktops)</property>
                                     <property name="label" translatable="yes">px</property>
                                   </object>
                                   <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">2</property>
+                                    <property name="left-attach">2</property>
+                                    <property name="top-attach">1</property>
                                   </packing>
                                 </child>
-                              </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">2</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkBox" id="hbox18">
-                                <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="spacing">6</property>
                                 <child>
                                   <object class="GtkLabel" id="resist_edge_label">
                                     <property name="visible">True</property>
@@ -1362,30 +1403,80 @@ Omnipresent (On all desktops)</property>
                                     <property name="xalign">0</property>
                                   </object>
                                   <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
+                                    <property name="left-attach">0</property>
+                                    <property name="top-attach">2</property>
                                   </packing>
                                 </child>
                                 <child>
                                   <object class="GtkSpinButton" id="resist_edge">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
                                     <property name="adjustment">adjustment4</property>
                                     <property name="climb-rate">1</property>
                                     <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_resist_edge_value_changed" after="yes" swapped="no" />
+                                    <signal name="value-changed" handler="on_resist_edge_value_changed" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">1</property>
+                                    <property name="left-attach">1</property>
+                                    <property name="top-attach">2</property>
                                   </packing>
                                 </child>
                                 <child>
                                   <object class="GtkLabel" id="label68">
+                                    <property name="visible">True</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="label" translatable="yes">px</property>
+                                  </object>
+                                  <packing>
+                                    <property name="left-attach">2</property>
+                                    <property name="top-attach">2</property>
+                                  </packing>
+                                </child>
+                              </object>
+                              <packing>
+                                <property name="expand">False</property>
+                                <property name="fill">True</property>
+                                <property name="position">1</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkBox" id="hbox_pointer_barriers">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="spacing">6</property>
+                                <child>
+                                  <object class="GtkCheckButton" id="pointer_barriers">
+                                    <property name="label" translatable="yes">Enable corner pointer _barriers between monitors:</property>
+                                    <property name="visible">True</property>
+                                    <property name="can-focus">True</property>
+                                    <property name="receives-default">False</property>
+                                    <property name="use-underline">True</property>
+                                    <property name="draw-indicator">False</property>
+                                    <signal name="toggled" handler="on_pointer_barriers_toggled" swapped="no"/>
+                                  </object>
+                                  <packing>
+                                    <property name="expand">False</property>
+                                    <property name="fill">False</property>
+                                    <property name="position">0</property>
+                                  </packing>
+                                </child>
+                                <child>
+                                  <object class="GtkSpinButton" id="pointer_barriers_size">
+                                    <property name="visible">True</property>
+                                    <property name="can-focus">True</property>
+                                    <property name="adjustment">adj_pointer_barriers</property>
+                                    <property name="climb-rate">1</property>
+                                    <property name="numeric">True</property>
+                                    <signal name="value-changed" handler="on_pointer_barriers_size_value_changed" swapped="no"/>
+                                  </object>
+                                  <packing>
+                                    <property name="expand">False</property>
+                                    <property name="fill">False</property>
+                                    <property name="position">1</property>
+                                  </packing>
+                                </child>
+                                <child>
+                                  <object class="GtkLabel" id="pointer_barriers_units">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
                                     <property name="label" translatable="yes">px</property>
@@ -1400,7 +1491,7 @@ Omnipresent (On all desktops)</property>
                               <packing>
                                 <property name="expand">False</property>
                                 <property name="fill">True</property>
-                                <property name="position">3</property>
+                                <property name="position">4</property>
                               </packing>
                             </child>
                             <child>
@@ -1410,8 +1501,8 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="toggled" handler="on_warp_edge_toggled" after="yes" swapped="no" />
+                                <property name="draw-indicator">False</property>
+                                <signal name="toggled" handler="on_warp_edge_toggled" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -1444,12 +1535,10 @@ Omnipresent (On all desktops)</property>
                                   <object class="GtkSpinButton" id="warp_edge_time">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
                                     <property name="adjustment">adjustment5</property>
                                     <property name="climb-rate">1</property>
                                     <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_warp_edge_time_value_changed" after="yes" swapped="no" />
+                                    <signal name="value-changed" handler="on_warp_edge_time_value_changed" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -1500,9 +1589,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label222">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Information Dialog&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Information Dialog</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -1545,7 +1636,7 @@ Omnipresent (On all desktops)</property>
                                       <item translatable="yes">Always</item>
                                       <item translatable="yes">Never</item>
                                     </items>
-                                    <signal name="changed" handler="on_resize_popup_changed" swapped="no" />
+                                    <signal name="changed" handler="on_resize_popup_changed" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -1596,7 +1687,7 @@ Omnipresent (On all desktops)</property>
                                           <item translatable="yes">Above the window</item>
                                           <item translatable="yes">Fixed position on screen</item>
                                         </items>
-                                        <signal name="changed" handler="on_resize_position_changed" swapped="no" />
+                                        <signal name="changed" handler="on_resize_position_changed" swapped="no"/>
                                       </object>
                                       <packing>
                                         <property name="expand">False</property>
@@ -1647,7 +1738,7 @@ Omnipresent (On all desktops)</property>
                                               <item translatable="yes">From left edge</item>
                                               <item translatable="yes">From right edge</item>
                                             </items>
-                                            <signal name="changed" handler="on_fixed_x_position_changed" swapped="no" />
+                                            <signal name="changed" handler="on_fixed_x_position_changed" swapped="no"/>
                                           </object>
                                           <packing>
                                             <property name="expand">False</property>
@@ -1664,12 +1755,10 @@ Omnipresent (On all desktops)</property>
                                               <object class="GtkSpinButton" id="fixed_x_pos">
                                                 <property name="visible">True</property>
                                                 <property name="can-focus">True</property>
-                                                <property name="primary-icon-activatable">False</property>
-                                                <property name="secondary-icon-activatable">False</property>
                                                 <property name="adjustment">adjustment6</property>
                                                 <property name="climb-rate">1</property>
                                                 <property name="numeric">True</property>
-                                                <signal name="value-changed" handler="on_fixed_x_pos_value_changed" after="yes" swapped="no" />
+                                                <signal name="value-changed" handler="on_fixed_x_pos_value_changed" after="yes" swapped="no"/>
                                               </object>
                                               <packing>
                                                 <property name="expand">False</property>
@@ -1732,7 +1821,7 @@ Omnipresent (On all desktops)</property>
                                               <item translatable="yes">From top edge</item>
                                               <item translatable="yes">From bottom edge</item>
                                             </items>
-                                            <signal name="changed" handler="on_fixed_y_position_changed" swapped="no" />
+                                            <signal name="changed" handler="on_fixed_y_position_changed" swapped="no"/>
                                           </object>
                                           <packing>
                                             <property name="expand">False</property>
@@ -1749,12 +1838,10 @@ Omnipresent (On all desktops)</property>
                                               <object class="GtkSpinButton" id="fixed_y_pos">
                                                 <property name="visible">True</property>
                                                 <property name="can-focus">True</property>
-                                                <property name="primary-icon-activatable">False</property>
-                                                <property name="secondary-icon-activatable">False</property>
                                                 <property name="adjustment">adjustment7</property>
                                                 <property name="climb-rate">1</property>
                                                 <property name="numeric">True</property>
-                                                <signal name="value-changed" handler="on_fixed_y_pos_value_changed" after="yes" swapped="no" />
+                                                <signal name="value-changed" handler="on_fixed_y_pos_value_changed" after="yes" swapped="no"/>
                                               </object>
                                               <packing>
                                                 <property name="expand">False</property>
@@ -1827,7 +1914,10 @@ Omnipresent (On all desktops)</property>
                   <object class="GtkBox" id="vbox56">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">12</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">18</property>
                     <child>
@@ -1840,9 +1930,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label32">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Focusing Windows&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Focusing Windows</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -1864,8 +1956,8 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="toggled" handler="on_focus_mouse_toggled" after="yes" swapped="no" />
+                                <property name="draw-indicator">False</property>
+                                <signal name="toggled" handler="on_focus_mouse_toggled" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -1887,8 +1979,8 @@ Omnipresent (On all desktops)</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">False</property>
                                     <property name="use-underline">True</property>
-                                    <property name="draw-indicator">True</property>
-                                    <signal name="toggled" handler="on_focus_notlast_toggled" swapped="no" />
+                                    <property name="draw-indicator">False</property>
+                                    <signal name="toggled" handler="on_focus_notlast_toggled" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -1903,8 +1995,8 @@ Omnipresent (On all desktops)</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">False</property>
                                     <property name="use-underline">True</property>
-                                    <property name="draw-indicator">True</property>
-                                    <signal name="toggled" handler="on_focus_under_mouse_toggled" swapped="no" />
+                                    <property name="draw-indicator">False</property>
+                                    <signal name="toggled" handler="on_focus_under_mouse_toggled" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -1919,8 +2011,8 @@ Omnipresent (On all desktops)</property>
                                     <property name="can-focus">True</property>
                                     <property name="receives-default">False</property>
                                     <property name="use-underline">True</property>
-                                    <property name="draw-indicator">True</property>
-                                    <signal name="toggled" handler="on_focus_raise_toggled" after="yes" swapped="no" />
+                                    <property name="draw-indicator">False</property>
+                                    <signal name="toggled" handler="on_focus_raise_toggled" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -1951,12 +2043,10 @@ Omnipresent (On all desktops)</property>
                                       <object class="GtkSpinButton" id="focus_delay">
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
-                                        <property name="primary-icon-activatable">False</property>
-                                        <property name="secondary-icon-activatable">False</property>
                                         <property name="adjustment">adjustment8</property>
                                         <property name="climb-rate">1</property>
                                         <property name="numeric">True</property>
-                                        <signal name="value-changed" handler="on_focus_delay_value_changed" after="yes" swapped="no" />
+                                        <signal name="value-changed" handler="on_focus_delay_value_changed" after="yes" swapped="no"/>
                                       </object>
                                       <packing>
                                         <property name="expand">False</property>
@@ -2014,9 +2104,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label155">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Titlebar&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Titlebar</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -2059,7 +2151,7 @@ Omnipresent (On all desktops)</property>
                                       <item translatable="yes">Maximizes the window</item>
                                       <item translatable="yes">Shades the window</item>
                                     </items>
-                                    <signal name="changed" handler="on_titlebar_doubleclick_changed" swapped="no" />
+                                    <signal name="changed" handler="on_titlebar_doubleclick_changed" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -2098,12 +2190,10 @@ Omnipresent (On all desktops)</property>
                                   <object class="GtkSpinButton" id="doubleclick_time">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
                                     <property name="adjustment">adjustment9</property>
                                     <property name="climb-rate">1</property>
                                     <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_doubleclick_time_value_changed" after="yes" swapped="no" />
+                                    <signal name="value-changed" handler="on_doubleclick_time_value_changed" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -2149,29 +2239,6 @@ Omnipresent (On all desktops)</property>
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="orientation">vertical</property>
-                        <child>
-                          <object class="GtkBox" id="hbox88">
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <child>
-                              <object class="GtkLabel" id="label162">
-                                <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="label" translatable="yes">    </property>
-                              </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
-                              </packing>
-                            </child>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -2190,16 +2257,21 @@ Omnipresent (On all desktops)</property>
                   <object class="GtkBox" id="vbox18">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">12</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">6</property>
                     <child>
                       <object class="GtkLabel" id="label51">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">&lt;span weight="bold"&gt;Desktops&lt;/span&gt;</property>
-                        <property name="use-markup">True</property>
+                        <property name="label" translatable="yes">Desktops</property>
                         <property name="xalign">0</property>
+                        <attributes>
+                          <attribute name="weight" value="bold"/>
+                        </attributes>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -2221,8 +2293,8 @@ Omnipresent (On all desktops)</property>
                             <property name="can-focus">True</property>
                             <property name="receives-default">False</property>
                             <property name="use-underline">True</property>
-                            <property name="draw-indicator">True</property>
-                            <signal name="toggled" handler="on_desktop_popup_toggled" after="yes" swapped="no" />
+                            <property name="draw-indicator">False</property>
+                            <signal name="toggled" handler="on_desktop_popup_toggled" after="yes" swapped="no"/>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -2255,12 +2327,10 @@ Omnipresent (On all desktops)</property>
                               <object class="GtkSpinButton" id="desktop_popup_time">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
-                                <property name="primary-icon-activatable">False</property>
-                                <property name="secondary-icon-activatable">False</property>
                                 <property name="adjustment">adjustment10</property>
                                 <property name="climb-rate">1</property>
                                 <property name="numeric">True</property>
-                                <signal name="value-changed" handler="on_desktop_popup_time_value_changed" after="yes" swapped="no" />
+                                <signal name="value-changed" handler="on_desktop_popup_time_value_changed" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -2310,12 +2380,10 @@ Omnipresent (On all desktops)</property>
                               <object class="GtkSpinButton" id="desktop_num">
                                 <property name="visible">True</property>
                                 <property name="can-focus">True</property>
-                                <property name="primary-icon-activatable">False</property>
-                                <property name="secondary-icon-activatable">False</property>
                                 <property name="adjustment">adjustment11</property>
                                 <property name="climb-rate">1</property>
                                 <property name="numeric">True</property>
-                                <signal name="value-changed" handler="on_desktop_num_value_changed" after="yes" swapped="no" />
+                                <signal name="value-changed" handler="on_desktop_num_value_changed" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -2349,6 +2417,8 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkScrolledWindow" id="scrolledwindow1">
                             <property name="visible">True</property>
                             <property name="can-focus">True</property>
+                            <property name="hexpand">True</property>
+                            <property name="vexpand">True</property>
                             <property name="hscrollbar-policy">never</property>
                             <property name="shadow-type">in</property>
                             <child>
@@ -2357,7 +2427,7 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="headers-visible">False</property>
                                 <child internal-child="selection">
-                                  <object class="GtkTreeSelection" />
+                                  <object class="GtkTreeSelection"/>
                                 </child>
                               </object>
                             </child>
@@ -2386,16 +2456,21 @@ Omnipresent (On all desktops)</property>
                   <object class="GtkBox" id="vbox71">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">12</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">6</property>
                     <child>
                       <object class="GtkLabel" id="label173">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">&lt;span weight="bold"&gt;Desktop Margins&lt;/span&gt;</property>
-                        <property name="use-markup">True</property>
+                        <property name="label" translatable="yes">Desktop Margins</property>
                         <property name="xalign">0</property>
+                        <attributes>
+                          <attribute name="weight" value="bold"/>
+                        </attributes>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -2465,11 +2540,11 @@ Omnipresent (On all desktops)</property>
                                       <object class="GtkLabel" id="label195">
                                         <property name="visible">True</property>
                                         <property name="can-focus">False</property>
+                                        <property name="margin-top">4</property>
+                                        <property name="margin-bottom">4</property>
                                         <property name="label" translatable="yes">_Top</property>
                                         <property name="use-underline">True</property>
                                         <property name="mnemonic-widget">margins_top</property>
-                                        <property name="margin-top">4</property>
-                                        <property name="margin-bottom">4</property>
                                       </object>
                                       <packing>
                                         <property name="expand">False</property>
@@ -2497,12 +2572,10 @@ Omnipresent (On all desktops)</property>
                                           <object class="GtkSpinButton" id="margins_top">
                                             <property name="visible">True</property>
                                             <property name="can-focus">True</property>
-                                            <property name="primary-icon-activatable">False</property>
-                                            <property name="secondary-icon-activatable">False</property>
                                             <property name="adjustment">adjustment12</property>
                                             <property name="climb-rate">1</property>
                                             <property name="numeric">True</property>
-                                            <signal name="value-changed" handler="on_margins_top_value_changed" after="yes" swapped="no" />
+                                            <signal name="value-changed" handler="on_margins_top_value_changed" after="yes" swapped="no"/>
                                           </object>
                                           <packing>
                                             <property name="expand">False</property>
@@ -2607,11 +2680,11 @@ Omnipresent (On all desktops)</property>
                                   <object class="GtkLabel" id="label176">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
+                                    <property name="margin-top">4</property>
+                                    <property name="margin-bottom">4</property>
                                     <property name="label" translatable="yes">_Left</property>
                                     <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">margins_left</property>
-                                    <property name="margin-top">4</property>
-                                    <property name="margin-bottom">4</property>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -2639,12 +2712,10 @@ Omnipresent (On all desktops)</property>
                                       <object class="GtkSpinButton" id="margins_left">
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
-                                        <property name="primary-icon-activatable">False</property>
-                                        <property name="secondary-icon-activatable">False</property>
                                         <property name="adjustment">adjustment13</property>
                                         <property name="climb-rate">1</property>
                                         <property name="numeric">True</property>
-                                        <signal name="value-changed" handler="on_margins_left_value_changed" after="yes" swapped="no" />
+                                        <signal name="value-changed" handler="on_margins_left_value_changed" after="yes" swapped="no"/>
                                       </object>
                                       <packing>
                                         <property name="expand">False</property>
@@ -2704,7 +2775,8 @@ Omnipresent (On all desktops)</property>
                               <object class="GtkImage" id="image3">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="resource">/org/openbox/obconf/video-display.svg</property>
+                                <property name="pixel-size">150</property>
+                                <property name="icon-name">video-display</property>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -2732,11 +2804,11 @@ Omnipresent (On all desktops)</property>
                                   <object class="GtkLabel" id="label189">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
+                                    <property name="margin-top">4</property>
+                                    <property name="margin-bottom">4</property>
                                     <property name="label" translatable="yes">_Right</property>
                                     <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">margins_right</property>
-                                    <property name="margin-top">4</property>
-                                    <property name="margin-bottom">4</property>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -2764,12 +2836,10 @@ Omnipresent (On all desktops)</property>
                                       <object class="GtkSpinButton" id="margins_right">
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
-                                        <property name="primary-icon-activatable">False</property>
-                                        <property name="secondary-icon-activatable">False</property>
                                         <property name="adjustment">adjustment14</property>
                                         <property name="climb-rate">1</property>
                                         <property name="numeric">True</property>
-                                        <signal name="value-changed" handler="on_margins_right_value_changed" after="yes" swapped="no" />
+                                        <signal name="value-changed" handler="on_margins_right_value_changed" after="yes" swapped="no"/>
                                       </object>
                                       <packing>
                                         <property name="expand">False</property>
@@ -2867,11 +2937,11 @@ Omnipresent (On all desktops)</property>
                                   <object class="GtkLabel" id="label201">
                                     <property name="visible">True</property>
                                     <property name="can-focus">False</property>
+                                    <property name="margin-top">4</property>
+                                    <property name="margin-bottom">4</property>
                                     <property name="label" translatable="yes">_Bottom</property>
                                     <property name="use-underline">True</property>
                                     <property name="mnemonic-widget">margins_bottom</property>
-                                    <property name="margin-top">4</property>
-                                    <property name="margin-bottom">4</property>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -2899,12 +2969,10 @@ Omnipresent (On all desktops)</property>
                                       <object class="GtkSpinButton" id="margins_bottom">
                                         <property name="visible">True</property>
                                         <property name="can-focus">True</property>
-                                        <property name="primary-icon-activatable">False</property>
-                                        <property name="secondary-icon-activatable">False</property>
                                         <property name="adjustment">adjustment15</property>
                                         <property name="climb-rate">1</property>
                                         <property name="numeric">True</property>
-                                        <signal name="value-changed" handler="on_margins_bottom_value_changed" after="yes" swapped="no" />
+                                        <signal name="value-changed" handler="on_margins_bottom_value_changed" after="yes" swapped="no"/>
                                       </object>
                                       <packing>
                                         <property name="expand">False</property>
@@ -3007,7 +3075,10 @@ Omnipresent (On all desktops)</property>
                   <object class="GtkBox" id="vbox26">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="border-width">12</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">18</property>
                     <child>
@@ -3020,9 +3091,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label234">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Dock&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Dock</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -3032,12 +3105,12 @@ Omnipresent (On all desktops)</property>
                         </child>
                         <child>
                           <object class="GtkLabel" id="label239">
-                            <property name="width-request">490</property>
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="margin-start">12</property>
                             <property name="label" translatable="yes">The dock is a special container for "dockapps", or dock applications.  It is not visible on screen until a dockapp is run.  Dockapps can be used to show things like a clock, or to provide you with a system tray.</property>
                             <property name="wrap">True</property>
+                            <property name="max-width-chars">55</property>
                             <property name="xalign">0</property>
                             <property name="yalign">0</property>
                           </object>
@@ -3064,9 +3137,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label70">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Position&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Position</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -3075,60 +3150,47 @@ Omnipresent (On all desktops)</property>
                           </packing>
                         </child>
                         <child>
-                          <object class="GtkBox" id="vbox30">
+                          <!-- n-columns=3 n-rows=4 -->
+                          <object class="GtkGrid" id="vbox30">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="margin-start">12</property>
-                            <property name="orientation">vertical</property>
-                            <property name="spacing">6</property>
+                            <property name="row-spacing">6</property>
+                            <property name="column-spacing">6</property>
                             <child>
-                              <object class="GtkBox" id="hbox19">
+                              <object class="GtkLabel" id="dock_position_label">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="spacing">12</property>
-                                <child>
-                                  <object class="GtkLabel" id="dock_position_label">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
-                                    <property name="label" translatable="yes">_Position:</property>
-                                    <property name="use-underline">True</property>
-                                    <property name="mnemonic-widget">dock_position</property>
-                                    <property name="xalign">0</property>
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
-                                  </packing>
-                                </child>
-                                <child>
-                                  <object class="GtkComboBoxText" id="dock_position">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">True</property>
-                                    <items>
-                                      <item translatable="yes">Top Left</item>
-                                      <item translatable="yes">Top</item>
-                                      <item translatable="yes">Top Right</item>
-                                      <item translatable="yes">Left</item>
-                                      <item translatable="yes">Right</item>
-                                      <item translatable="yes">Bottom Left</item>
-                                      <item translatable="yes">Bottom</item>
-                                      <item translatable="yes">Bottom Right</item>
-                                      <item translatable="yes">Floating</item>
-                                    </items>
-                                    <signal name="changed" handler="on_dock_position_changed" swapped="no" />
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">1</property>
-                                  </packing>
-                                </child>
+                                <property name="label" translatable="yes">_Position:</property>
+                                <property name="use-underline">True</property>
+                                <property name="mnemonic-widget">dock_position</property>
+                                <property name="xalign">0</property>
                               </object>
                               <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">0</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkComboBoxText" id="dock_position">
+                                <property name="visible">True</property>
+                                <property name="can-focus">True</property>
+                                <items>
+                                  <item translatable="yes">Top Left</item>
+                                  <item translatable="yes">Top</item>
+                                  <item translatable="yes">Top Right</item>
+                                  <item translatable="yes">Left</item>
+                                  <item translatable="yes">Right</item>
+                                  <item translatable="yes">Bottom Left</item>
+                                  <item translatable="yes">Bottom</item>
+                                  <item translatable="yes">Bottom Right</item>
+                                  <item translatable="yes">Floating</item>
+                                </items>
+                                <signal name="changed" handler="on_dock_position_changed" swapped="no"/>
+                              </object>
+                              <packing>
+                                <property name="left-attach">1</property>
+                                <property name="top-attach">0</property>
                               </packing>
                             </child>
                             <child>
@@ -3155,12 +3217,10 @@ Omnipresent (On all desktops)</property>
                                   <object class="GtkSpinButton" id="dock_float_x">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
                                     <property name="adjustment">adjustment16</property>
                                     <property name="climb-rate">1</property>
                                     <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_dock_float_x_value_changed" after="yes" swapped="no" />
+                                    <signal name="value-changed" handler="on_dock_float_x_value_changed" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -3184,12 +3244,10 @@ Omnipresent (On all desktops)</property>
                                   <object class="GtkSpinButton" id="dock_float_y">
                                     <property name="visible">True</property>
                                     <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
                                     <property name="adjustment">adjustment17</property>
                                     <property name="climb-rate">1</property>
                                     <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_dock_float_y_value_changed" after="yes" swapped="no" />
+                                    <signal name="value-changed" handler="on_dock_float_y_value_changed" after="yes" swapped="no"/>
                                   </object>
                                   <packing>
                                     <property name="expand">False</property>
@@ -3199,9 +3257,9 @@ Omnipresent (On all desktops)</property>
                                 </child>
                               </object>
                               <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">1</property>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">1</property>
+                                <property name="width">2</property>
                               </packing>
                             </child>
                             <child>
@@ -3212,57 +3270,55 @@ Omnipresent (On all desktops)</property>
                                 <property name="receives-default">False</property>
                                 <property name="margin-start">12</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="toggled" handler="on_dock_nostrut_toggled" swapped="no" />
+                                <property name="draw-indicator">False</property>
+                                <signal name="toggled" handler="on_dock_nostrut_toggled" swapped="no"/>
                               </object>
                               <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">2</property>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">2</property>
+                                <property name="width">2</property>
                               </packing>
                             </child>
                             <child>
-                              <object class="GtkBox" id="hbox38">
+                              <object class="GtkLabel" id="dock_direction_label">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="spacing">12</property>
-                                <child>
-                                  <object class="GtkLabel" id="dock_direction_label">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
-                                    <property name="label" translatable="yes">_Orientation: </property>
-                                    <property name="use-underline">True</property>
-                                    <property name="mnemonic-widget">dock_direction</property>
-                                    <property name="xalign">0</property>
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
-                                  </packing>
-                                </child>
-                                <child>
-                                  <object class="GtkComboBoxText" id="dock_direction">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">True</property>
-                                    <items>
-                                      <item translatable="yes">Vertical</item>
-                                      <item translatable="yes">Horizontal</item>
-                                    </items>
-                                    <signal name="changed" handler="on_dock_direction_changed" swapped="no" />
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">1</property>
-                                  </packing>
-                                </child>
+                                <property name="label" translatable="yes">_Orientation: </property>
+                                <property name="use-underline">True</property>
+                                <property name="mnemonic-widget">dock_direction</property>
+                                <property name="xalign">0</property>
                               </object>
                               <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">3</property>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">3</property>
                               </packing>
+                            </child>
+                            <child>
+                              <object class="GtkComboBoxText" id="dock_direction">
+                                <property name="visible">True</property>
+                                <property name="can-focus">True</property>
+                                <items>
+                                  <item translatable="yes">Vertical</item>
+                                  <item translatable="yes">Horizontal</item>
+                                </items>
+                                <signal name="changed" handler="on_dock_direction_changed" swapped="no"/>
+                              </object>
+                              <packing>
+                                <property name="left-attach">1</property>
+                                <property name="top-attach">3</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <placeholder/>
+                            </child>
+                            <child>
+                              <placeholder/>
+                            </child>
+                            <child>
+                              <placeholder/>
+                            </child>
+                            <child>
+                              <placeholder/>
                             </child>
                           </object>
                           <packing>
@@ -3288,9 +3344,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label74">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Stacking&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Stacking</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -3312,8 +3370,8 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="toggled" handler="on_dock_stacking_top_toggled" after="yes" swapped="no" />
+                                <property name="draw-indicator">False</property>
+                                <signal name="toggled" handler="on_dock_stacking_top_toggled" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -3328,9 +3386,9 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
+                                <property name="draw-indicator">False</property>
                                 <property name="group">dock_stack_top</property>
-                                <signal name="toggled" handler="on_dock_stacking_normal_toggled" after="yes" swapped="no" />
+                                <signal name="toggled" handler="on_dock_stacking_normal_toggled" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -3345,9 +3403,9 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
+                                <property name="draw-indicator">False</property>
                                 <property name="group">dock_stack_top</property>
-                                <signal name="toggled" handler="on_dock_stacking_bottom_toggled" after="yes" swapped="no" />
+                                <signal name="toggled" handler="on_dock_stacking_bottom_toggled" after="yes" swapped="no"/>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -3379,9 +3437,11 @@ Omnipresent (On all desktops)</property>
                           <object class="GtkLabel" id="label75">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
-                            <property name="label" translatable="yes">&lt;span weight="bold"&gt;Hiding&lt;/span&gt;</property>
-                            <property name="use-markup">True</property>
+                            <property name="label" translatable="yes">Hiding</property>
                             <property name="xalign">0</property>
+                            <attributes>
+                              <attribute name="weight" value="bold"/>
+                            </attributes>
                           </object>
                           <packing>
                             <property name="expand">False</property>
@@ -3390,12 +3450,13 @@ Omnipresent (On all desktops)</property>
                           </packing>
                         </child>
                         <child>
-                          <object class="GtkBox" id="vbox32">
+                          <!-- n-columns=3 n-rows=3 -->
+                          <object class="GtkGrid" id="vbox32">
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="margin-start">12</property>
-                            <property name="orientation">vertical</property>
-                            <property name="spacing">6</property>
+                            <property name="row-spacing">6</property>
+                            <property name="column-spacing">6</property>
                             <child>
                               <object class="GtkCheckButton" id="dock_hide">
                                 <property name="label" translatable="yes">_Hide off screen</property>
@@ -3403,127 +3464,91 @@ Omnipresent (On all desktops)</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">False</property>
                                 <property name="use-underline">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="toggled" handler="on_dock_hide_toggled" swapped="no" />
+                                <property name="draw-indicator">False</property>
+                                <signal name="toggled" handler="on_dock_hide_toggled" swapped="no"/>
                               </object>
                               <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">False</property>
-                                <property name="position">0</property>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">0</property>
+                                <property name="width">3</property>
                               </packing>
                             </child>
                             <child>
-                              <object class="GtkBox" id="hbox23">
+                              <object class="GtkLabel" id="dock_hide_label">
                                 <property name="visible">True</property>
                                 <property name="can-focus">False</property>
-                                <property name="margin-start">12</property>
-                                <property name="spacing">6</property>
-                                <child>
-                                  <object class="GtkLabel" id="dock_hide_label">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
-                                    <property name="label" translatable="yes">_Delay before hiding:</property>
-                                    <property name="use-underline">True</property>
-                                    <property name="mnemonic-widget">dock_hide_delay</property>
-                                    <property name="xalign">0</property>
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
-                                  </packing>
-                                </child>
-                                <child>
-                                  <object class="GtkSpinButton" id="dock_hide_delay">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
-                                    <property name="adjustment">adjustment18</property>
-                                    <property name="climb-rate">1</property>
-                                    <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_dock_hide_delay_value_changed" after="yes" swapped="no" />
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">1</property>
-                                  </packing>
-                                </child>
-                                <child>
-                                  <object class="GtkLabel" id="dock_hide_label_units">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
-                                    <property name="label" translatable="yes">ms</property>
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">2</property>
-                                  </packing>
-                                </child>
+                                <property name="label" translatable="yes">_Delay before hiding:</property>
+                                <property name="use-underline">True</property>
+                                <property name="mnemonic-widget">dock_hide_delay</property>
+                                <property name="xalign">0</property>
                               </object>
                               <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">1</property>
                               </packing>
                             </child>
                             <child>
-                              <object class="GtkBox" id="hbox57">
+                              <object class="GtkSpinButton" id="dock_hide_delay">
                                 <property name="visible">True</property>
-                                <property name="can-focus">False</property>
-                                <property name="margin-start">12</property>
-                                <property name="spacing">6</property>
-                                <child>
-                                  <object class="GtkLabel" id="dock_show_label">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
-                                    <property name="label" translatable="yes">Delay before _showing:</property>
-                                    <property name="use-underline">True</property>
-                                    <property name="mnemonic-widget">dock_show_delay</property>
-                                    <property name="xalign">0</property>
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">0</property>
-                                  </packing>
-                                </child>
-                                <child>
-                                  <object class="GtkSpinButton" id="dock_show_delay">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">True</property>
-                                    <property name="primary-icon-activatable">False</property>
-                                    <property name="secondary-icon-activatable">False</property>
-                                    <property name="adjustment">adjustment19</property>
-                                    <property name="climb-rate">1</property>
-                                    <property name="numeric">True</property>
-                                    <signal name="value-changed" handler="on_dock_show_delay_value_changed" after="yes" swapped="no" />
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">1</property>
-                                  </packing>
-                                </child>
-                                <child>
-                                  <object class="GtkLabel" id="dock_show_label_units">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
-                                    <property name="label" translatable="yes">ms</property>
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">False</property>
-                                    <property name="position">2</property>
-                                  </packing>
-                                </child>
+                                <property name="can-focus">True</property>
+                                <property name="adjustment">adjustment18</property>
+                                <property name="climb-rate">1</property>
+                                <property name="numeric">True</property>
+                                <signal name="value-changed" handler="on_dock_hide_delay_value_changed" after="yes" swapped="no"/>
                               </object>
                               <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">2</property>
+                                <property name="left-attach">1</property>
+                                <property name="top-attach">1</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="dock_hide_label_units">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">ms</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">2</property>
+                                <property name="top-attach">1</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="dock_show_label">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">Delay before _showing:</property>
+                                <property name="use-underline">True</property>
+                                <property name="mnemonic-widget">dock_show_delay</property>
+                                <property name="xalign">0</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">0</property>
+                                <property name="top-attach">2</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkSpinButton" id="dock_show_delay">
+                                <property name="visible">True</property>
+                                <property name="can-focus">True</property>
+                                <property name="adjustment">adjustment19</property>
+                                <property name="climb-rate">1</property>
+                                <property name="numeric">True</property>
+                                <signal name="value-changed" handler="on_dock_show_delay_value_changed" after="yes" swapped="no"/>
+                              </object>
+                              <packing>
+                                <property name="left-attach">1</property>
+                                <property name="top-attach">2</property>
+                              </packing>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="dock_show_label_units">
+                                <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="label" translatable="yes">ms</property>
+                              </object>
+                              <packing>
+                                <property name="left-attach">2</property>
+                                <property name="top-attach">2</property>
                               </packing>
                             </child>
                           </object>
@@ -3565,27 +3590,18 @@ Omnipresent (On all desktops)</property>
           <object class="GtkBox" id="hbox39">
             <property name="visible">True</property>
             <property name="can-focus">False</property>
+            <property name="spacing">6</property>
             <child>
-              <object class="GtkButtonBox" id="hbuttonbox1">
+              <object class="GtkButton" id="about">
+                <property name="label" translatable="yes">Abo_ut</property>
                 <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="layout-style">start</property>
-                <child>
-                  <object class="GtkButton" id="about">
-                    <property name="label" translatable="yes">Abo_ut</property>
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="can-default">True</property>
-                    <property name="receives-default">False</property>
-                    <property name="use-underline">True</property>
-                    <signal name="clicked" handler="on_about_clicked" after="yes" swapped="no" />
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
+                <property name="can-focus">True</property>
+                <property name="can-default">True</property>
+                <property name="receives-default">False</property>
+                <property name="halign">start</property>
+                <property name="hexpand">True</property>
+                <property name="use-underline">True</property>
+                <signal name="clicked" handler="on_about_clicked" after="yes" swapped="no"/>
               </object>
               <packing>
                 <property name="expand">True</property>
@@ -3594,30 +3610,19 @@ Omnipresent (On all desktops)</property>
               </packing>
             </child>
             <child>
-              <object class="GtkButtonBox" id="hbuttonbox3">
+              <object class="GtkButton" id="close">
+                <property name="label" translatable="yes">_Close</property>
                 <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="layout-style">end</property>
-                <child>
-                  <object class="GtkButton" id="close">
-                    <property name="label" translatable="yes">_Close</property>
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="can-default">True</property>
-                    <property name="receives-default">False</property>
-                    <property name="use-underline">True</property>
-                    <signal name="clicked" handler="on_close_clicked" swapped="no" />
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
+                <property name="can-focus">True</property>
+                <property name="can-default">True</property>
+                <property name="receives-default">False</property>
+                <property name="halign">end</property>
+                <property name="use-underline">True</property>
+                <signal name="clicked" handler="on_close_clicked" swapped="no"/>
               </object>
               <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
+                <property name="expand">False</property>
+                <property name="fill">False</property>
                 <property name="position">1</property>
               </packing>
             </child>
@@ -3637,16 +3642,17 @@ Omnipresent (On all desktops)</property>
     <property name="type-hint">dialog</property>
     <property name="transient-for">main_window</property>
     <property name="program-name">ObConf</property>
-    <property name="copyright">Copyright © 2003-2008 Dana Jansens, Tim Riley, Javeed Shaikh</property>
+    <property name="copyright">Copyright © 2003-2008 Dana Jansens, Tim Riley, Javeed Shaikh, Mario Daniel Ruiz Saavedra</property>
     <property name="comments" translatable="yes">A preferences manager for Openbox</property>
     <property name="website">http://openbox.org</property>
     <property name="authors">Dana Jansens &lt;danakj@orodu.net&gt;
 Tim Riley &lt;tr@slackzone.org&gt;
-Javeed Shaikh &lt;syscrash2k@gmail.com&gt;</property>
+Javeed Shaikh &lt;syscrash2k@gmail.com&gt;
+Mario Daniel Ruiz Saavedra &lt;desiderantes93@gmail.com&gt;</property>
     <property name="logo-icon-name">obconf</property>
     <property name="license-type">gpl-2-0</property>
-    <signal name="delete-event" handler="on_about_window_delete_event" swapped="no" />
-    <signal name="response" handler="on_about_response" swapped="no" />
+    <signal name="delete-event" handler="on_about_window_delete_event" swapped="no"/>
+    <signal name="response" handler="on_about_response" swapped="no"/>
     <child internal-child="vbox">
       <object class="GtkBox">
         <property name="can-focus">False</property>

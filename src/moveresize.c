@@ -37,31 +37,14 @@ static bool mapping = false;
 static void enable_stuff();
 static void write_fixed_position(const gchar *coord);
 
-void moveresize_setup_tab()
+void moveresize_setup_tab(void)
 {
-    GtkWidget *w, *w1, *w2, *w3;
-    GtkSizeGroup *group;
+    GtkWidget *w;
     gchar *s;
     gint pos, i;
     gboolean opp;
 
     mapping = true;
-
-    w1    = get_widget("resist_window");
-    w2    = get_widget("resist_edge");
-    w3    = get_widget("drag_threshold");
-    group = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
-    gtk_size_group_add_widget(group, w1);
-    gtk_size_group_add_widget(group, w2);
-    gtk_size_group_add_widget(group, w3);
-
-    w1    = get_widget("resist_window_label");
-    w2    = get_widget("resist_edge_label");
-    w3    = get_widget("drag_threshold_label");
-    group = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
-    gtk_size_group_add_widget(group, w1);
-    gtk_size_group_add_widget(group, w2);
-    gtk_size_group_add_widget(group, w3);
 
     w = get_widget("resize_contents");
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(w),
@@ -76,10 +59,30 @@ void moveresize_setup_tab()
                               tree_get_int("resistance/screen_edge_strength",
                                            20));
 
+    {
+        g_autofree gchar *pb = tree_get_string("resistance/pointer_barriers", "no");
+        char *end = nullptr;
+        long val = strtol(pb, &end, 10);
+        gint len = 0;
+
+        if (end && end != pb && *end == '\0' && val > 0)
+            len = (gint)val;
+        else if (!g_ascii_strcasecmp(pb, "yes") ||
+                 !g_ascii_strcasecmp(pb, "true") ||
+                 !g_ascii_strcasecmp(pb, "on"))
+            len = 48;
+
+        w = get_widget("pointer_barriers");
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(w), len > 0);
+
+        w = get_widget("pointer_barriers_size");
+        gtk_spin_button_set_value(GTK_SPIN_BUTTON(w), len > 0 ? len : 48);
+    }
+
     w = get_widget("resize_popup");
     s = tree_get_string("resize/popupShow", "NonPixel");
-    if (!strcasecmp(s, "Always"))     pos = POPUP_ALWAYS;
-    else if (!strcasecmp(s, "Never")) pos = POPUP_NEVER;
+    if (!g_ascii_strcasecmp(s, "Always"))     pos = POPUP_ALWAYS;
+    else if (!g_ascii_strcasecmp(s, "Never")) pos = POPUP_NEVER;
     else                              pos = POPUP_NONPIXEL;
     g_free(s);
     gtk_combo_box_set_active(GTK_COMBO_BOX(w), pos);
@@ -90,8 +93,8 @@ void moveresize_setup_tab()
 
     w = get_widget("resize_position");
     s = tree_get_string("resize/popupPosition", "Center");
-    if (!strcasecmp(s, "Top"))   pos = POSITION_TOP;
-    if (!strcasecmp(s, "Fixed")) pos = POSITION_FIXED;
+    if (!g_ascii_strcasecmp(s, "Top"))   pos = POSITION_TOP;
+    if (!g_ascii_strcasecmp(s, "Fixed")) pos = POSITION_FIXED;
     else                         pos = POSITION_CENTER;
     g_free(s);
     gtk_combo_box_set_active(GTK_COMBO_BOX(w), pos);
@@ -100,7 +103,7 @@ void moveresize_setup_tab()
     s = tree_get_string("resize/popupFixedPosition/x", "0");
     opp = s[0] == '-';
     if (s[0] == '-' || s[0] == '+') ++s;
-    if (!strcasecmp(s, "Center")) pos = EDGE_CENTER;
+    if (!g_ascii_strcasecmp(s, "Center")) pos = EDGE_CENTER;
     else if (opp) pos = EDGE_RIGHT;
     else pos = EDGE_LEFT;
     gtk_combo_box_set_active(GTK_COMBO_BOX(w), pos);
@@ -112,7 +115,7 @@ void moveresize_setup_tab()
     w = get_widget("fixed_y_popup");
     s = tree_get_string("resize/popupFixedPosition/y", "0");
     opp = s[0] == '-';
-    if (!strcasecmp(s, "Center")) pos = EDGE_CENTER;
+    if (!g_ascii_strcasecmp(s, "Center")) pos = EDGE_CENTER;
     else if (opp) pos = EDGE_RIGHT;
     else pos = EDGE_LEFT;
     gtk_combo_box_set_active(GTK_COMBO_BOX(w), pos);
@@ -143,6 +146,11 @@ static void enable_stuff()
     b = gtk_combo_box_get_active(GTK_COMBO_BOX(w)) != POPUP_NEVER;
     w = get_widget("resize_position");
     gtk_widget_set_sensitive(w, b);
+
+    w = get_widget("pointer_barriers");
+    b = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(w));
+    gtk_widget_set_sensitive(get_widget("pointer_barriers_size"), b);
+    gtk_widget_set_sensitive(get_widget("pointer_barriers_units"), b);
 
     w = get_widget("warp_edge");
     b = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(w));
@@ -334,6 +342,28 @@ void on_warp_edge_time_value_changed(GtkSpinButton *w, gpointer data)
     if (mapping) return;
 
     tree_set_int("mouse/screenEdgeWarpTime",
+                 gtk_spin_button_get_value_as_int(w));
+}
+
+void on_pointer_barriers_toggled(GtkToggleButton *w, gpointer data)
+{
+    if (mapping) return;
+
+    if (gtk_toggle_button_get_active(w)) {
+        GtkWidget *w2 = get_widget("pointer_barriers_size");
+        tree_set_int("resistance/pointer_barriers",
+                     gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(w2)));
+    } else {
+        tree_set_string("resistance/pointer_barriers", "no");
+    }
+    enable_stuff();
+}
+
+void on_pointer_barriers_size_value_changed(GtkSpinButton *w, gpointer data)
+{
+    if (mapping) return;
+
+    tree_set_int("resistance/pointer_barriers",
                  gtk_spin_button_get_value_as_int(w));
 }
 

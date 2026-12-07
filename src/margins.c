@@ -28,6 +28,19 @@ void margins_setup_tab(void)
 
     mapping = true;
 
+    {
+        const char *const icon_names[] = {
+            "video-display",
+            "preferences-desktop-display",
+            "obconf-video-display",
+            nullptr
+        };
+        g_autoptr(GIcon) icon = g_themed_icon_new_from_names(
+            (char **)icon_names, -1);
+        gtk_image_set_from_gicon(GTK_IMAGE(get_widget("image3")),
+                                 icon, GTK_ICON_SIZE_DIALOG);
+    }
+
     w = get_widget("margins_left");
     gtk_spin_button_set_value(GTK_SPIN_BUTTON(w),
                               tree_get_int("margins/left", 0));

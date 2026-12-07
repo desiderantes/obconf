@@ -23,12 +23,12 @@ obconf_deps = [
     obt_dep,
     glib_dep,
     gio_dep,
-    libsn_dep,
     gtk_dep,
     gdk_pixbuf_dep,
     cairo_dep,
     xml_dep,
     x11_dep,
+    xrandr_dep,
 ]
 if use_nls
     obconf_deps += intl_dep
@@ -43,6 +43,5 @@ executable(
         f'-DTHEMEDIR="@themedir@"',
         '-DG_LOG_DOMAIN="Obconf"',
     ],
-    export_dynamic: true,
     install: true,
 )

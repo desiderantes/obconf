@@ -61,7 +61,6 @@ add_project_arguments(
     '-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_88',
     language: 'c',
 )
-libsn_dep = dependency('libstartup-notification-1.0', version: '>= 0.12')
 gtk_dep = dependency('gtk+-3.0', version: '>= 3.24.0')
 add_project_arguments(
     '-DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_3_24',
@@ -77,6 +76,7 @@ add_project_arguments(
 cairo_dep = dependency('cairo', version: '>= 1.18.0')
 xml_dep = dependency('libxml-2.0', version: '>= 2.12.0')
 x11_dep = dependency('x11', version: '>= 1.8.0')
+xrandr_dep = dependency('xrandr', version: '>= 1.5.0')
 
 # Runtime archive tools required by src/archive.c
 find_program('tar')

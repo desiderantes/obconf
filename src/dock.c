@@ -37,49 +37,24 @@ static bool mapping = false;
 
 static void dock_enable_stuff();
 
-void dock_setup_tab()
+void dock_setup_tab(void)
 {
-    GtkWidget *w, *w1, *w2;
-    GtkSizeGroup *group;
+    GtkWidget *w;
     gchar *s;
     gint pos;
 
     mapping = true;
 
-    w1    = get_widget("dock_position");
-    w2    = get_widget("dock_direction");
-    group = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
-    gtk_size_group_add_widget(group, w1);
-    gtk_size_group_add_widget(group, w2);
-
-    w1    = get_widget("dock_position_label");
-    w2    = get_widget("dock_direction_label");
-    group = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
-    gtk_size_group_add_widget(group, w1);
-    gtk_size_group_add_widget(group, w2);
-
-    w1    = get_widget("dock_hide_label");
-    w2    = get_widget("dock_show_label");
-    group = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
-    gtk_size_group_add_widget(group, w1);
-    gtk_size_group_add_widget(group, w2);
-
-    w1    = get_widget("dock_hide_delay");
-    w2    = get_widget("dock_show_delay");
-    group = gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
-    gtk_size_group_add_widget(group, w1);
-    gtk_size_group_add_widget(group, w2);
-
     w = get_widget("dock_position");
     s = tree_get_string("dock/position", "TopLeft");
-    if (!strcasecmp(s, "Top"))              pos = POSITION_TOP;
-    else if (!strcasecmp(s, "TopRight"))    pos = POSITION_TOPRIGHT;
-    else if (!strcasecmp(s, "Left"))        pos = POSITION_LEFT;
-    else if (!strcasecmp(s, "Right"))       pos = POSITION_RIGHT;
-    else if (!strcasecmp(s, "BottomLeft"))  pos = POSITION_BOTTOMLEFT;
-    else if (!strcasecmp(s, "Bottom"))      pos = POSITION_BOTTOM;
-    else if (!strcasecmp(s, "BottomRight")) pos = POSITION_BOTTOMRIGHT;
-    else if (!strcasecmp(s, "Floating"))    pos = POSITION_FLOATING;
+    if (!g_ascii_strcasecmp(s, "Top"))              pos = POSITION_TOP;
+    else if (!g_ascii_strcasecmp(s, "TopRight"))    pos = POSITION_TOPRIGHT;
+    else if (!g_ascii_strcasecmp(s, "Left"))        pos = POSITION_LEFT;
+    else if (!g_ascii_strcasecmp(s, "Right"))       pos = POSITION_RIGHT;
+    else if (!g_ascii_strcasecmp(s, "BottomLeft"))  pos = POSITION_BOTTOMLEFT;
+    else if (!g_ascii_strcasecmp(s, "Bottom"))      pos = POSITION_BOTTOM;
+    else if (!g_ascii_strcasecmp(s, "BottomRight")) pos = POSITION_BOTTOMRIGHT;
+    else if (!g_ascii_strcasecmp(s, "Floating"))    pos = POSITION_FLOATING;
     else                                    pos = POSITION_TOPLEFT;
     g_free(s);
     gtk_combo_box_set_active(GTK_COMBO_BOX(w), pos);
@@ -93,9 +68,9 @@ void dock_setup_tab()
                               tree_get_int("dock/floatingY", 0));
 
     s = tree_get_string("dock/stacking", "Above");
-    if(!strcasecmp(s, "Normal"))
+    if(!g_ascii_strcasecmp(s, "Normal"))
         w = get_widget("dock_stack_normal");
-    else if(!strcasecmp(s, "Below"))
+    else if(!g_ascii_strcasecmp(s, "Below"))
         w = get_widget("dock_stack_bottom");
     else
         w = get_widget("dock_stack_top");
@@ -104,7 +79,7 @@ void dock_setup_tab()
 
     w = get_widget("dock_direction");
     s = tree_get_string("dock/direction", "Vertical");
-    if (!strcasecmp(s, "Horizontal")) pos = DIRECTION_HORIZONTAL;
+    if (!g_ascii_strcasecmp(s, "Horizontal")) pos = DIRECTION_HORIZONTAL;
     else                              pos = DIRECTION_VERTICAL;
     g_free(s);
     gtk_combo_box_set_active(GTK_COMBO_BOX(w), pos);
