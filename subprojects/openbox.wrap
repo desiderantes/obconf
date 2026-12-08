@@ -1,0 +1,8 @@
+[wrap-git]
+url = https://github.com/desiderantes/openbox.git
+revision = master
+depth = 1
+
+[provide]
+obrender-3.7 = obrender_dep
+obt-3.7 = obt_dep

@@ -1,6 +1,5 @@
-obconf (@version@) unstable; urgency=low
+obconf (@OBCONF_VERSION@-1) unstable; urgency=medium
 
-  * Upstream release
+  * ObConf @OBCONF_VERSION@ modernization release for Openbox @MIN_OPENBOX_VERSION@.
 
- -- Dana Jansens <danakj@orodu.net>  @time@
-
+ -- @PKG_MAINTAINER@  @DEB_DATE@

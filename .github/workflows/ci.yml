@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main, work]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gcc-full
+            cc: gcc
+            meson_args: >-
+              --prefix=/usr
+              -Dnls=enabled
+            check_install: true
+            check_dist: true
+          - name: clang-full
+            cc: clang
+            meson_args: >-
+              -Dnls=enabled
+          - name: gcc-release
+            cc: gcc
+            meson_args: >-
+              --buildtype=release
+              -Dnls=enabled
+          - name: gcc-sanitizers
+            cc: gcc
+            meson_args: >-
+              -Db_sanitize=address,undefined
+              -Db_lundef=false
+              -Dnls=enabled
+          - name: gcc-no-nls
+            cc: gcc
+            meson_args: >-
+              -Dnls=disabled
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc \
+            clang \
+            gettext \
+            pkg-config \
+            meson \
+            ninja-build \
+            desktop-file-utils \
+            shared-mime-info \
+            tar \
+            gzip \
+            xz-utils \
+            libglib2.0-dev \
+            libgtk-3-dev \
+            libpango1.0-dev \
+            libxml2-dev \
+            libx11-dev \
+            libx11-xcb-dev \
+            libxcb1-dev \
+            libxcb-shape0-dev \
+            libxau-dev \
+            libxcursor-dev \
+            libxext-dev \
+            libxi-dev \
+            libcairo2-dev \
+            libxrandr-dev \
+            libsm-dev \
+            libice-dev \
+            libgdk-pixbuf-2.0-dev
+
+      - name: Configure
+        env:
+          CC: ${{ matrix.cc }}
+        run: meson setup build ${{ matrix.meson_args }}
+
+      - name: Compile
+        run: meson compile -C build
+
+      - name: Test
+        env:
+          G_DEBUG: gc-friendly
+        run: meson test -C build --no-suite openbox --print-errorlogs
+
+      - name: Stage install
+        if: ${{ matrix.check_install == true }}
+        run: meson install -C build --destdir=/tmp/stage
+
+      - name: Check dist tarball
+        if: ${{ matrix.check_dist == true }}
+        run: meson dist -C build --formats xztar ${ACT:+--allow-dirty}

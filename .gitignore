@@ -1,5 +1,6 @@
 build/
 builddir/
+subprojects/openbox/
 compile_commands.json
 .cache/
 TAGS

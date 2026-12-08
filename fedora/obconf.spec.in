@@ -1,0 +1,65 @@
+Name:           obconf
+Version:        @OBCONF_VERSION@
+Release:        1%{?dist}
+Summary:        Preferences manager for the Openbox window manager
+
+License:        GPL-2.0-or-later
+URL:            https://openbox.org/
+Source0:        %{name}-%{version}.tar.xz
+
+BuildRequires:  desktop-file-utils
+BuildRequires:  gcc
+BuildRequires:  gettext
+BuildRequires:  gzip
+BuildRequires:  meson >= @MIN_MESON_VERSION@
+BuildRequires:  ninja-build
+BuildRequires:  pkgconfig(cairo) >= @MIN_CAIRO_VERSION@
+BuildRequires:  pkgconfig(gdk-pixbuf-2.0) >= @MIN_GDK_PIXBUF_VERSION@
+BuildRequires:  pkgconfig(gio-2.0) >= @MIN_GLIB_VERSION@
+BuildRequires:  pkgconfig(glib-2.0) >= @MIN_GLIB_VERSION@
+BuildRequires:  pkgconfig(gtk+-3.0) >= @MIN_GTK_VERSION@
+BuildRequires:  pkgconfig(libxml-2.0) >= @MIN_XML_VERSION@
+BuildRequires:  pkgconfig(obrender-@MIN_OPENBOX_VERSION@)
+BuildRequires:  pkgconfig(obt-@MIN_OPENBOX_VERSION@)
+BuildRequires:  pkgconfig(x11) >= @MIN_X11_VERSION@
+BuildRequires:  pkgconfig(xrandr) >= @MIN_XRANDR_VERSION@
+BuildRequires:  shared-mime-info
+BuildRequires:  tar
+
+Requires:       gzip
+Requires:       hicolor-icon-theme
+Requires:       tar
+
+%description
+ObConf is a graphical preferences manager for the Openbox window manager.
+It lets you configure your theme, fonts, window placement, focus behavior,
+desktop names, margins, and dock settings, as well as install and package
+Openbox theme archives (.obt).
+
+%prep
+%autosetup
+
+%build
+%meson \
+    -Dnls=enabled
+%meson_build
+
+%install
+%meson_install
+%find_lang %{name}
+
+%check
+%meson_test
+
+%files -f %{name}.lang
+%license COPYING
+%doc AUTHORS CHANGELOG README
+%{_bindir}/obconf
+%{_datadir}/applications/obconf.desktop
+%{_datadir}/icons/hicolor/scalable/apps/obconf.svg
+%{_datadir}/mime/packages/obconf-mime.xml
+%{_datadir}/mimelnk/application/x-openbox-theme.desktop
+
+%changelog
+* @RPM_DATE@ @PKG_MAINTAINER@ - @OBCONF_VERSION@-1
+- ObConf @OBCONF_VERSION@ modernization release for Openbox @MIN_OPENBOX_VERSION@.
