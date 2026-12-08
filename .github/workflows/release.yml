@@ -62,7 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Checkout Openbox 3.7
+      - name: Checkout Openbox 4.0
         uses: actions/checkout@v7
         with:
           repository: desiderantes/openbox
@@ -105,7 +105,7 @@ jobs:
             libice-dev \
             libgdk-pixbuf-2.0-dev
 
-      - name: Build and install Openbox 3.7 .deb packages
+      - name: Build and install Openbox 4.0 .deb packages
         run: |
           ./openbox-src/scripts/review.sh --no-tests --deb openbox-deb
           sudo apt-get install -y ./openbox-deb/libobt*.deb ./openbox-deb/libobrender*.deb ./openbox-deb/openbox-dev*.deb
@@ -135,7 +135,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Checkout Openbox 3.7
+      - name: Checkout Openbox 4.0
         uses: actions/checkout@v7
         with:
           repository: desiderantes/openbox
@@ -177,7 +177,7 @@ jobs:
             libxml2-devel \
             pango-devel
 
-      - name: Build and install Openbox 3.7 .rpm packages
+      - name: Build and install Openbox 4.0 .rpm packages
         run: |
           ./openbox-src/scripts/review.sh --no-tests --rpm openbox-rpm
           dnf install -y --setopt=install_weak_deps=False \

@@ -1,7 +1,7 @@
 project(
     'obconf',
     'c',
-    version: '2.0.4',
+    version: '3.0.0',
     license: 'GPL-2.0-or-later',
     meson_version: '>= 1.10.0',
     default_options: [
@@ -55,7 +55,7 @@ add_project_arguments(
 # Minimum dependency versions (single source of truth for meson.build, fedora/, and debian/)
 min_versions = {
     'meson': '1.10.0',
-    'openbox': '3.7',
+    'openbox': '4.0',
     'glib': '2.88.0',
     'gtk': '3.24.0',
     'gdk_pixbuf': '2.44.0',
@@ -65,7 +65,7 @@ min_versions = {
     'xrandr': '1.5.0',
 }
 
-# Dependencies (uses Openbox 3.7's obrender-3.7 and obt-3.7 libraries)
+# Dependencies (uses Openbox 4.0's obrender-4.0 and obt-4.0 libraries)
 obrender_dep = dependency(
     'obrender-' + min_versions['openbox'],
     fallback: ['openbox', 'obrender_dep'],

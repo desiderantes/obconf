@@ -4,5 +4,5 @@ revision = master
 depth = 1
 
 [provide]
-obrender-3.7 = obrender_dep
-obt-3.7 = obt_dep
+obrender-4.0 = obrender_dep
+obt-4.0 = obt_dep
